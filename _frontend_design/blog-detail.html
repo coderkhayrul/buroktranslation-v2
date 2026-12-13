@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C995E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Burok">
+  <title>How to Get Your Documents Translated for USCIS | Burok Translation Blog</title>
+  <meta name="description" content="What USCIS requires for translated documents, who can translate them, and a document-by-document checklist.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Site styles (shared by every page) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Demo-image fallback: swaps any image that fails to load for a placeholder -->
+  <script>
+    document.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t.tagName === 'IMG' && !t.dataset.fallback) {
+        t.dataset.fallback = '1';
+        t.src = 'https://picsum.photos/seed/' + encodeURIComponent(t.alt || 'burok') + '/800/600';
+      }
+    }, true);
+  </script>
+</head>
+<body class="page-article">
+
+<!-- =========================================================
+     HEADER (top bar + navigation) — reuse on every page
+========================================================== -->
+<header class="site-header" id="top">
+
+  <!-- Top bar -->
+  <div class="topbar d-none d-md-block">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-md-8">
+          <ul class="topbar-info list-unstyled mb-0">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li class="d-none d-lg-flex"><i class="fa-solid fa-headset"></i>Support open 24/7</li>
+          </ul>
+        </div>
+        <div class="col-lg-5 col-md-4">
+          <div class="topbar-right">
+            <a href="track.html" class="topbar-link d-none d-lg-inline-flex"><i class="fa-solid fa-magnifying-glass"></i>Track an order</a>
+            <div class="topbar-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation bar (sticks to the top while scrolling) -->
+<nav class="navbar navbar-expand-lg main-nav sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <rect width="40" height="40" rx="11" fill="#1C995E"/>
+          <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+          <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">Burok<span>Translation</span></span>
+    </a>
+
+    <!-- Mobile / tablet app-bar actions -->
+    <div class="appbar-actions d-lg-none">
+      <a href="tel:+18005550199" class="appbar-btn" aria-label="Call support"><i class="fa-solid fa-phone"></i></a>
+      <button class="appbar-btn navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Open menu">
+        <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
+      </button>
+    </div>
+
+    <!-- Menu: inline on desktop, slide-in drawer on tablet & mobile -->
+    <div class="offcanvas offcanvas-end nav-drawer" tabindex="-1" id="navMenu" aria-labelledby="navMenuLabel">
+      <div class="offcanvas-header">
+        <a class="brand" href="index.html" id="navMenuLabel">
+          <span class="brand-mark" aria-hidden="true"><img src="assets/img/favicon.svg" width="36" height="36" alt=""></span>
+          <span class="brand-text">Burok<span>Translation</span></span>
+        </a>
+        <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="offcanvas-body">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+          <ul class="dropdown-menu nav-dropdown">
+            <li><a class="dropdown-item" href="certified.html"><i class="fa-solid fa-stamp"></i><span><strong>Certified Translation</strong><small>Signed, official, from $22 per page</small></span></a></li>
+            <li><a class="dropdown-item" href="standard.html"><i class="fa-solid fa-file-pen"></i><span><strong>Standard Translation</strong><small>Editable files, from $0.08 per word</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-stamp"></i><span><strong>Notarization &amp; Apostille</strong><small>Add-ons for official submissions</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-building"></i><span><strong>Business Accounts</strong><small>Team billing and volume rates</small></span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown dropdown-mega">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Solutions</a>
+          <div class="dropdown-menu mega-menu">
+            <div class="row g-4">
+              <div class="col-lg-3 col-6">
+                <h6><a href="languages.html">By language</a></h6>
+                <a href="languages.html?q=Spanish">Spanish</a><a href="languages.html?q=Arabic">Arabic</a><a href="languages.html?q=Chinese">Chinese</a><a href="languages.html?q=Bengali">Bengali</a><a href="languages.html?q=French">French</a><a href="languages.html" class="mega-all">All 70+ languages</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="documents.html">By document</a></h6>
+                <a href="documents.html?q=Birth%20certificate">Birth certificate</a><a href="documents.html?q=Transcripts">Diploma &amp; transcripts</a><a href="documents.html?q=Marriage%20certificate">Marriage certificate</a><a href="documents.html?q=Bank%20statement">Bank statement</a><a href="documents.html?q=Driver">Driver's license</a><a href="documents.html" class="mega-all">All document types</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="use-cases.html">By use case</a></h6>
+                <a href="use-cases.html#green-card">Immigration (USCIS)</a><a href="use-cases.html#admission">University admission</a><a href="use-cases.html#court">Court &amp; legal</a><a href="use-cases.html#medical">Medical records</a><a href="use-cases.html#visa">Visa applications</a><a href="use-cases.html" class="mega-all">All use cases</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="industries.html">By industry</a></h6>
+                <a href="industries.html#legal">Legal</a><a href="industries.html#education">Education</a><a href="industries.html#healthcare">Healthcare</a><a href="industries.html#finance">Finance and banking</a><a href="industries.html#technology">Technology</a><a href="industries.html" class="mega-all">All industries</a>
+              </div>
+              <div class="col-12">
+                <div class="mega-promo">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <p>Every certified translation is covered by our acceptance guarantee.</p>
+                  <a href="refund-policy.html#guarantee" class="link-arrow">How the guarantee works</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Company</a>
+          <ul class="dropdown-menu nav-dropdown nav-dropdown-sm">
+            <li><a class="dropdown-item" href="about.html">About us</a></li>
+            <li><a class="dropdown-item" href="reviews.html">Customer reviews</a></li>
+            <li><a class="dropdown-item" href="translator.html">Become a translator</a></li>
+            <li><a class="dropdown-item active" aria-current="page" href="blog.html">Blog</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" aria-label="Log in"><i class="fa-regular fa-user"></i><span class="login-text">Log in</span></a>
+        <a href="order.html" class="btn btn-brand">Order now</a>
+      </div>
+
+      <!-- Drawer extras (tablet & mobile only) -->
+      <div class="drawer-help d-lg-none">
+        <div class="drawer-help-icon"><i class="fa-solid fa-headset"></i></div>
+        <div>
+          <strong>Need help choosing?</strong>
+          <span>Our team replies in about 10 minutes, any time.</span>
+          <a href="tel:+18005550199">+1 (800) 555-0199</a>
+        </div>
+      </div>
+      <div class="drawer-social d-lg-none">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- reading progress -->
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+
+<!-- =========================================================
+     ARTICLE HEADER
+========================================================== -->
+<section class="article-hero">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row justify-content-center">
+      <div class="col-lg-9 col-xl-8">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb page-crumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="blog.html">Blog</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Immigration</li>
+          </ol>
+        </nav>
+        <span class="post-cat-inline">Immigration</span>
+        <h1 class="article-title">How to get your documents translated for USCIS: the complete checklist</h1>
+        <p class="article-dek">What USCIS asks for, what it doesn't, and a document-by-document checklist so your application isn't held up by a translation.</p>
+        <div class="article-meta">
+          <div class="post-author lg">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="">
+            <span><strong>Sadia Rahman</strong><small>Founder and CEO</small></span>
+          </div>
+          <ul class="meta-list list-unstyled">
+            <li><i class="fa-regular fa-calendar"></i><time datetime="2026-12-06">Dec 6, 2026</time></li>
+            <li><i class="fa-regular fa-clock"></i>9 min read</li>
+            <li><i class="fa-solid fa-rotate"></i>Updated Dec 10, 2026</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <figure class="article-cover">
+    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&h=800&fit=crop" alt="Airplane wing above the clouds">
+  </figure>
+</div>
+
+<!-- =========================================================
+     ARTICLE + SIDEBAR
+========================================================== -->
+<section class="article-section">
+  <div class="container">
+    <div class="row g-4 g-xl-5 justify-content-center">
+
+      <!-- share rail (desktop) -->
+      <div class="col-xl-1 d-none d-xl-block">
+        <div class="share-rail" aria-label="Share this article">
+          <span>Share</span>
+          <a href="#" class="share-btn" data-share="facebook" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="share-btn" data-share="x" aria-label="Share on X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="share-btn" data-share="linkedin" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="share-btn" data-share="whatsapp" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <button type="button" class="share-btn copy-link" aria-label="Copy link"><i class="fa-solid fa-link"></i></button>
+        </div>
+      </div>
+
+      <div class="col-lg-8 col-xl-7">
+        <!-- table of contents (phones & tablets) -->
+        <details class="toc-mobile d-lg-none">
+          <summary><i class="fa-solid fa-list-ul"></i>In this article</summary>
+          <ol class="toc-list" data-toc></ol>
+        </details>
+
+        <article class="article-body" id="articleBody">
+          <p class="lead-para">If you're applying for a green card, citizenship or a family visa, every document that isn't in English needs a translation. Get it wrong and USCIS can send a Request for Evidence, which can add weeks or months to your case. The good news: the rules are short and clear.</p>
+
+          <h2 id="what-uscis-requires">What USCIS actually requires</h2>
+          <p>USCIS asks for two things with every foreign-language document:</p>
+          <ol>
+            <li><strong>A full English translation.</strong> Every word on the page, including stamps, seals, handwritten notes and anything on the back.</li>
+            <li><strong>A certification from the translator.</strong> A signed statement that the translation is complete and accurate, and that the translator is competent to translate from the foreign language into English.</li>
+          </ol>
+          <p>You submit a copy of the original document together with the translation and the certification.</p>
+
+          <div class="callout callout-info">
+            <i class="fa-solid fa-circle-info"></i>
+            <div><strong>Good to know</strong><p>USCIS does not require the translation to be notarized. Notarization only confirms who signed the certificate. It doesn't hurt, but it isn't needed for USCIS.</p></div>
+          </div>
+
+          <h2 id="who-can-translate">Who can translate your documents</h2>
+          <p>USCIS doesn't require a specific license. The translator only has to be fluent in both languages and sign the certification. In practice, we recommend a professional translator rather than yourself or a family member, because officers are more likely to question a translation from someone with a stake in the case.</p>
+
+          <h3>Partial translations and summaries</h3>
+          <p>A summary or an "extract" isn't enough. If a birth certificate has a registration number in the margin or a stamp on the back, that has to be translated too. Officers compare the translation with the original line by line.</p>
+
+          <h2 id="checklist">The document checklist</h2>
+          <p>Which documents you need depends on your form. These are the ones we translate most for USCIS cases:</p>
+
+          <div class="table-wrap">
+            <table class="article-table">
+              <thead>
+                <tr><th scope="col">Document</th><th scope="col">Common forms</th><th scope="col">Typical length</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Birth certificate</td><td>I-130, I-485, N-400</td><td>1 to 2 pages</td></tr>
+                <tr><td>Marriage certificate</td><td>I-130, I-751, I-485</td><td>1 to 2 pages</td></tr>
+                <tr><td>Divorce decree</td><td>I-130, I-485</td><td>2 to 6 pages</td></tr>
+                <tr><td>Police clearance certificate</td><td>I-485, consular processing</td><td>1 page</td></tr>
+                <tr><td>Diploma and transcripts</td><td>I-140, H-1B petitions</td><td>2 to 8 pages</td></tr>
+                <tr><td>Bank statements</td><td>I-864 support</td><td>1 page per month</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="article-figure">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&h=700&fit=crop" alt="A person signing official documents" loading="lazy">
+            <figcaption>Keep a copy of every original next to its translation. You'll submit them together.</figcaption>
+          </figure>
+
+          <h2 id="mistakes">Mistakes that cause delays</h2>
+          <ul class="article-checks">
+            <li><strong>Names spelled differently</strong> from your passport. Tell your translator the exact spelling you use on other forms.</li>
+            <li><strong>Missing back pages,</strong> stamps or handwritten annotations.</li>
+            <li><strong>Unreadable scans.</strong> Phone photos are fine, as long as every corner and stamp is visible.</li>
+            <li><strong>No certification attached,</strong> or one that is unsigned or undated.</li>
+            <li><strong>Translating your own documents</strong> when an officer is likely to question them.</li>
+          </ul>
+
+          <blockquote class="article-quote">
+            <p>"Most rejected translations we see weren't badly translated. They were incomplete: a stamp, a margin note or the back of a page was left out."</p>
+            <cite>Daniel Brooks, Head of Quality</cite>
+          </blockquote>
+
+          <h2 id="how-to-order">How to order a USCIS translation</h2>
+          <ol class="article-steps">
+            <li><strong>Scan or photograph</strong> every page of each document, front and back.</li>
+            <li><strong>Note the spellings</strong> of names exactly as they appear in your passport.</li>
+            <li><strong>Upload and choose certified translation.</strong> Most orders are ready in 24 hours.</li>
+            <li><strong>Check the PDF</strong> against your original and ask for any changes, free of charge.</li>
+            <li><strong>Submit</strong> the copy of the original, the translation and the certification together.</li>
+          </ol>
+
+          <div class="key-takeaways">
+            <h3><i class="fa-solid fa-list-check"></i>Key takeaways</h3>
+            <ul>
+              <li>USCIS needs a complete translation plus a signed translator's certification.</li>
+              <li>Notarization isn't required for USCIS.</li>
+              <li>Translate everything on the page, including stamps and the back.</li>
+              <li>Match name spellings to your passport.</li>
+            </ul>
+          </div>
+
+          <p class="article-note"><i class="fa-solid fa-scale-balanced"></i>This guide is general information, not legal advice. USCIS rules can change, so check the instructions for your form on uscis.gov or ask an immigration attorney about your case.</p>
+        </article>
+
+        <!-- tags + share (all sizes) -->
+        <div class="article-foot">
+          <div class="tag-list">
+            <a href="blog.html">USCIS</a><a href="blog.html">Green card</a><a href="blog.html">Certified translation</a><a href="blog.html">Checklist</a>
+          </div>
+          <div class="share-inline">
+            <span>Share</span>
+            <a href="#" class="share-btn" data-share="facebook" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="share-btn" data-share="x" aria-label="Share on X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="share-btn" data-share="linkedin" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="share-btn" data-share="whatsapp" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <button type="button" class="share-btn copy-link" aria-label="Copy link"><i class="fa-solid fa-link"></i></button>
+          </div>
+        </div>
+
+        <!-- helpful? -->
+        <div class="helpful-box" id="helpfulBox">
+          <span>Was this guide helpful?</span>
+          <div class="helpful-btns">
+            <button type="button" class="btn btn-outline-ink" data-helpful="yes"><i class="fa-regular fa-thumbs-up"></i>Yes</button>
+            <button type="button" class="btn btn-outline-ink" data-helpful="no"><i class="fa-regular fa-thumbs-down"></i>No</button>
+          </div>
+        </div>
+
+        <!-- author -->
+        <div class="author-box">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop" alt="Sadia Rahman">
+          <div>
+            <small>Written by</small>
+            <h3>Sadia Rahman</h3>
+            <p>Founder of Burok Translation. Sadia has managed more than 40,000 immigration translations and writes about visas, documents and moving abroad.</p>
+            <a href="about.html#team" class="link-arrow">More about our team</a>
+          </div>
+        </div>
+
+        <!-- prev / next -->
+        <nav class="post-nav" aria-label="More articles">
+          <a href="blog-detail.html" class="post-nav-link"><small><i class="fa-solid fa-arrow-left"></i>Previous</small><strong>Certified vs notarized translation: what's the difference?</strong></a>
+          <a href="blog-detail.html" class="post-nav-link next"><small>Next<i class="fa-solid fa-arrow-right"></i></small><strong>Translating your transcripts for WES evaluation</strong></a>
+        </nav>
+
+        <!-- comments -->
+        <section class="comments" id="comments" aria-labelledby="commentsTitle">
+          <h2 id="commentsTitle">Comments <span id="commentCount">2</span></h2>
+          <ul class="comment-list list-unstyled" id="commentList">
+            <li class="comment">
+              <span class="rv-initials" aria-hidden="true">MK</span>
+              <div class="comment-body">
+                <div class="comment-head"><strong>Mohammed K.</strong><time datetime="2026-12-08">Dec 8, 2026</time></div>
+                <p>Very clear, thank you. I didn't know the back of my birth certificate needed translating too.</p>
+                <div class="comment-reply"><span class="reply-badge">Burok team</span><p>Glad it helped. If the back has any stamp or note, include it, even if it looks unimportant.</p></div>
+              </div>
+            </li>
+            <li class="comment">
+              <span class="rv-initials" aria-hidden="true">JP</span>
+              <div class="comment-body">
+                <div class="comment-head"><strong>Julia P.</strong><time datetime="2026-12-07">Dec 7, 2026</time></div>
+                <p>Does the same apply to the I-751? Asking for my husband's documents.</p>
+              </div>
+            </li>
+          </ul>
+          <form class="comment-form" id="commentForm" novalidate>
+            <h3>Leave a comment</h3>
+            <div class="row g-3">
+              <div class="col-md-6 field">
+                <label class="form-label" for="cmName">Name</label>
+                <input type="text" class="form-control" id="cmName" autocomplete="name">
+                <div class="field-error">Enter your name.</div>
+              </div>
+              <div class="col-md-6 field">
+                <label class="form-label" for="cmEmail">Email <span class="optional">not published</span></label>
+                <input type="email" class="form-control" id="cmEmail" autocomplete="email" inputmode="email">
+                <div class="field-error">Enter a valid email, like name@example.com.</div>
+              </div>
+              <div class="col-12 field">
+                <label class="form-label" for="cmText">Comment</label>
+                <textarea class="form-control" id="cmText" rows="4"></textarea>
+                <div class="field-error">Write at least 5 characters.</div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-brand mt-3">Post comment</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- sidebar -->
+      <div class="col-lg-4 col-xl-4">
+        <aside class="article-aside">
+          <nav class="toc-card d-none d-lg-block" aria-label="Table of contents">
+            <h3>In this article</h3>
+            <ol class="toc-list" data-toc></ol>
+          </nav>
+          <div class="aside-cta">
+            <span class="aside-cta-icon"><i class="fa-solid fa-stamp"></i></span>
+            <h3>Need a USCIS translation?</h3>
+            <p>Certified, accepted by USCIS, and ready in 24 hours.</p>
+            <div class="aside-price"><strong>$22</strong><span>per page</span></div>
+            <a href="order.html?service=certified&amp;purpose=immigration" class="btn btn-white w-100">Start your order</a>
+          </div>
+          <div class="aside-popular d-none d-lg-block">
+            <h3>Popular guides</h3>
+            <ol class="popular-list list-unstyled">
+              <li><a href="blog-detail.html"><span>1</span>What an apostille is, and when you need one</a></li>
+              <li><a href="blog-detail.html"><span>2</span>7 mistakes that get translations rejected</a></li>
+              <li><a href="blog-detail.html"><span>3</span>UK student visa: the document checklist</a></li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     RELATED
+========================================================== -->
+<section class="section related-section bg-mint">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+      <h2 class="posts-title mb-0">Keep reading</h2>
+      <a href="blog.html" class="link-arrow">All articles</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <article class="post-card">
+          <a href="blog-detail.html" class="post-img"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&h=520&fit=crop" alt="" loading="lazy"><span class="post-cat">Translation tips</span></a>
+          <div class="post-body">
+            <div class="post-meta"><time datetime="2026-11-30">Nov 30, 2026</time><span>5 min read</span></div>
+            <h3><a href="blog-detail.html">Certified vs notarized translation: what&#x27;s the difference?</a></h3>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="post-card">
+          <a href="blog-detail.html" class="post-img"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&h=520&fit=crop" alt="" loading="lazy"><span class="post-cat">Immigration</span></a>
+          <div class="post-body">
+            <div class="post-meta"><time datetime="2026-11-02">Nov 2, 2026</time><span>8 min read</span></div>
+            <h3><a href="blog-detail.html">Translating a Bengali birth certificate for a US visa</a></h3>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="post-card">
+          <a href="blog-detail.html" class="post-img"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&h=520&fit=crop" alt="" loading="lazy"><span class="post-cat">Translation tips</span></a>
+          <div class="post-body">
+            <div class="post-meta"><time datetime="2026-11-10">Nov 10, 2026</time><span>6 min read</span></div>
+            <h3><a href="blog-detail.html">7 mistakes that get translations rejected</a></h3>
+          </div>
+        </article>
+      </div>    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- copy-link toast -->
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite"><i class="fa-solid fa-circle-check"></i><span>Link copied</span></div>
+
+
+<!-- =========================================================
+     FOOTER — reuse on every page
+========================================================== -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4 col-md-12">
+          <a class="brand brand-light" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <rect width="40" height="40" rx="11" fill="#1C995E"/>
+                <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+                <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">Burok<span>Translation</span></span>
+          </a>
+          <p class="footer-about">Certified human translation for immigration, education, legal and business documents in 70+ languages.</p>
+          <ul class="footer-contact list-unstyled">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li><i class="fa-solid fa-location-dot"></i>350 Fifth Avenue, Suite 4100, New York, NY</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Services</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="certified.html">Certified translation</a></li>
+            <li><a href="standard.html">Standard translation</a></li>
+            <li><a href="#">Notarization</a></li>
+            <li><a href="#">Apostille</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Solutions</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="languages.html">By language</a></li>
+            <li><a href="documents.html">By document</a></li>
+            <li><a href="use-cases.html">By use case</a></li>
+            <li><a href="industries.html">By industry</a></li>
+            <li><a href="#">Business accounts</a></li>
+            <li><a href="#">Translation API</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Company</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="translator.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Help</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="track.html">Track an order</a></li>
+            <li><a href="refund-policy.html#guarantee">Acceptance guarantee</a></li>
+            <li><a href="refund-policy.html">Refund policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-newsletter">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h6>Translation tips and immigration updates, once a month</h6>
+        </div>
+        <div class="col-lg-6">
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" class="form-control" id="newsEmail" placeholder="Your email address" aria-label="Email address" required>
+            <button class="btn btn-brand" type="submit">Subscribe</button>
+          </form>
+          <small class="news-msg" id="newsMsg" role="status"></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; <span id="year">2026</span> Burok Translation. All rights reserved.</p>
+        </div>
+        <div class="col-md-6">
+          <div class="footer-bottom-right">
+            <a href="#">Terms</a><a href="privacy-policy.html">Privacy</a><a href="#">Security</a><a href="sitemap.html">Sitemap</a>
+            <div class="footer-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     MOBILE APP TAB BAR — reuse on every page (phones only)
+========================================================== -->
+<nav class="app-tabbar d-md-none" aria-label="Quick navigation">
+  <a href="index.html" class="tab-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#servicesSheet" aria-controls="servicesSheet"><i class="fa-solid fa-layer-group"></i><span>Services</span></button>
+  <a href="order.html" class="tab-item tab-fab" aria-label="Start an order"><span class="fab-circle"><i class="fa-solid fa-plus"></i></span><span>Order</span></a>
+  <a href="index.html#languages" class="tab-item"><i class="fa-solid fa-language"></i><span>Languages</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
+</nav>
+
+<!-- Services bottom sheet (opens from the tab bar on phones) -->
+<div class="offcanvas offcanvas-bottom service-sheet d-md-none" tabindex="-1" id="servicesSheet" aria-labelledby="servicesSheetLabel">
+  <div class="sheet-handle" aria-hidden="true"><span></span></div>
+  <div class="offcanvas-header">
+    <div>
+      <h5 class="offcanvas-title" id="servicesSheetLabel">Our services</h5>
+      <small>Pick what you need to translate</small>
+    </div>
+    <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close services"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="sheet-list list-unstyled mb-0">
+      <li><a href="certified.html" class="sheet-item">
+        <span class="sheet-icon sheet-icon-brand"><i class="fa-solid fa-stamp"></i></span>
+        <span class="sheet-text"><strong>Certified translation</strong><small>Official, signed, accepted by USCIS</small></span>
+        <span class="sheet-price">$22<small>/page</small></span>
+      </a></li>
+      <li><a href="standard.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-file-pen"></i></span>
+        <span class="sheet-text"><strong>Standard translation</strong><small>Editable Word file, any purpose</small></span>
+        <span class="sheet-price">$0.08<small>/word</small></span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-certificate"></i></span>
+        <span class="sheet-text"><strong>Notarization &amp; apostille</strong><small>Add-ons for courts and embassies</small></span>
+        <span class="sheet-price">+$19.95</span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-bolt"></i></span>
+        <span class="sheet-text"><strong>Rush delivery</strong><small>Ready in 12 hours</small></span>
+        <span class="sheet-price">+50%</span>
+      </a></li>
+      <li><a href="index.html#documents" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-folder-open"></i></span>
+        <span class="sheet-text"><strong>Document types</strong><small>Birth certificates, diplomas, bank statements</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+      <li><a href="contact.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-building"></i></span>
+        <span class="sheet-text"><strong>Business accounts</strong><small>Team billing and volume pricing</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+    </ul>
+    <a href="index.html#quote" class="btn btn-brand w-100 sheet-cta">Get a free quote</a>
+  </div>
+</div>
+
+<!-- Back to top -->
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/blog.js"></script>
+</body>
+</html>

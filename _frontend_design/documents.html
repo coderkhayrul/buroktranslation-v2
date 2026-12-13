@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C995E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Burok">
+  <title>Documents We Translate | Burok Translation</title>
+  <meta name="description" content="Certified translation of birth certificates, diplomas, transcripts, bank statements, court papers and more than 35 other document types.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Site styles (shared by every page) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Demo-image fallback: swaps any image that fails to load for a placeholder -->
+  <script>
+    document.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t.tagName === 'IMG' && !t.dataset.fallback) {
+        t.dataset.fallback = '1';
+        t.src = 'https://picsum.photos/seed/' + encodeURIComponent(t.alt || 'burok') + '/800/600';
+      }
+    }, true);
+  </script>
+</head>
+<body class="page-solutions">
+
+<!-- =========================================================
+     HEADER (top bar + navigation) — reuse on every page
+========================================================== -->
+<header class="site-header" id="top">
+
+  <!-- Top bar -->
+  <div class="topbar d-none d-md-block">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-md-8">
+          <ul class="topbar-info list-unstyled mb-0">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li class="d-none d-lg-flex"><i class="fa-solid fa-headset"></i>Support open 24/7</li>
+          </ul>
+        </div>
+        <div class="col-lg-5 col-md-4">
+          <div class="topbar-right">
+            <a href="track.html" class="topbar-link d-none d-lg-inline-flex"><i class="fa-solid fa-magnifying-glass"></i>Track an order</a>
+            <div class="topbar-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation bar (sticks to the top while scrolling) -->
+<nav class="navbar navbar-expand-lg main-nav sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <rect width="40" height="40" rx="11" fill="#1C995E"/>
+          <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+          <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">Burok<span>Translation</span></span>
+    </a>
+
+    <!-- Mobile / tablet app-bar actions -->
+    <div class="appbar-actions d-lg-none">
+      <a href="tel:+18005550199" class="appbar-btn" aria-label="Call support"><i class="fa-solid fa-phone"></i></a>
+      <button class="appbar-btn navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Open menu">
+        <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
+      </button>
+    </div>
+
+    <!-- Menu: inline on desktop, slide-in drawer on tablet & mobile -->
+    <div class="offcanvas offcanvas-end nav-drawer" tabindex="-1" id="navMenu" aria-labelledby="navMenuLabel">
+      <div class="offcanvas-header">
+        <a class="brand" href="index.html" id="navMenuLabel">
+          <span class="brand-mark" aria-hidden="true"><img src="assets/img/favicon.svg" width="36" height="36" alt=""></span>
+          <span class="brand-text">Burok<span>Translation</span></span>
+        </a>
+        <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="offcanvas-body">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+          <ul class="dropdown-menu nav-dropdown">
+            <li><a class="dropdown-item" href="certified.html"><i class="fa-solid fa-stamp"></i><span><strong>Certified Translation</strong><small>Signed, official, from $22 per page</small></span></a></li>
+            <li><a class="dropdown-item" href="standard.html"><i class="fa-solid fa-file-pen"></i><span><strong>Standard Translation</strong><small>Editable files, from $0.08 per word</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-stamp"></i><span><strong>Notarization &amp; Apostille</strong><small>Add-ons for official submissions</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-building"></i><span><strong>Business Accounts</strong><small>Team billing and volume rates</small></span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown dropdown-mega">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Solutions</a>
+          <div class="dropdown-menu mega-menu">
+            <div class="row g-4">
+              <div class="col-lg-3 col-6">
+                <h6><a href="languages.html">By language</a></h6>
+                <a href="languages.html?q=Spanish">Spanish</a><a href="languages.html?q=Arabic">Arabic</a><a href="languages.html?q=Chinese">Chinese</a><a href="languages.html?q=Bengali">Bengali</a><a href="languages.html?q=French">French</a><a href="languages.html" class="mega-all">All 70+ languages</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="documents.html" class="active" aria-current="page">By document</a></h6>
+                <a href="documents.html?q=Birth%20certificate">Birth certificate</a><a href="documents.html?q=Transcripts">Diploma &amp; transcripts</a><a href="documents.html?q=Marriage%20certificate">Marriage certificate</a><a href="documents.html?q=Bank%20statement">Bank statement</a><a href="documents.html?q=Driver">Driver's license</a><a href="documents.html" class="mega-all">All document types</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="use-cases.html">By use case</a></h6>
+                <a href="use-cases.html#green-card">Immigration (USCIS)</a><a href="use-cases.html#admission">University admission</a><a href="use-cases.html#court">Court &amp; legal</a><a href="use-cases.html#medical">Medical records</a><a href="use-cases.html#visa">Visa applications</a><a href="use-cases.html" class="mega-all">All use cases</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="industries.html">By industry</a></h6>
+                <a href="industries.html#legal">Legal</a><a href="industries.html#education">Education</a><a href="industries.html#healthcare">Healthcare</a><a href="industries.html#finance">Finance and banking</a><a href="industries.html#technology">Technology</a><a href="industries.html" class="mega-all">All industries</a>
+              </div>
+              <div class="col-12">
+                <div class="mega-promo">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <p>Every certified translation is covered by our acceptance guarantee.</p>
+                  <a href="refund-policy.html#guarantee" class="link-arrow">How the guarantee works</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Company</a>
+          <ul class="dropdown-menu nav-dropdown nav-dropdown-sm">
+            <li><a class="dropdown-item" href="about.html">About us</a></li>
+            <li><a class="dropdown-item" href="reviews.html">Customer reviews</a></li>
+            <li><a class="dropdown-item" href="translator.html">Become a translator</a></li>
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" aria-label="Log in"><i class="fa-regular fa-user"></i><span class="login-text">Log in</span></a>
+        <a href="order.html" class="btn btn-brand">Order now</a>
+      </div>
+
+      <!-- Drawer extras (tablet & mobile only) -->
+      <div class="drawer-help d-lg-none">
+        <div class="drawer-help-icon"><i class="fa-solid fa-headset"></i></div>
+        <div>
+          <strong>Need help choosing?</strong>
+          <span>Our team replies in about 10 minutes, any time.</span>
+          <a href="tel:+18005550199">+1 (800) 555-0199</a>
+        </div>
+      </div>
+      <div class="drawer-social d-lg-none">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="sol-hero">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-9 col-xl-8">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb page-crumb justify-content-center">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><span>Solutions</span></li>
+            <li class="breadcrumb-item active" aria-current="page">By document</li>
+          </ol>
+        </nav>
+        <h1 class="page-title">Translate any official document, page by page</h1>
+        <p class="page-lead mx-auto">From birth certificates to court judgments, we translate stamps, seals and handwritten notes, and match your original's layout.</p>
+        <div class="sol-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" class="form-control" id="docSearch" placeholder="Search a document, e.g. bank statement" aria-label="Search a document, e.g. bank statement" autocomplete="off">
+          <button type="button" class="sol-search-clear" aria-label="Clear search" hidden><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="sol-stats list-unstyled"><li><strong>35+</strong><span>document types</span></li><li><strong>1 day</strong><span>typical delivery</span></li><li><strong>100%</strong><span>USCIS acceptance</span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="container"><nav class="legal-tabs sol-switch" aria-label="Solutions"><a href="languages.html" class="legal-tab"><i class="fa-solid fa-language"></i>By language</a><a href="documents.html" class="legal-tab active" aria-current="page"><i class="fa-solid fa-file-lines"></i>By document</a><a href="use-cases.html" class="legal-tab"><i class="fa-solid fa-route"></i>By use case</a><a href="industries.html" class="legal-tab"><i class="fa-solid fa-industry"></i>By industry</a></nav></div>
+
+<section class="section doc-dir-section">
+  <div class="container">
+    <div class="rv-filters doc-cats" role="group" aria-label="Filter by category"><button type="button" class="rv-filter active" data-cat="all">All</button><button type="button" class="rv-filter" data-cat="civil"><i class="fa-solid fa-people-roof"></i>Personal and civil</button><button type="button" class="rv-filter" data-cat="education"><i class="fa-solid fa-graduation-cap"></i>Education</button><button type="button" class="rv-filter" data-cat="identity"><i class="fa-solid fa-passport"></i>Identity and immigration</button><button type="button" class="rv-filter" data-cat="legal"><i class="fa-solid fa-scale-balanced"></i>Legal</button><button type="button" class="rv-filter" data-cat="financial"><i class="fa-solid fa-building-columns"></i>Financial</button><button type="button" class="rv-filter" data-cat="medical"><i class="fa-solid fa-stethoscope"></i>Medical</button><button type="button" class="rv-filter" data-cat="business"><i class="fa-solid fa-briefcase"></i>Business</button></div>
+    <p class="rv-count-line" id="docCount" role="status"></p>
+    <div class="doc-grid" id="docGrid">
+      <a class="doc-card" data-cat="civil" data-search="birth certificate uscis, passports, school enrollment personal and civil" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-baby"></i></span>
+        <span class="doc-card-body">
+          <strong>Birth certificate</strong>
+          <small>USCIS, passports, school enrollment</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 to 2 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="civil" data-search="marriage certificate spouse visas, name changes personal and civil" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-ring"></i></span>
+        <span class="doc-card-body">
+          <strong>Marriage certificate</strong>
+          <small>Spouse visas, name changes</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 to 2 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="civil" data-search="divorce decree remarriage, immigration personal and civil" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-heart-crack"></i></span>
+        <span class="doc-card-body">
+          <strong>Divorce decree</strong>
+          <small>Remarriage, immigration</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>2 to 6 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="civil" data-search="death certificate inheritance, insurance claims personal and civil" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-dove"></i></span>
+        <span class="doc-card-body">
+          <strong>Death certificate</strong>
+          <small>Inheritance, insurance claims</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="civil" data-search="adoption papers immigration, citizenship personal and civil" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-hands-holding-child"></i></span>
+        <span class="doc-card-body">
+          <strong>Adoption papers</strong>
+          <small>Immigration, citizenship</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>2 to 8 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="civil" data-search="name change order passports, records updates personal and civil" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-signature"></i></span>
+        <span class="doc-card-body">
+          <strong>Name change order</strong>
+          <small>Passports, records updates</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 to 2 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="education" data-search="diploma admission, employment abroad education" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-award"></i></span>
+        <span class="doc-card-body">
+          <strong>Diploma</strong>
+          <small>Admission, employment abroad</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="education" data-search="transcripts wes, ece, university admission education" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-scroll"></i></span>
+        <span class="doc-card-body">
+          <strong>Transcripts</strong>
+          <small>WES, ECE, university admission</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>2 to 8 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="education" data-search="degree certificate professional licensing education" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="doc-card-body">
+          <strong>Degree certificate</strong>
+          <small>Professional licensing</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="education" data-search="course syllabus credit transfer education" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-book-open"></i></span>
+        <span class="doc-card-body">
+          <strong>Course syllabus</strong>
+          <small>Credit transfer</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>3 to 20 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="education" data-search="recommendation letter admission, scholarships education" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-envelope-open-text"></i></span>
+        <span class="doc-card-body">
+          <strong>Recommendation letter</strong>
+          <small>Admission, scholarships</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 to 2 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="identity" data-search="passport visa and residence applications identity and immigration" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-passport"></i></span>
+        <span class="doc-card-body">
+          <strong>Passport</strong>
+          <small>Visa and residence applications</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 to 2 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="identity" data-search="national id card banking, residency identity and immigration" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-id-card"></i></span>
+        <span class="doc-card-body">
+          <strong>National ID card</strong>
+          <small>Banking, residency</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="identity" data-search="driver&#x27;s license dmv license exchange identity and immigration" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-car"></i></span>
+        <span class="doc-card-body">
+          <strong>Driver&#x27;s license</strong>
+          <small>DMV license exchange</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="identity" data-search="police clearance certificate green card, work visas identity and immigration" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-shield-halved"></i></span>
+        <span class="doc-card-body">
+          <strong>Police clearance certificate</strong>
+          <small>Green card, work visas</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="identity" data-search="military records immigration, benefits identity and immigration" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-medal"></i></span>
+        <span class="doc-card-body">
+          <strong>Military records</strong>
+          <small>Immigration, benefits</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 to 4 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="identity" data-search="residence permit visa applications identity and immigration" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-house-flag"></i></span>
+        <span class="doc-card-body">
+          <strong>Residence permit</strong>
+          <small>Visa applications</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="legal" data-search="court judgment foreign courts, enforcement legal" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-gavel"></i></span>
+        <span class="doc-card-body">
+          <strong>Court judgment</strong>
+          <small>Foreign courts, enforcement</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>2 to 20 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="legal" data-search="power of attorney property, banking abroad legal" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-file-signature"></i></span>
+        <span class="doc-card-body">
+          <strong>Power of attorney</strong>
+          <small>Property, banking abroad</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 to 4 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="legal" data-search="affidavit courts, immigration legal" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-stamp"></i></span>
+        <span class="doc-card-body">
+          <strong>Affidavit</strong>
+          <small>Courts, immigration</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 to 3 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="legal" data-search="contract disputes, due diligence legal" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-file-contract"></i></span>
+        <span class="doc-card-body">
+          <strong>Contract</strong>
+          <small>Disputes, due diligence</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>2 to 30 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="legal" data-search="will and probate papers inheritance abroad legal" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-feather"></i></span>
+        <span class="doc-card-body">
+          <strong>Will and probate papers</strong>
+          <small>Inheritance abroad</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>2 to 10 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="financial" data-search="bank statement visas, loans, i-864 financial" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-building-columns"></i></span>
+        <span class="doc-card-body">
+          <strong>Bank statement</strong>
+          <small>Visas, loans, I-864</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page per month</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="financial" data-search="tax return immigration sponsorship financial" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+        <span class="doc-card-body">
+          <strong>Tax return</strong>
+          <small>Immigration sponsorship</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>2 to 10 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="financial" data-search="pay slips visa and rental applications financial" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-money-check-dollar"></i></span>
+        <span class="doc-card-body">
+          <strong>Pay slips</strong>
+          <small>Visa and rental applications</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page each</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="financial" data-search="employment letter work visas, mortgages financial" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-briefcase"></i></span>
+        <span class="doc-card-body">
+          <strong>Employment letter</strong>
+          <small>Work visas, mortgages</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="financial" data-search="property deed sales, inheritance abroad financial" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-house"></i></span>
+        <span class="doc-card-body">
+          <strong>Property deed</strong>
+          <small>Sales, inheritance abroad</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>2 to 6 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="medical" data-search="medical records treatment abroad, insurance medical" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-notes-medical"></i></span>
+        <span class="doc-card-body">
+          <strong>Medical records</strong>
+          <small>Treatment abroad, insurance</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>2 to 20 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="medical" data-search="vaccination record school, travel, immigration medical" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-syringe"></i></span>
+        <span class="doc-card-body">
+          <strong>Vaccination record</strong>
+          <small>School, travel, immigration</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="medical" data-search="lab results second opinions medical" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-vial"></i></span>
+        <span class="doc-card-body">
+          <strong>Lab results</strong>
+          <small>Second opinions</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 to 4 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="medical" data-search="discharge summary insurance claims medical" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-hospital"></i></span>
+        <span class="doc-card-body">
+          <strong>Discharge summary</strong>
+          <small>Insurance claims</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 to 3 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="business" data-search="articles of incorporation opening a foreign branch business" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-building"></i></span>
+        <span class="doc-card-body">
+          <strong>Articles of incorporation</strong>
+          <small>Opening a foreign branch</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>3 to 15 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="business" data-search="business license tenders, registration business" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-certificate"></i></span>
+        <span class="doc-card-body">
+          <strong>Business license</strong>
+          <small>Tenders, registration</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="business" data-search="certificate of good standing contracts, banking business" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-circle-check"></i></span>
+        <span class="doc-card-body">
+          <strong>Certificate of good standing</strong>
+          <small>Contracts, banking</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>1 page</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+      <a class="doc-card" data-cat="business" data-search="financial statements investors, audits business" href="order.html?service=certified">
+        <span class="doc-card-icon"><i class="fa-solid fa-chart-pie"></i></span>
+        <span class="doc-card-body">
+          <strong>Financial statements</strong>
+          <small>Investors, audits</small>
+          <span class="doc-card-meta"><span><i class="fa-regular fa-file"></i>5 to 30 pages</span><span class="doc-card-price">from $22</span></span>
+        </span>
+        <i class="fa-solid fa-chevron-right doc-card-go" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div class="rv-empty" id="docNone">
+      <i class="fa-regular fa-file-lines"></i>
+      <p>Not in the list? We translate almost any document. Upload it and we'll confirm the price before you pay.</p>
+      <a href="order.html" class="btn btn-outline-ink">Upload your document</a>
+    </div>
+  </div>
+</section>
+
+<section class="section tricky-section bg-ink">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">
+        <div class="section-head text-start mb-0">
+          <h2>The hard parts are what we do best</h2>
+          <p>Officials compare translations with originals line by line. We translate everything they'll look for.</p>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="tricky-grid">
+          <div class="tricky"><i class="fa-solid fa-stamp"></i><strong>Stamps and seals</strong><p>Translated and placed where they appear on the original.</p></div>
+          <div class="tricky"><i class="fa-solid fa-pen-nib"></i><strong>Handwriting</strong><p>Old registers and handwritten notes, read by specialists.</p></div>
+          <div class="tricky"><i class="fa-solid fa-table"></i><strong>Tables and grades</strong><p>Rebuilt so columns, totals and grading scales line up.</p></div>
+          <div class="tricky"><i class="fa-solid fa-image"></i><strong>Poor scans</strong><p>If something is unreadable, we tell you before we start.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section photo-tips">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="section-head text-start mb-4"><h2>No scanner? A phone photo works</h2><p>Follow these four tips and your photo will be as good as a scan.</p></div>
+        <ol class="check-steps list-unstyled">
+          <li><span>1</span><div><strong>Use daylight</strong><p>Near a window, without the flash, so there's no glare on stamps.</p></div></li>
+          <li><span>2</span><div><strong>Lay it flat</strong><p>Put the document on a dark, plain surface and hold the phone straight above it.</p></div></li>
+          <li><span>3</span><div><strong>Show all four corners</strong><p>Officials need to see that nothing is cut off.</p></div></li>
+          <li><span>4</span><div><strong>Photograph the back too</strong><p>If there's any writing or a stamp on it, we translate that as well.</p></div></li>
+        </ol>
+      </div>
+      <div class="col-lg-6">
+        <div class="phone-tip" aria-hidden="true">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-doc"><span></span><span></span><span></span><span class="short"></span><i class="fa-solid fa-stamp"></i></div>
+              <div class="phone-corners"><i></i><i></i><i></i><i></i></div>
+              <span class="phone-ok"><i class="fa-solid fa-check"></i>All corners visible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4"><div class="section-head text-start"><h2>Document questions</h2><p>Have something unusual? <a href="contact.html?topic=quote">Send it to us</a> for a free quote.</p></div></div>
+      <div class="col-lg-8"><div class="accordion faq-accordion" id="docFaq">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#docFaq0" aria-expanded="true">How do you count pages?</button></h3>
+            <div id="docFaq0" class="accordion-collapse collapse show" data-bs-parent="#docFaq"><div class="accordion-body">One page is one side of a document with up to 250 words. A two-sided certificate counts as two pages only if the back has text that needs translating.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#docFaq1" aria-expanded="false">Do I need to send the original paper document?</button></h3>
+            <div id="docFaq1" class="accordion-collapse collapse" data-bs-parent="#docFaq"><div class="accordion-body">No. A clear scan or photo is enough for a certified translation. You submit the copy of your original together with our translation.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#docFaq2" aria-expanded="false">Can you translate a document with several languages on it?</button></h3>
+            <div id="docFaq2" class="accordion-collapse collapse" data-bs-parent="#docFaq"><div class="accordion-body">Yes. Tell us which parts need translating. Text already in the target language is kept as it is.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#docFaq3" aria-expanded="false">What if my document is very long?</button></h3>
+            <div id="docFaq3" class="accordion-collapse collapse" data-bs-parent="#docFaq"><div class="accordion-body">For documents over 20 pages we confirm a delivery date before you pay, and business accounts get volume pricing.</div></div>
+          </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8"><h2>Upload your document and see the price</h2><p>Most documents are ready in 24 hours.</p></div>
+        <div class="col-lg-4 text-lg-end"><div class="cta-btns">
+          <a href="order.html" class="btn btn-white btn-lg">Start your order</a>
+          <a href="contact.html" class="btn btn-outline-white btn-lg">Contact us</a>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER — reuse on every page
+========================================================== -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4 col-md-12">
+          <a class="brand brand-light" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <rect width="40" height="40" rx="11" fill="#1C995E"/>
+                <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+                <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">Burok<span>Translation</span></span>
+          </a>
+          <p class="footer-about">Certified human translation for immigration, education, legal and business documents in 70+ languages.</p>
+          <ul class="footer-contact list-unstyled">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li><i class="fa-solid fa-location-dot"></i>350 Fifth Avenue, Suite 4100, New York, NY</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Services</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="certified.html">Certified translation</a></li>
+            <li><a href="standard.html">Standard translation</a></li>
+            <li><a href="#">Notarization</a></li>
+            <li><a href="#">Apostille</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Solutions</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="languages.html">By language</a></li>
+            <li><a href="documents.html">By document</a></li>
+            <li><a href="use-cases.html">By use case</a></li>
+            <li><a href="industries.html">By industry</a></li>
+            <li><a href="#">Business accounts</a></li>
+            <li><a href="#">Translation API</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Company</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="translator.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Help</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="track.html">Track an order</a></li>
+            <li><a href="refund-policy.html#guarantee">Acceptance guarantee</a></li>
+            <li><a href="refund-policy.html">Refund policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-newsletter">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h6>Translation tips and immigration updates, once a month</h6>
+        </div>
+        <div class="col-lg-6">
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" class="form-control" id="newsEmail" placeholder="Your email address" aria-label="Email address" required>
+            <button class="btn btn-brand" type="submit">Subscribe</button>
+          </form>
+          <small class="news-msg" id="newsMsg" role="status"></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; <span id="year">2026</span> Burok Translation. All rights reserved.</p>
+        </div>
+        <div class="col-md-6">
+          <div class="footer-bottom-right">
+            <a href="#">Terms</a><a href="privacy-policy.html">Privacy</a><a href="#">Security</a><a href="sitemap.html">Sitemap</a>
+            <div class="footer-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     MOBILE APP TAB BAR — reuse on every page (phones only)
+========================================================== -->
+<nav class="app-tabbar d-md-none" aria-label="Quick navigation">
+  <a href="index.html" class="tab-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#servicesSheet" aria-controls="servicesSheet"><i class="fa-solid fa-layer-group"></i><span>Services</span></button>
+  <a href="order.html" class="tab-item tab-fab" aria-label="Start an order"><span class="fab-circle"><i class="fa-solid fa-plus"></i></span><span>Order</span></a>
+  <a href="index.html#languages" class="tab-item"><i class="fa-solid fa-language"></i><span>Languages</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
+</nav>
+
+<!-- Services bottom sheet (opens from the tab bar on phones) -->
+<div class="offcanvas offcanvas-bottom service-sheet d-md-none" tabindex="-1" id="servicesSheet" aria-labelledby="servicesSheetLabel">
+  <div class="sheet-handle" aria-hidden="true"><span></span></div>
+  <div class="offcanvas-header">
+    <div>
+      <h5 class="offcanvas-title" id="servicesSheetLabel">Our services</h5>
+      <small>Pick what you need to translate</small>
+    </div>
+    <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close services"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="sheet-list list-unstyled mb-0">
+      <li><a href="certified.html" class="sheet-item">
+        <span class="sheet-icon sheet-icon-brand"><i class="fa-solid fa-stamp"></i></span>
+        <span class="sheet-text"><strong>Certified translation</strong><small>Official, signed, accepted by USCIS</small></span>
+        <span class="sheet-price">$22<small>/page</small></span>
+      </a></li>
+      <li><a href="standard.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-file-pen"></i></span>
+        <span class="sheet-text"><strong>Standard translation</strong><small>Editable Word file, any purpose</small></span>
+        <span class="sheet-price">$0.08<small>/word</small></span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-certificate"></i></span>
+        <span class="sheet-text"><strong>Notarization &amp; apostille</strong><small>Add-ons for courts and embassies</small></span>
+        <span class="sheet-price">+$19.95</span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-bolt"></i></span>
+        <span class="sheet-text"><strong>Rush delivery</strong><small>Ready in 12 hours</small></span>
+        <span class="sheet-price">+50%</span>
+      </a></li>
+      <li><a href="index.html#documents" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-folder-open"></i></span>
+        <span class="sheet-text"><strong>Document types</strong><small>Birth certificates, diplomas, bank statements</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+      <li><a href="contact.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-building"></i></span>
+        <span class="sheet-text"><strong>Business accounts</strong><small>Team billing and volume pricing</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+    </ul>
+    <a href="index.html#quote" class="btn btn-brand w-100 sheet-cta">Get a free quote</a>
+  </div>
+</div>
+
+<!-- Back to top -->
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/solutions.js"></script>
+</body>
+</html>

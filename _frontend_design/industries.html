@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C995E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Burok">
+  <title>Translation by Industry | Burok Translation</title>
+  <meta name="description" content="Specialist translation for legal, immigration, education, healthcare, finance, government, technology and manufacturing teams.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Site styles (shared by every page) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Demo-image fallback: swaps any image that fails to load for a placeholder -->
+  <script>
+    document.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t.tagName === 'IMG' && !t.dataset.fallback) {
+        t.dataset.fallback = '1';
+        t.src = 'https://picsum.photos/seed/' + encodeURIComponent(t.alt || 'burok') + '/800/600';
+      }
+    }, true);
+  </script>
+</head>
+<body class="page-solutions page-industries">
+
+<!-- =========================================================
+     HEADER (top bar + navigation) — reuse on every page
+========================================================== -->
+<header class="site-header" id="top">
+
+  <!-- Top bar -->
+  <div class="topbar d-none d-md-block">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-md-8">
+          <ul class="topbar-info list-unstyled mb-0">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li class="d-none d-lg-flex"><i class="fa-solid fa-headset"></i>Support open 24/7</li>
+          </ul>
+        </div>
+        <div class="col-lg-5 col-md-4">
+          <div class="topbar-right">
+            <a href="track.html" class="topbar-link d-none d-lg-inline-flex"><i class="fa-solid fa-magnifying-glass"></i>Track an order</a>
+            <div class="topbar-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation bar (sticks to the top while scrolling) -->
+<nav class="navbar navbar-expand-lg main-nav sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <rect width="40" height="40" rx="11" fill="#1C995E"/>
+          <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+          <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">Burok<span>Translation</span></span>
+    </a>
+
+    <!-- Mobile / tablet app-bar actions -->
+    <div class="appbar-actions d-lg-none">
+      <a href="tel:+18005550199" class="appbar-btn" aria-label="Call support"><i class="fa-solid fa-phone"></i></a>
+      <button class="appbar-btn navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Open menu">
+        <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
+      </button>
+    </div>
+
+    <!-- Menu: inline on desktop, slide-in drawer on tablet & mobile -->
+    <div class="offcanvas offcanvas-end nav-drawer" tabindex="-1" id="navMenu" aria-labelledby="navMenuLabel">
+      <div class="offcanvas-header">
+        <a class="brand" href="index.html" id="navMenuLabel">
+          <span class="brand-mark" aria-hidden="true"><img src="assets/img/favicon.svg" width="36" height="36" alt=""></span>
+          <span class="brand-text">Burok<span>Translation</span></span>
+        </a>
+        <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="offcanvas-body">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+          <ul class="dropdown-menu nav-dropdown">
+            <li><a class="dropdown-item" href="certified.html"><i class="fa-solid fa-stamp"></i><span><strong>Certified Translation</strong><small>Signed, official, from $22 per page</small></span></a></li>
+            <li><a class="dropdown-item" href="standard.html"><i class="fa-solid fa-file-pen"></i><span><strong>Standard Translation</strong><small>Editable files, from $0.08 per word</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-stamp"></i><span><strong>Notarization &amp; Apostille</strong><small>Add-ons for official submissions</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-building"></i><span><strong>Business Accounts</strong><small>Team billing and volume rates</small></span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown dropdown-mega">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Solutions</a>
+          <div class="dropdown-menu mega-menu">
+            <div class="row g-4">
+              <div class="col-lg-3 col-6">
+                <h6><a href="languages.html">By language</a></h6>
+                <a href="languages.html?q=Spanish">Spanish</a><a href="languages.html?q=Arabic">Arabic</a><a href="languages.html?q=Chinese">Chinese</a><a href="languages.html?q=Bengali">Bengali</a><a href="languages.html?q=French">French</a><a href="languages.html" class="mega-all">All 70+ languages</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="documents.html">By document</a></h6>
+                <a href="documents.html?q=Birth%20certificate">Birth certificate</a><a href="documents.html?q=Transcripts">Diploma &amp; transcripts</a><a href="documents.html?q=Marriage%20certificate">Marriage certificate</a><a href="documents.html?q=Bank%20statement">Bank statement</a><a href="documents.html?q=Driver">Driver's license</a><a href="documents.html" class="mega-all">All document types</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="use-cases.html">By use case</a></h6>
+                <a href="use-cases.html#green-card">Immigration (USCIS)</a><a href="use-cases.html#admission">University admission</a><a href="use-cases.html#court">Court &amp; legal</a><a href="use-cases.html#medical">Medical records</a><a href="use-cases.html#visa">Visa applications</a><a href="use-cases.html" class="mega-all">All use cases</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="industries.html" class="active" aria-current="page">By industry</a></h6>
+                <a href="industries.html#legal">Legal</a><a href="industries.html#education">Education</a><a href="industries.html#healthcare">Healthcare</a><a href="industries.html#finance">Finance and banking</a><a href="industries.html#technology">Technology</a><a href="industries.html" class="mega-all">All industries</a>
+              </div>
+              <div class="col-12">
+                <div class="mega-promo">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <p>Every certified translation is covered by our acceptance guarantee.</p>
+                  <a href="refund-policy.html#guarantee" class="link-arrow">How the guarantee works</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Company</a>
+          <ul class="dropdown-menu nav-dropdown nav-dropdown-sm">
+            <li><a class="dropdown-item" href="about.html">About us</a></li>
+            <li><a class="dropdown-item" href="reviews.html">Customer reviews</a></li>
+            <li><a class="dropdown-item" href="translator.html">Become a translator</a></li>
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" aria-label="Log in"><i class="fa-regular fa-user"></i><span class="login-text">Log in</span></a>
+        <a href="order.html" class="btn btn-brand">Order now</a>
+      </div>
+
+      <!-- Drawer extras (tablet & mobile only) -->
+      <div class="drawer-help d-lg-none">
+        <div class="drawer-help-icon"><i class="fa-solid fa-headset"></i></div>
+        <div>
+          <strong>Need help choosing?</strong>
+          <span>Our team replies in about 10 minutes, any time.</span>
+          <a href="tel:+18005550199">+1 (800) 555-0199</a>
+        </div>
+      </div>
+      <div class="drawer-social d-lg-none">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="sol-hero ind-hero">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-9 col-xl-8">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb page-crumb justify-content-center">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><span>Solutions</span></li>
+            <li class="breadcrumb-item active" aria-current="page">By industry</li>
+          </ol>
+        </nav>
+        <h1 class="page-title">Translation built around how your industry works</h1>
+        <p class="page-lead mx-auto">Specialist linguists, shared glossaries and the security your sector needs, with one team that knows your documents.</p>
+        <div class="about-hero-cta justify-content-center">
+          <a href="contact.html?topic=business" class="btn btn-brand btn-lg">Talk to sales</a>
+          <a href="#industries" class="btn btn-outline-ink btn-lg">Find your industry</a>
+        </div>
+        <ul class="sol-stats list-unstyled"><li><strong>8</strong><span>industries</span></li><li><strong>600+</strong><span>business clients</span></li><li><strong>$17</strong><span>per page at volume</span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="container"><nav class="legal-tabs sol-switch" aria-label="Solutions"><a href="languages.html" class="legal-tab"><i class="fa-solid fa-language"></i>By language</a><a href="documents.html" class="legal-tab"><i class="fa-solid fa-file-lines"></i>By document</a><a href="use-cases.html" class="legal-tab"><i class="fa-solid fa-route"></i>By use case</a><a href="industries.html" class="legal-tab active" aria-current="page"><i class="fa-solid fa-industry"></i>By industry</a></nav></div>
+
+<section class="section ind-section" id="industries">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        <div class="ind-nav" role="tablist" aria-label="Industries" aria-orientation="vertical">
+          <button class="ind-tab active" id="tab-legal" data-bs-toggle="pill" data-bs-target="#pane-legal" type="button" role="tab" aria-controls="pane-legal" aria-selected="true" data-ind="legal"><i class="fa-solid fa-scale-balanced"></i><span>Legal</span></button>
+          <button class="ind-tab" id="tab-immigration" data-bs-toggle="pill" data-bs-target="#pane-immigration" type="button" role="tab" aria-controls="pane-immigration" aria-selected="false" data-ind="immigration"><i class="fa-solid fa-passport"></i><span>Immigration services</span></button>
+          <button class="ind-tab" id="tab-education" data-bs-toggle="pill" data-bs-target="#pane-education" type="button" role="tab" aria-controls="pane-education" aria-selected="false" data-ind="education"><i class="fa-solid fa-graduation-cap"></i><span>Education</span></button>
+          <button class="ind-tab" id="tab-healthcare" data-bs-toggle="pill" data-bs-target="#pane-healthcare" type="button" role="tab" aria-controls="pane-healthcare" aria-selected="false" data-ind="healthcare"><i class="fa-solid fa-stethoscope"></i><span>Healthcare and life sciences</span></button>
+          <button class="ind-tab" id="tab-finance" data-bs-toggle="pill" data-bs-target="#pane-finance" type="button" role="tab" aria-controls="pane-finance" aria-selected="false" data-ind="finance"><i class="fa-solid fa-building-columns"></i><span>Finance and banking</span></button>
+          <button class="ind-tab" id="tab-government" data-bs-toggle="pill" data-bs-target="#pane-government" type="button" role="tab" aria-controls="pane-government" aria-selected="false" data-ind="government"><i class="fa-solid fa-landmark"></i><span>Government and public sector</span></button>
+          <button class="ind-tab" id="tab-technology" data-bs-toggle="pill" data-bs-target="#pane-technology" type="button" role="tab" aria-controls="pane-technology" aria-selected="false" data-ind="technology"><i class="fa-solid fa-laptop-code"></i><span>Technology and SaaS</span></button>
+          <button class="ind-tab" id="tab-manufacturing" data-bs-toggle="pill" data-bs-target="#pane-manufacturing" type="button" role="tab" aria-controls="pane-manufacturing" aria-selected="false" data-ind="manufacturing"><i class="fa-solid fa-industry"></i><span>Manufacturing and engineering</span></button>
+        </div>
+      </div>
+      <div class="col-lg-9">
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="pane-legal" role="tabpanel" aria-labelledby="tab-legal" tabindex="0">
+            <div class="ind-pane">
+              <div class="ind-media">
+                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1000&h=560&fit=crop" alt="" loading="lazy">
+                <div class="ind-stat"><strong>60%</strong><span>faster turnaround for litigation teams</span></div>
+              </div>
+              <div class="ind-body">
+                <span class="post-cat-inline"><i class="fa-solid fa-scale-balanced"></i> Legal</span>
+                <h3>Translations that hold up in court</h3>
+                <p>Litigation, arbitration and cross-border deals depend on exact wording. Our legal linguists have courtroom experience and work under NDA from the first page.</p>
+                <div class="ind-cols">
+                  <div>
+                    <h4>What we translate</h4>
+                    <ul class="ind-docs list-unstyled"><li>Contracts and agreements</li><li>Court judgments</li><li>Affidavits and witness statements</li><li>Evidence and discovery</li><li>Patents</li><li>Powers of attorney</li></ul>
+                  </div>
+                  <div>
+                    <h4>Why teams choose us</h4>
+                    <ul class="ind-why list-unstyled"><li><span><i class="fa-solid fa-user-lock"></i></span><div><strong>NDA before upload</strong><small>Matter-level confidentiality for every file.</small></div></li><li><span><i class="fa-solid fa-stamp"></i></span><div><strong>Notarized affidavits</strong><small>Certificates of accuracy courts accept.</small></div></li><li><span><i class="fa-solid fa-bolt"></i></span><div><strong>Same-day for filings</strong><small>Rush teams for court deadlines.</small></div></li></ul>
+                  </div>
+                </div>
+                <div class="ind-actions">
+                  <a href="contact.html?topic=business" class="btn btn-brand">Talk to our legal team</a>
+                  <a href="order.html" class="btn btn-outline-ink">Start a single order</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pane-immigration" role="tabpanel" aria-labelledby="tab-immigration" tabindex="0">
+            <div class="ind-pane">
+              <div class="ind-media">
+                <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1000&h=560&fit=crop" alt="" loading="lazy">
+                <div class="ind-stat"><strong>100%</strong><span>USCIS acceptance across partner firms</span></div>
+              </div>
+              <div class="ind-body">
+                <span class="post-cat-inline"><i class="fa-solid fa-passport"></i> Immigration services</span>
+                <h3>A translation partner for every client file</h3>
+                <p>Immigration attorneys and visa agencies send us documents in dozens of languages every week. We format each one for USCIS, consulates and immigration courts.</p>
+                <div class="ind-cols">
+                  <div>
+                    <h4>What we translate</h4>
+                    <ul class="ind-docs list-unstyled"><li>Birth and marriage certificates</li><li>Police clearances</li><li>Divorce decrees</li><li>Bank and tax records</li><li>Asylum evidence</li><li>Military records</li></ul>
+                  </div>
+                  <div>
+                    <h4>Why teams choose us</h4>
+                    <ul class="ind-why list-unstyled"><li><span><i class="fa-solid fa-folder-tree"></i></span><div><strong>Organised by client</strong><small>Orders grouped by case so nothing gets lost.</small></div></li><li><span><i class="fa-solid fa-shield-halved"></i></span><div><strong>Acceptance guarantee</strong><small>Rejected? We fix it or refund the order.</small></div></li><li><span><i class="fa-solid fa-file-invoice"></i></span><div><strong>One monthly invoice</strong><small>Bill clients without chasing receipts.</small></div></li></ul>
+                  </div>
+                </div>
+                <div class="ind-actions">
+                  <a href="contact.html?topic=business" class="btn btn-brand">Talk to our immigration team</a>
+                  <a href="order.html" class="btn btn-outline-ink">Start a single order</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pane-education" role="tabpanel" aria-labelledby="tab-education" tabindex="0">
+            <div class="ind-pane">
+              <div class="ind-media">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1000&h=560&fit=crop" alt="" loading="lazy">
+                <div class="ind-stat"><strong>350+</strong><span>schools and universities served</span></div>
+              </div>
+              <div class="ind-body">
+                <span class="post-cat-inline"><i class="fa-solid fa-graduation-cap"></i> Education</span>
+                <h3>Admissions and records, handled with care</h3>
+                <p>Universities, schools and evaluation services rely on us for transcripts, diplomas and student communications, with grading scales and course titles kept exactly as issued.</p>
+                <div class="ind-cols">
+                  <div>
+                    <h4>What we translate</h4>
+                    <ul class="ind-docs list-unstyled"><li>Transcripts and diplomas</li><li>Course descriptions</li><li>Recommendation letters</li><li>Student handbooks</li><li>Research papers</li><li>Parent communications</li></ul>
+                  </div>
+                  <div>
+                    <h4>Why teams choose us</h4>
+                    <ul class="ind-why list-unstyled"><li><span><i class="fa-solid fa-table"></i></span><div><strong>Layouts kept</strong><small>Tables, grades and seals mirror the original.</small></div></li><li><span><i class="fa-solid fa-book"></i></span><div><strong>Course glossaries</strong><small>The same course name translated the same way.</small></div></li><li><span><i class="fa-solid fa-envelope"></i></span><div><strong>Sealed paper copies</strong><small>Mailed straight to admissions offices.</small></div></li></ul>
+                  </div>
+                </div>
+                <div class="ind-actions">
+                  <a href="contact.html?topic=business" class="btn btn-brand">Talk to our education team</a>
+                  <a href="order.html" class="btn btn-outline-ink">Start a single order</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pane-healthcare" role="tabpanel" aria-labelledby="tab-healthcare" tabindex="0">
+            <div class="ind-pane">
+              <div class="ind-media">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000&h=560&fit=crop" alt="" loading="lazy">
+                <div class="ind-stat"><strong>40+</strong><span>hospitals and clinics</span></div>
+              </div>
+              <div class="ind-body">
+                <span class="post-cat-inline"><i class="fa-solid fa-stethoscope"></i> Healthcare and life sciences</span>
+                <h3>Clinical accuracy, patient-ready language</h3>
+                <p>Hospitals, clinics and research teams use Burok for patient records, consent forms and study documents, translated by linguists trained in medical terminology.</p>
+                <div class="ind-cols">
+                  <div>
+                    <h4>What we translate</h4>
+                    <ul class="ind-docs list-unstyled"><li>Medical records</li><li>Discharge summaries</li><li>Informed consent forms</li><li>Patient instructions</li><li>Clinical study documents</li><li>Device manuals</li></ul>
+                  </div>
+                  <div>
+                    <h4>Why teams choose us</h4>
+                    <ul class="ind-why list-unstyled"><li><span><i class="fa-solid fa-notes-medical"></i></span><div><strong>Medical linguists</strong><small>Translators with clinical backgrounds.</small></div></li><li><span><i class="fa-solid fa-user-shield"></i></span><div><strong>HIPAA-aligned handling</strong><small>Access limited to your assigned team.</small></div></li><li><span><i class="fa-solid fa-language"></i></span><div><strong>Plain-language versions</strong><small>Patient materials people can understand.</small></div></li></ul>
+                  </div>
+                </div>
+                <div class="ind-actions">
+                  <a href="contact.html?topic=business" class="btn btn-brand">Talk to our healthcare team</a>
+                  <a href="order.html" class="btn btn-outline-ink">Start a single order</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pane-finance" role="tabpanel" aria-labelledby="tab-finance" tabindex="0">
+            <div class="ind-pane">
+              <div class="ind-media">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1000&h=560&fit=crop" alt="" loading="lazy">
+                <div class="ind-stat"><strong>2x</strong><span>number checks on every page</span></div>
+              </div>
+              <div class="ind-body">
+                <span class="post-cat-inline"><i class="fa-solid fa-building-columns"></i> Finance and banking</span>
+                <h3>Numbers that match, down to the decimal</h3>
+                <p>Banks, lenders and accounting firms send us statements, audits and KYC documents. Every figure is checked twice, and formats follow your local standards.</p>
+                <div class="ind-cols">
+                  <div>
+                    <h4>What we translate</h4>
+                    <ul class="ind-docs list-unstyled"><li>Bank statements</li><li>Annual reports</li><li>Audit reports</li><li>KYC and onboarding documents</li><li>Loan agreements</li><li>Tax returns</li></ul>
+                  </div>
+                  <div>
+                    <h4>Why teams choose us</h4>
+                    <ul class="ind-why list-unstyled"><li><span><i class="fa-solid fa-calculator"></i></span><div><strong>Two-step number check</strong><small>Every figure compared against the source.</small></div></li><li><span><i class="fa-solid fa-lock"></i></span><div><strong>Encrypted end to end</strong><small>Files encrypted in transit and at rest.</small></div></li><li><span><i class="fa-solid fa-clock"></i></span><div><strong>Quarter-end capacity</strong><small>Extra linguists booked for reporting season.</small></div></li></ul>
+                  </div>
+                </div>
+                <div class="ind-actions">
+                  <a href="contact.html?topic=business" class="btn btn-brand">Talk to our finance team</a>
+                  <a href="order.html" class="btn btn-outline-ink">Start a single order</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pane-government" role="tabpanel" aria-labelledby="tab-government" tabindex="0">
+            <div class="ind-pane">
+              <div class="ind-media">
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1000&h=560&fit=crop" alt="" loading="lazy">
+                <div class="ind-stat"><strong>70+</strong><span>community languages</span></div>
+              </div>
+              <div class="ind-body">
+                <span class="post-cat-inline"><i class="fa-solid fa-landmark"></i> Government and public sector</span>
+                <h3>Public information everyone can read</h3>
+                <p>Agencies and councils translate notices, forms and services so every resident can use them. We work to accessibility standards and public procurement rules.</p>
+                <div class="ind-cols">
+                  <div>
+                    <h4>What we translate</h4>
+                    <ul class="ind-docs list-unstyled"><li>Public notices</li><li>Application forms</li><li>Benefits information</li><li>Court and police forms</li><li>Election materials</li><li>Websites</li></ul>
+                  </div>
+                  <div>
+                    <h4>Why teams choose us</h4>
+                    <ul class="ind-why list-unstyled"><li><span><i class="fa-solid fa-universal-access"></i></span><div><strong>Accessible formats</strong><small>Plain language and accessible documents.</small></div></li><li><span><i class="fa-solid fa-file-contract"></i></span><div><strong>Procurement ready</strong><small>Framework agreements and clear rate cards.</small></div></li><li><span><i class="fa-solid fa-language"></i></span><div><strong>Community languages</strong><small>Including less common languages.</small></div></li></ul>
+                  </div>
+                </div>
+                <div class="ind-actions">
+                  <a href="contact.html?topic=business" class="btn btn-brand">Talk to our government team</a>
+                  <a href="order.html" class="btn btn-outline-ink">Start a single order</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pane-technology" role="tabpanel" aria-labelledby="tab-technology" tabindex="0">
+            <div class="ind-pane">
+              <div class="ind-media">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&h=560&fit=crop" alt="" loading="lazy">
+                <div class="ind-stat"><strong>24h</strong><span>for most release updates</span></div>
+              </div>
+              <div class="ind-body">
+                <span class="post-cat-inline"><i class="fa-solid fa-laptop-code"></i> Technology and SaaS</span>
+                <h3>Launch in new markets without slowing releases</h3>
+                <p>Software teams send strings, help centers and legal terms through our API, so every release goes live in every language at the same time.</p>
+                <div class="ind-cols">
+                  <div>
+                    <h4>What we translate</h4>
+                    <ul class="ind-docs list-unstyled"><li>App and UI strings</li><li>Help center articles</li><li>Terms and privacy policies</li><li>Marketing pages</li><li>Release notes</li><li>Support macros</li></ul>
+                  </div>
+                  <div>
+                    <h4>Why teams choose us</h4>
+                    <ul class="ind-why list-unstyled"><li><span><i class="fa-solid fa-code"></i></span><div><strong>Translation API</strong><small>Send and receive files from your own systems.</small></div></li><li><span><i class="fa-solid fa-repeat"></i></span><div><strong>Translation memory</strong><small>Pay less for text you&#x27;ve translated before.</small></div></li><li><span><i class="fa-solid fa-code-branch"></i></span><div><strong>Built for releases</strong><small>Fast turnaround on small, frequent updates.</small></div></li></ul>
+                  </div>
+                </div>
+                <div class="ind-actions">
+                  <a href="contact.html?topic=business" class="btn btn-brand">Talk to our technology team</a>
+                  <a href="order.html" class="btn btn-outline-ink">Start a single order</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pane-manufacturing" role="tabpanel" aria-labelledby="tab-manufacturing" tabindex="0">
+            <div class="ind-pane">
+              <div class="ind-media">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1000&h=560&fit=crop" alt="" loading="lazy">
+                <div class="ind-stat"><strong>15k</strong><span>pages of manuals a year</span></div>
+              </div>
+              <div class="ind-body">
+                <span class="post-cat-inline"><i class="fa-solid fa-industry"></i> Manufacturing and engineering</span>
+                <h3>Technical documents your teams can trust</h3>
+                <p>Manufacturers and engineering firms translate manuals, safety sheets and specifications, with terminology locked down in shared glossaries.</p>
+                <div class="ind-cols">
+                  <div>
+                    <h4>What we translate</h4>
+                    <ul class="ind-docs list-unstyled"><li>User and service manuals</li><li>Safety data sheets</li><li>Technical specifications</li><li>Training materials</li><li>Quality certificates</li><li>Supplier contracts</li></ul>
+                  </div>
+                  <div>
+                    <h4>Why teams choose us</h4>
+                    <ul class="ind-why list-unstyled"><li><span><i class="fa-solid fa-book-open"></i></span><div><strong>Locked glossaries</strong><small>Part names translated the same way every time.</small></div></li><li><span><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>Safety-critical review</strong><small>A second engineer-linguist on safety text.</small></div></li><li><span><i class="fa-solid fa-pen-ruler"></i></span><div><strong>Desktop publishing</strong><small>Diagrams and layouts rebuilt in your format.</small></div></li></ul>
+                  </div>
+                </div>
+                <div class="ind-actions">
+                  <a href="contact.html?topic=business" class="btn btn-brand">Talk to our manufacturing team</a>
+                  <a href="order.html" class="btn btn-outline-ink">Start a single order</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-mint ind-features">
+  <div class="container">
+    <div class="row justify-content-center"><div class="col-lg-7 text-center"><div class="section-head"><h2>Included with every business account</h2><p>Whatever your industry, these come as standard.</p></div></div></div>
+    <div class="row g-3 g-lg-4"><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-user-tie"></i></div><h3>Dedicated project manager</h3><p>One person who knows your account, your deadlines and your terminology.</p></div></div><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-book"></i></div><h3>Glossaries and translation memory</h3><p>Approved terms reused on every order, and lower rates on repeated text.</p></div></div><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-code"></i></div><h3>API and integrations</h3><p>Send files from your own system or from shared folders.</p></div></div><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Volume pricing</h3><p>Certified pages from $17 as your monthly volume grows.</p></div></div><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><h3>One monthly invoice</h3><p>Net-30 terms, cost centers and purchase order numbers.</p></div></div><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-users"></i></div><h3>Team accounts</h3><p>Unlimited users, shared order history and role-based access.</p></div></div></div>
+  </div>
+</section>
+
+<section class="section ind-flow">
+  <div class="container">
+    <div class="row justify-content-center"><div class="col-lg-7 text-center"><div class="section-head"><h2>How we start working with your team</h2></div></div></div>
+    <ol class="process-track list-unstyled ind-track">
+      <li><span class="pt-num">1</span><h3>Discovery call</h3><p>We learn your documents, volumes and deadlines.</p><small>30 minutes</small></li>
+      <li><span class="pt-num">2</span><h3>Glossary setup</h3><p>Your approved terms and style rules, agreed up front.</p><small>Week 1</small></li>
+      <li><span class="pt-num">3</span><h3>Pilot project</h3><p>A first batch so you can check quality and speed.</p><small>Week 1 to 2</small></li>
+      <li><span class="pt-num">4</span><h3>Ongoing work</h3><p>Orders by upload, email or API, billed monthly.</p><small>From week 2</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section case-section bg-ink">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">
+        <span class="case-label">Customer story</span>
+        <h2 class="case-title">How a 40-lawyer immigration firm cut translation turnaround from 5 days to 1</h2>
+        <p class="case-text">Before Burok, the firm worked with four freelance translators and tracked every file by email. Today, paralegals upload documents straight from each case, and certified translations come back the next day, grouped by client.</p>
+        <figure class="case-quote">
+          <blockquote>"We stopped chasing translations. They just arrive, correctly formatted, every time."</blockquote>
+          <figcaption>Managing partner, immigration law firm</figcaption>
+        </figure>
+      </div>
+      <div class="col-lg-6">
+        <div class="case-metrics">
+          <div><strong>1 day</strong><span>average turnaround, down from 5</span></div>
+          <div><strong>3,200</strong><span>pages translated a year</span></div>
+          <div><strong>0</strong><span>rejected translations</span></div>
+          <div><strong>1</strong><span>monthly invoice instead of dozens</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section trust-section">
+  <div class="container">
+    <div class="row justify-content-center"><div class="col-lg-7 text-center"><div class="section-head"><h2>Security your compliance team will approve</h2></div></div></div>
+    <div class="row g-3 g-lg-4">
+      <div class="col-6 col-lg-3"><div class="cred"><i class="fa-solid fa-lock"></i><strong>Encryption</strong><small>TLS in transit, AES-256 at rest</small></div></div>
+      <div class="col-6 col-lg-3"><div class="cred"><i class="fa-solid fa-file-signature"></i><strong>NDAs</strong><small>Signed by every linguist</small></div></div>
+      <div class="col-6 col-lg-3"><div class="cred"><i class="fa-solid fa-user-shield"></i><strong>Access control</strong><small>Only your assigned team</small></div></div>
+      <div class="col-6 col-lg-3"><div class="cred"><i class="fa-solid fa-trash-can"></i><strong>Data deletion</strong><small>On request, or after 90 days</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8"><h2>Let's talk about your documents</h2><p>A 30-minute call is enough to quote your volume and set up a pilot.</p></div>
+        <div class="col-lg-4 text-lg-end"><div class="cta-btns">
+          <a href="contact.html?topic=business" class="btn btn-white btn-lg">Talk to sales</a>
+          <a href="pricing.html" class="btn btn-outline-white btn-lg">See pricing</a>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER — reuse on every page
+========================================================== -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4 col-md-12">
+          <a class="brand brand-light" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <rect width="40" height="40" rx="11" fill="#1C995E"/>
+                <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+                <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">Burok<span>Translation</span></span>
+          </a>
+          <p class="footer-about">Certified human translation for immigration, education, legal and business documents in 70+ languages.</p>
+          <ul class="footer-contact list-unstyled">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li><i class="fa-solid fa-location-dot"></i>350 Fifth Avenue, Suite 4100, New York, NY</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Services</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="certified.html">Certified translation</a></li>
+            <li><a href="standard.html">Standard translation</a></li>
+            <li><a href="#">Notarization</a></li>
+            <li><a href="#">Apostille</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Solutions</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="languages.html">By language</a></li>
+            <li><a href="documents.html">By document</a></li>
+            <li><a href="use-cases.html">By use case</a></li>
+            <li><a href="industries.html">By industry</a></li>
+            <li><a href="#">Business accounts</a></li>
+            <li><a href="#">Translation API</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Company</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="translator.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Help</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="track.html">Track an order</a></li>
+            <li><a href="refund-policy.html#guarantee">Acceptance guarantee</a></li>
+            <li><a href="refund-policy.html">Refund policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-newsletter">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h6>Translation tips and immigration updates, once a month</h6>
+        </div>
+        <div class="col-lg-6">
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" class="form-control" id="newsEmail" placeholder="Your email address" aria-label="Email address" required>
+            <button class="btn btn-brand" type="submit">Subscribe</button>
+          </form>
+          <small class="news-msg" id="newsMsg" role="status"></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; <span id="year">2026</span> Burok Translation. All rights reserved.</p>
+        </div>
+        <div class="col-md-6">
+          <div class="footer-bottom-right">
+            <a href="#">Terms</a><a href="privacy-policy.html">Privacy</a><a href="#">Security</a><a href="sitemap.html">Sitemap</a>
+            <div class="footer-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     MOBILE APP TAB BAR — reuse on every page (phones only)
+========================================================== -->
+<nav class="app-tabbar d-md-none" aria-label="Quick navigation">
+  <a href="index.html" class="tab-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#servicesSheet" aria-controls="servicesSheet"><i class="fa-solid fa-layer-group"></i><span>Services</span></button>
+  <a href="order.html" class="tab-item tab-fab" aria-label="Start an order"><span class="fab-circle"><i class="fa-solid fa-plus"></i></span><span>Order</span></a>
+  <a href="index.html#languages" class="tab-item"><i class="fa-solid fa-language"></i><span>Languages</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
+</nav>
+
+<!-- Services bottom sheet (opens from the tab bar on phones) -->
+<div class="offcanvas offcanvas-bottom service-sheet d-md-none" tabindex="-1" id="servicesSheet" aria-labelledby="servicesSheetLabel">
+  <div class="sheet-handle" aria-hidden="true"><span></span></div>
+  <div class="offcanvas-header">
+    <div>
+      <h5 class="offcanvas-title" id="servicesSheetLabel">Our services</h5>
+      <small>Pick what you need to translate</small>
+    </div>
+    <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close services"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="sheet-list list-unstyled mb-0">
+      <li><a href="certified.html" class="sheet-item">
+        <span class="sheet-icon sheet-icon-brand"><i class="fa-solid fa-stamp"></i></span>
+        <span class="sheet-text"><strong>Certified translation</strong><small>Official, signed, accepted by USCIS</small></span>
+        <span class="sheet-price">$22<small>/page</small></span>
+      </a></li>
+      <li><a href="standard.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-file-pen"></i></span>
+        <span class="sheet-text"><strong>Standard translation</strong><small>Editable Word file, any purpose</small></span>
+        <span class="sheet-price">$0.08<small>/word</small></span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-certificate"></i></span>
+        <span class="sheet-text"><strong>Notarization &amp; apostille</strong><small>Add-ons for courts and embassies</small></span>
+        <span class="sheet-price">+$19.95</span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-bolt"></i></span>
+        <span class="sheet-text"><strong>Rush delivery</strong><small>Ready in 12 hours</small></span>
+        <span class="sheet-price">+50%</span>
+      </a></li>
+      <li><a href="index.html#documents" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-folder-open"></i></span>
+        <span class="sheet-text"><strong>Document types</strong><small>Birth certificates, diplomas, bank statements</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+      <li><a href="contact.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-building"></i></span>
+        <span class="sheet-text"><strong>Business accounts</strong><small>Team billing and volume pricing</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+    </ul>
+    <a href="index.html#quote" class="btn btn-brand w-100 sheet-cta">Get a free quote</a>
+  </div>
+</div>
+
+<!-- Back to top -->
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/solutions.js"></script>
+</body>
+</html>

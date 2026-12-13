@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C995E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Burok">
+  <title>Create an Account | Burok Translation</title>
+  <meta name="description" content="Create a free Burok Translation account to track orders, keep your translations and check out faster.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Site styles (shared by every page) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Demo-image fallback: swaps any image that fails to load for a placeholder -->
+  <script>
+    document.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t.tagName === 'IMG' && !t.dataset.fallback) {
+        t.dataset.fallback = '1';
+        t.src = 'https://picsum.photos/seed/' + encodeURIComponent(t.alt || 'burok') + '/800/600';
+      }
+    }, true);
+  </script>
+</head>
+<body class="page-auth">
+
+<!-- =========================================================
+     HEADER (top bar + navigation) — reuse on every page
+========================================================== -->
+<header class="site-header" id="top">
+
+  <!-- Top bar -->
+  <div class="topbar d-none d-md-block">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-md-8">
+          <ul class="topbar-info list-unstyled mb-0">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li class="d-none d-lg-flex"><i class="fa-solid fa-headset"></i>Support open 24/7</li>
+          </ul>
+        </div>
+        <div class="col-lg-5 col-md-4">
+          <div class="topbar-right">
+            <a href="track.html" class="topbar-link d-none d-lg-inline-flex"><i class="fa-solid fa-magnifying-glass"></i>Track an order</a>
+            <div class="topbar-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation bar (sticks to the top while scrolling) -->
+<nav class="navbar navbar-expand-lg main-nav sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <rect width="40" height="40" rx="11" fill="#1C995E"/>
+          <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+          <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">Burok<span>Translation</span></span>
+    </a>
+
+    <!-- Mobile / tablet app-bar actions -->
+    <div class="appbar-actions d-lg-none">
+      <a href="tel:+18005550199" class="appbar-btn" aria-label="Call support"><i class="fa-solid fa-phone"></i></a>
+      <button class="appbar-btn navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Open menu">
+        <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
+      </button>
+    </div>
+
+    <!-- Menu: inline on desktop, slide-in drawer on tablet & mobile -->
+    <div class="offcanvas offcanvas-end nav-drawer" tabindex="-1" id="navMenu" aria-labelledby="navMenuLabel">
+      <div class="offcanvas-header">
+        <a class="brand" href="index.html" id="navMenuLabel">
+          <span class="brand-mark" aria-hidden="true"><img src="assets/img/favicon.svg" width="36" height="36" alt=""></span>
+          <span class="brand-text">Burok<span>Translation</span></span>
+        </a>
+        <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="offcanvas-body">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+          <ul class="dropdown-menu nav-dropdown">
+            <li><a class="dropdown-item" href="certified.html"><i class="fa-solid fa-stamp"></i><span><strong>Certified Translation</strong><small>Signed, official, from $22 per page</small></span></a></li>
+            <li><a class="dropdown-item" href="standard.html"><i class="fa-solid fa-file-pen"></i><span><strong>Standard Translation</strong><small>Editable files, from $0.08 per word</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-stamp"></i><span><strong>Notarization &amp; Apostille</strong><small>Add-ons for official submissions</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-building"></i><span><strong>Business Accounts</strong><small>Team billing and volume rates</small></span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown dropdown-mega">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Solutions</a>
+          <div class="dropdown-menu mega-menu">
+            <div class="row g-4">
+              <div class="col-lg-3 col-6">
+                <h6><a href="languages.html">By language</a></h6>
+                <a href="languages.html?q=Spanish">Spanish</a><a href="languages.html?q=Arabic">Arabic</a><a href="languages.html?q=Chinese">Chinese</a><a href="languages.html?q=Bengali">Bengali</a><a href="languages.html?q=French">French</a><a href="languages.html" class="mega-all">All 70+ languages</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="documents.html">By document</a></h6>
+                <a href="documents.html?q=Birth%20certificate">Birth certificate</a><a href="documents.html?q=Transcripts">Diploma &amp; transcripts</a><a href="documents.html?q=Marriage%20certificate">Marriage certificate</a><a href="documents.html?q=Bank%20statement">Bank statement</a><a href="documents.html?q=Driver">Driver's license</a><a href="documents.html" class="mega-all">All document types</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="use-cases.html">By use case</a></h6>
+                <a href="use-cases.html#green-card">Immigration (USCIS)</a><a href="use-cases.html#admission">University admission</a><a href="use-cases.html#court">Court &amp; legal</a><a href="use-cases.html#medical">Medical records</a><a href="use-cases.html#visa">Visa applications</a><a href="use-cases.html" class="mega-all">All use cases</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="industries.html">By industry</a></h6>
+                <a href="industries.html#legal">Legal</a><a href="industries.html#education">Education</a><a href="industries.html#healthcare">Healthcare</a><a href="industries.html#finance">Finance and banking</a><a href="industries.html#technology">Technology</a><a href="industries.html" class="mega-all">All industries</a>
+              </div>
+              <div class="col-12">
+                <div class="mega-promo">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <p>Every certified translation is covered by our acceptance guarantee.</p>
+                  <a href="refund-policy.html#guarantee" class="link-arrow">How the guarantee works</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Company</a>
+          <ul class="dropdown-menu nav-dropdown nav-dropdown-sm">
+            <li><a class="dropdown-item" href="about.html">About us</a></li>
+            <li><a class="dropdown-item" href="reviews.html">Customer reviews</a></li>
+            <li><a class="dropdown-item" href="translator.html">Become a translator</a></li>
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" aria-label="Log in"><i class="fa-regular fa-user"></i><span class="login-text">Log in</span></a>
+        <a href="order.html" class="btn btn-brand">Order now</a>
+      </div>
+
+      <!-- Drawer extras (tablet & mobile only) -->
+      <div class="drawer-help d-lg-none">
+        <div class="drawer-help-icon"><i class="fa-solid fa-headset"></i></div>
+        <div>
+          <strong>Need help choosing?</strong>
+          <span>Our team replies in about 10 minutes, any time.</span>
+          <a href="tel:+18005550199">+1 (800) 555-0199</a>
+        </div>
+      </div>
+      <div class="drawer-social d-lg-none">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- =========================================================
+     CREATE ACCOUNT
+========================================================== -->
+<section class="auth-section">
+  <div class="auth-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="auth-shell">
+      <div class="row g-0">
+
+        <!-- Form -->
+        <div class="col-lg-6">
+          <div class="auth-form-wrap">
+
+            <div id="registerPanel">
+              <div class="auth-head">
+                <h1>Create your account</h1>
+                <p>Free to join. Track orders, keep every translation and check out faster.</p>
+              </div>
+
+              <div class="social-login">
+                <a href="#" class="btn-social" data-provider="google"><i class="fa-brands fa-google"></i><span>Sign up with Google</span></a>
+                <div class="social-row">
+                  <a href="#" class="btn-social" data-provider="apple"><i class="fa-brands fa-apple"></i><span>Apple</span></a>
+                  <a href="#" class="btn-social" data-provider="microsoft"><i class="fa-brands fa-microsoft"></i><span>Microsoft</span></a>
+                </div>
+              </div>
+
+              <div class="auth-divider"><span>or sign up with email</span></div>
+
+              <form id="registerForm" class="auth-form" novalidate>
+                <div class="account-type" role="radiogroup" aria-label="Account type">
+                  <input type="radio" class="btn-check" name="accountType" id="typePersonal" value="personal" checked>
+                  <label for="typePersonal"><i class="fa-regular fa-user"></i>Personal</label>
+                  <input type="radio" class="btn-check" name="accountType" id="typeBusiness" value="business">
+                  <label for="typeBusiness"><i class="fa-solid fa-briefcase"></i>Business</label>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-sm-6 field">
+                    <label class="form-label" for="firstName">First name</label>
+                    <input type="text" class="form-control" id="firstName" autocomplete="given-name" required>
+                    <div class="field-error">Enter your first name.</div>
+                  </div>
+                  <div class="col-sm-6 field">
+                    <label class="form-label" for="lastName">Last name</label>
+                    <input type="text" class="form-control" id="lastName" autocomplete="family-name" required>
+                    <div class="field-error">Enter your last name.</div>
+                  </div>
+                  <div class="col-12 field" id="companyField" hidden>
+                    <label class="form-label" for="company">Company name</label>
+                    <div class="input-icon">
+                      <i class="fa-solid fa-building"></i>
+                      <input type="text" class="form-control" id="company" autocomplete="organization">
+                    </div>
+                    <div class="field-error">Enter your company name.</div>
+                  </div>
+                  <div class="col-12 field">
+                    <label class="form-label" for="regEmail">Email</label>
+                    <div class="input-icon">
+                      <i class="fa-regular fa-envelope"></i>
+                      <input type="email" class="form-control" id="regEmail" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="field-error">Enter a valid email, like name@example.com.</div>
+                  </div>
+                  <div class="col-12 field">
+                    <label class="form-label" for="regPhone">Phone <span class="optional">optional</span></label>
+                    <div class="input-icon">
+                      <i class="fa-solid fa-phone"></i>
+                      <input type="tel" class="form-control" id="regPhone" autocomplete="tel" inputmode="tel">
+                    </div>
+                  </div>
+                  <div class="col-12 field">
+                    <label class="form-label" for="regPassword">Password</label>
+                    <div class="input-icon">
+                      <i class="fa-solid fa-lock"></i>
+                      <input type="password" class="form-control" id="regPassword" autocomplete="new-password" required aria-describedby="pwRules">
+                      <button type="button" class="pw-toggle" aria-label="Show password" data-target="#regPassword"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <div class="pw-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <ul class="pw-rules list-unstyled" id="pwRules">
+                      <li data-rule="length"><i class="fa-solid fa-check"></i>At least 8 characters</li>
+                      <li data-rule="case"><i class="fa-solid fa-check"></i>Upper and lowercase letters</li>
+                      <li data-rule="number"><i class="fa-solid fa-check"></i>At least one number</li>
+                    </ul>
+                    <div class="field-error">Choose a password that meets all three rules.</div>
+                  </div>
+                  <div class="col-12 field">
+                    <label class="form-label" for="regConfirm">Confirm password</label>
+                    <div class="input-icon">
+                      <i class="fa-solid fa-lock"></i>
+                      <input type="password" class="form-control" id="regConfirm" autocomplete="new-password" required>
+                      <button type="button" class="pw-toggle" aria-label="Show password" data-target="#regConfirm"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <div class="field-error">The passwords don't match.</div>
+                  </div>
+                </div>
+
+                <div class="form-check remember">
+                  <input class="form-check-input" type="checkbox" id="regTerms" required>
+                  <label class="form-check-label" for="regTerms">I agree to the <a href="#">terms of service</a> and <a href="privacy-policy.html">privacy policy</a>.</label>
+                  <div class="field-error">Please accept the terms to create your account.</div>
+                </div>
+                <div class="form-check remember mt-2">
+                  <input class="form-check-input" type="checkbox" id="regNews">
+                  <label class="form-check-label" for="regNews">Send me translation tips and offers, about once a month.</label>
+                </div>
+
+                <button type="submit" class="btn btn-brand btn-lg w-100" id="registerBtn">Create account</button>
+              </form>
+
+              <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+            </div>
+
+            <!-- After sign-up -->
+            <div class="verify-panel" id="verifyPanel" hidden>
+              <div class="auth-modal-icon"><i class="fa-solid fa-envelope-circle-check"></i></div>
+              <h1>Check your inbox</h1>
+              <p>We sent a confirmation link to <strong id="verifyEmail"></strong>. Open it to activate your account.</p>
+              <div class="verify-actions">
+                <a href="order.html" class="btn btn-brand btn-lg w-100">Start an order</a>
+                <button type="button" class="btn btn-outline-ink w-100" id="resendBtn">Resend email</button>
+              </div>
+              <p class="auth-switch">Wrong email? <a href="register.html">Sign up again</a></p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Side panel -->
+        <div class="col-lg-6">
+          <div class="auth-side">
+            <div class="auth-side-glow" aria-hidden="true"></div>
+            <div class="auth-side-inner">
+            <h2>Join 18,400 people who translate with Burok</h2>
+            <ul class="auth-benefits list-unstyled">
+              <li><span><i class="fa-solid fa-gift"></i></span><div><strong>10% off your first order</strong><small>Your welcome code arrives with the confirmation email.</small></div></li>
+              <li><span><i class="fa-solid fa-folder-open"></i></span><div><strong>A home for every translation</strong><small>Certified PDFs, receipts and notes, kept safe in one place.</small></div></li>
+              <li><span><i class="fa-solid fa-users"></i></span><div><strong>Business teams welcome</strong><small>Invite colleagues and get one monthly invoice.</small></div></li>
+            </ul>
+            <div class="auth-stats">
+              <div><strong>4.9</strong><small>rating</small></div>
+              <div><strong>70+</strong><small>languages</small></div>
+              <div><strong>24h</strong><small>delivery</small></div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER — reuse on every page
+========================================================== -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4 col-md-12">
+          <a class="brand brand-light" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <rect width="40" height="40" rx="11" fill="#1C995E"/>
+                <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+                <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">Burok<span>Translation</span></span>
+          </a>
+          <p class="footer-about">Certified human translation for immigration, education, legal and business documents in 70+ languages.</p>
+          <ul class="footer-contact list-unstyled">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li><i class="fa-solid fa-location-dot"></i>350 Fifth Avenue, Suite 4100, New York, NY</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Services</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="certified.html">Certified translation</a></li>
+            <li><a href="standard.html">Standard translation</a></li>
+            <li><a href="#">Notarization</a></li>
+            <li><a href="#">Apostille</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Solutions</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="languages.html">By language</a></li>
+            <li><a href="documents.html">By document</a></li>
+            <li><a href="use-cases.html">By use case</a></li>
+            <li><a href="industries.html">By industry</a></li>
+            <li><a href="#">Business accounts</a></li>
+            <li><a href="#">Translation API</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Company</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="translator.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Help</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="track.html">Track an order</a></li>
+            <li><a href="refund-policy.html#guarantee">Acceptance guarantee</a></li>
+            <li><a href="refund-policy.html">Refund policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-newsletter">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h6>Translation tips and immigration updates, once a month</h6>
+        </div>
+        <div class="col-lg-6">
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" class="form-control" id="newsEmail" placeholder="Your email address" aria-label="Email address" required>
+            <button class="btn btn-brand" type="submit">Subscribe</button>
+          </form>
+          <small class="news-msg" id="newsMsg" role="status"></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; <span id="year">2026</span> Burok Translation. All rights reserved.</p>
+        </div>
+        <div class="col-md-6">
+          <div class="footer-bottom-right">
+            <a href="#">Terms</a><a href="privacy-policy.html">Privacy</a><a href="#">Security</a><a href="sitemap.html">Sitemap</a>
+            <div class="footer-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     MOBILE APP TAB BAR — reuse on every page (phones only)
+========================================================== -->
+<nav class="app-tabbar d-md-none" aria-label="Quick navigation">
+  <a href="index.html" class="tab-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#servicesSheet" aria-controls="servicesSheet"><i class="fa-solid fa-layer-group"></i><span>Services</span></button>
+  <a href="order.html" class="tab-item tab-fab" aria-label="Start an order"><span class="fab-circle"><i class="fa-solid fa-plus"></i></span><span>Order</span></a>
+  <a href="index.html#languages" class="tab-item"><i class="fa-solid fa-language"></i><span>Languages</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
+</nav>
+
+<!-- Services bottom sheet (opens from the tab bar on phones) -->
+<div class="offcanvas offcanvas-bottom service-sheet d-md-none" tabindex="-1" id="servicesSheet" aria-labelledby="servicesSheetLabel">
+  <div class="sheet-handle" aria-hidden="true"><span></span></div>
+  <div class="offcanvas-header">
+    <div>
+      <h5 class="offcanvas-title" id="servicesSheetLabel">Our services</h5>
+      <small>Pick what you need to translate</small>
+    </div>
+    <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close services"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="sheet-list list-unstyled mb-0">
+      <li><a href="certified.html" class="sheet-item">
+        <span class="sheet-icon sheet-icon-brand"><i class="fa-solid fa-stamp"></i></span>
+        <span class="sheet-text"><strong>Certified translation</strong><small>Official, signed, accepted by USCIS</small></span>
+        <span class="sheet-price">$22<small>/page</small></span>
+      </a></li>
+      <li><a href="standard.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-file-pen"></i></span>
+        <span class="sheet-text"><strong>Standard translation</strong><small>Editable Word file, any purpose</small></span>
+        <span class="sheet-price">$0.08<small>/word</small></span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-certificate"></i></span>
+        <span class="sheet-text"><strong>Notarization &amp; apostille</strong><small>Add-ons for courts and embassies</small></span>
+        <span class="sheet-price">+$19.95</span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-bolt"></i></span>
+        <span class="sheet-text"><strong>Rush delivery</strong><small>Ready in 12 hours</small></span>
+        <span class="sheet-price">+50%</span>
+      </a></li>
+      <li><a href="index.html#documents" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-folder-open"></i></span>
+        <span class="sheet-text"><strong>Document types</strong><small>Birth certificates, diplomas, bank statements</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+      <li><a href="contact.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-building"></i></span>
+        <span class="sheet-text"><strong>Business accounts</strong><small>Team billing and volume pricing</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+    </ul>
+    <a href="index.html#quote" class="btn btn-brand w-100 sheet-cta">Get a free quote</a>
+  </div>
+</div>
+
+<!-- Back to top -->
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

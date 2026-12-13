@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C995E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Burok">
+  <title>FAQ | Burok Translation</title>
+  <meta name="description" content="Answers to common questions about ordering, pricing, certified translation, delivery, refunds and privacy at Burok Translation.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Site styles (shared by every page) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Demo-image fallback: swaps any image that fails to load for a placeholder -->
+  <script>
+    document.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t.tagName === 'IMG' && !t.dataset.fallback) {
+        t.dataset.fallback = '1';
+        t.src = 'https://picsum.photos/seed/' + encodeURIComponent(t.alt || 'burok') + '/800/600';
+      }
+    }, true);
+  </script>
+</head>
+<body class="page-faq">
+
+<!-- =========================================================
+     HEADER (top bar + navigation) — reuse on every page
+========================================================== -->
+<header class="site-header" id="top">
+
+  <!-- Top bar -->
+  <div class="topbar d-none d-md-block">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-md-8">
+          <ul class="topbar-info list-unstyled mb-0">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li class="d-none d-lg-flex"><i class="fa-solid fa-headset"></i>Support open 24/7</li>
+          </ul>
+        </div>
+        <div class="col-lg-5 col-md-4">
+          <div class="topbar-right">
+            <a href="track.html" class="topbar-link d-none d-lg-inline-flex"><i class="fa-solid fa-magnifying-glass"></i>Track an order</a>
+            <div class="topbar-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation bar (sticks to the top while scrolling) -->
+<nav class="navbar navbar-expand-lg main-nav sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <rect width="40" height="40" rx="11" fill="#1C995E"/>
+          <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+          <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">Burok<span>Translation</span></span>
+    </a>
+
+    <!-- Mobile / tablet app-bar actions -->
+    <div class="appbar-actions d-lg-none">
+      <a href="tel:+18005550199" class="appbar-btn" aria-label="Call support"><i class="fa-solid fa-phone"></i></a>
+      <button class="appbar-btn navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Open menu">
+        <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
+      </button>
+    </div>
+
+    <!-- Menu: inline on desktop, slide-in drawer on tablet & mobile -->
+    <div class="offcanvas offcanvas-end nav-drawer" tabindex="-1" id="navMenu" aria-labelledby="navMenuLabel">
+      <div class="offcanvas-header">
+        <a class="brand" href="index.html" id="navMenuLabel">
+          <span class="brand-mark" aria-hidden="true"><img src="assets/img/favicon.svg" width="36" height="36" alt=""></span>
+          <span class="brand-text">Burok<span>Translation</span></span>
+        </a>
+        <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="offcanvas-body">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+          <ul class="dropdown-menu nav-dropdown">
+            <li><a class="dropdown-item" href="certified.html"><i class="fa-solid fa-stamp"></i><span><strong>Certified Translation</strong><small>Signed, official, from $22 per page</small></span></a></li>
+            <li><a class="dropdown-item" href="standard.html"><i class="fa-solid fa-file-pen"></i><span><strong>Standard Translation</strong><small>Editable files, from $0.08 per word</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-stamp"></i><span><strong>Notarization &amp; Apostille</strong><small>Add-ons for official submissions</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-building"></i><span><strong>Business Accounts</strong><small>Team billing and volume rates</small></span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown dropdown-mega">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Solutions</a>
+          <div class="dropdown-menu mega-menu">
+            <div class="row g-4">
+              <div class="col-lg-3 col-6">
+                <h6><a href="languages.html">By language</a></h6>
+                <a href="languages.html?q=Spanish">Spanish</a><a href="languages.html?q=Arabic">Arabic</a><a href="languages.html?q=Chinese">Chinese</a><a href="languages.html?q=Bengali">Bengali</a><a href="languages.html?q=French">French</a><a href="languages.html" class="mega-all">All 70+ languages</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="documents.html">By document</a></h6>
+                <a href="documents.html?q=Birth%20certificate">Birth certificate</a><a href="documents.html?q=Transcripts">Diploma &amp; transcripts</a><a href="documents.html?q=Marriage%20certificate">Marriage certificate</a><a href="documents.html?q=Bank%20statement">Bank statement</a><a href="documents.html?q=Driver">Driver's license</a><a href="documents.html" class="mega-all">All document types</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="use-cases.html">By use case</a></h6>
+                <a href="use-cases.html#green-card">Immigration (USCIS)</a><a href="use-cases.html#admission">University admission</a><a href="use-cases.html#court">Court &amp; legal</a><a href="use-cases.html#medical">Medical records</a><a href="use-cases.html#visa">Visa applications</a><a href="use-cases.html" class="mega-all">All use cases</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="industries.html">By industry</a></h6>
+                <a href="industries.html#legal">Legal</a><a href="industries.html#education">Education</a><a href="industries.html#healthcare">Healthcare</a><a href="industries.html#finance">Finance and banking</a><a href="industries.html#technology">Technology</a><a href="industries.html" class="mega-all">All industries</a>
+              </div>
+              <div class="col-12">
+                <div class="mega-promo">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <p>Every certified translation is covered by our acceptance guarantee.</p>
+                  <a href="refund-policy.html#guarantee" class="link-arrow">How the guarantee works</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Company</a>
+          <ul class="dropdown-menu nav-dropdown nav-dropdown-sm">
+            <li><a class="dropdown-item" href="about.html">About us</a></li>
+            <li><a class="dropdown-item" href="reviews.html">Customer reviews</a></li>
+            <li><a class="dropdown-item" href="translator.html">Become a translator</a></li>
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" aria-label="Log in"><i class="fa-regular fa-user"></i><span class="login-text">Log in</span></a>
+        <a href="order.html" class="btn btn-brand">Order now</a>
+      </div>
+
+      <!-- Drawer extras (tablet & mobile only) -->
+      <div class="drawer-help d-lg-none">
+        <div class="drawer-help-icon"><i class="fa-solid fa-headset"></i></div>
+        <div>
+          <strong>Need help choosing?</strong>
+          <span>Our team replies in about 10 minutes, any time.</span>
+          <a href="tel:+18005550199">+1 (800) 555-0199</a>
+        </div>
+      </div>
+      <div class="drawer-social d-lg-none">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<section class="sol-hero faq-hero">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-9 col-xl-8">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb page-crumb justify-content-center">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><span>Help</span></li>
+            <li class="breadcrumb-item active" aria-current="page">FAQ</li>
+          </ol>
+        </nav>
+        <h1 class="page-title">How can we help?</h1>
+        <p class="page-lead mx-auto">Answers to the 27 questions customers ask us most. Search, or pick a topic below.</p>
+        <div class="sol-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" class="form-control" id="faqSearch" placeholder="Search, e.g. USCIS, refund, apostille" aria-label="Search the FAQ" autocomplete="off">
+          <button type="button" class="sol-search-clear" aria-label="Clear search" hidden><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="faq-popular">
+          <span>Popular:</span>
+          <button type="button" data-term="USCIS">USCIS</button>
+          <button type="button" data-term="refund">Refunds</button>
+          <button type="button" data-term="how long">Delivery time</button>
+          <button type="button" data-term="apostille">Apostille</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-cats-section">
+  <div class="container">
+    <div class="faq-cats"><a href="#cat-ordering" class="faq-cat" data-cat="ordering"><span class="faq-cat-icon"><i class="fa-solid fa-cart-shopping"></i></span><strong>Ordering</strong><small>5 questions</small></a><a href="#cat-pricing" class="faq-cat" data-cat="pricing"><span class="faq-cat-icon"><i class="fa-solid fa-tags"></i></span><strong>Pricing and payment</strong><small>5 questions</small></a><a href="#cat-certified" class="faq-cat" data-cat="certified"><span class="faq-cat-icon"><i class="fa-solid fa-stamp"></i></span><strong>Certified translation</strong><small>4 questions</small></a><a href="#cat-delivery" class="faq-cat" data-cat="delivery"><span class="faq-cat-icon"><i class="fa-solid fa-truck-fast"></i></span><strong>Delivery and shipping</strong><small>4 questions</small></a><a href="#cat-revisions" class="faq-cat" data-cat="revisions"><span class="faq-cat-icon"><i class="fa-solid fa-rotate"></i></span><strong>Revisions and refunds</strong><small>3 questions</small></a><a href="#cat-privacy" class="faq-cat" data-cat="privacy"><span class="faq-cat-icon"><i class="fa-solid fa-user-shield"></i></span><strong>Privacy and security</strong><small>3 questions</small></a><a href="#cat-account" class="faq-cat" data-cat="account"><span class="faq-cat-icon"><i class="fa-solid fa-user"></i></span><strong>Account and business</strong><small>3 questions</small></a></div>
+  </div>
+</section>
+
+<section class="section faq-main">
+  <div class="container">
+    <div class="row g-4 g-xl-5">
+      <div class="col-lg-3 d-none d-lg-block">
+        <nav class="faq-side" aria-label="FAQ topics">
+          <h3>Topics</h3>
+          <ul class="list-unstyled"><li><a href="#cat-ordering" data-cat="ordering"><i class="fa-solid fa-cart-shopping"></i>Ordering</a></li><li><a href="#cat-pricing" data-cat="pricing"><i class="fa-solid fa-tags"></i>Pricing and payment</a></li><li><a href="#cat-certified" data-cat="certified"><i class="fa-solid fa-stamp"></i>Certified translation</a></li><li><a href="#cat-delivery" data-cat="delivery"><i class="fa-solid fa-truck-fast"></i>Delivery and shipping</a></li><li><a href="#cat-revisions" data-cat="revisions"><i class="fa-solid fa-rotate"></i>Revisions and refunds</a></li><li><a href="#cat-privacy" data-cat="privacy"><i class="fa-solid fa-user-shield"></i>Privacy and security</a></li><li><a href="#cat-account" data-cat="account"><i class="fa-solid fa-user"></i>Account and business</a></li></ul>
+          <a href="contact.html" class="faq-side-help"><i class="fa-regular fa-comments"></i><span><strong>Still stuck?</strong><small>We reply in about 10 minutes</small></span></a>
+        </nav>
+      </div>
+      <div class="col-lg-9">
+        <p class="rv-count-line" id="faqCount" role="status"></p>
+          <section class="faq-group" id="cat-ordering" data-cat="ordering">
+            <h2><span class="faq-cat-icon sm"><i class="fa-solid fa-cart-shopping"></i></span>Ordering</h2>
+            <div class="accordion faq-accordion">
+            <div class="accordion-item faq-item" id="q-how-do-i-place-an-order">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-how-do-i-place-an-order-a" aria-expanded="false" aria-controls="q-how-do-i-place-an-order-a">How do I place an order?</button></h3>
+              <div id="q-how-do-i-place-an-order-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Go to <a href="order.html">Start your order</a>, choose certified or standard translation, pick your languages, upload your files and pay. It takes about two minutes, and you don't need an account.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-how-do-i-place-an-order"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-what-file-types-can-i-upload">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-what-file-types-can-i-upload-a" aria-expanded="false" aria-controls="q-what-file-types-can-i-upload-a">What file types can I upload?</button></h3>
+              <div id="q-what-file-types-can-i-upload-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>PDF, JPG, PNG and Word files, up to 25 MB each and 10 files per order. Clear phone photos work fine, as long as every corner of the page is visible.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-what-file-types-can-i-upload"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-do-i-need-to-create-an-account">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-do-i-need-to-create-an-account-a" aria-expanded="false" aria-controls="q-do-i-need-to-create-an-account-a">Do I need to create an account?</button></h3>
+              <div id="q-do-i-need-to-create-an-account-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>No. You can order as a guest. An account lets you track every order, download translations again and reorder faster. <a href="register.html">Create one for free</a>.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-do-i-need-to-create-an-account"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-can-i-add-files-after-placing-an-order">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-can-i-add-files-after-placing-an-order-a" aria-expanded="false" aria-controls="q-can-i-add-files-after-placing-an-order-a">Can I add files after placing an order?</button></h3>
+              <div id="q-can-i-add-files-after-placing-an-order-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Yes, within the first hour. Reply to your confirmation email with the new files, or use "Add files" on the <a href="track.html">tracking page</a>. We'll update the price before any extra charge.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-can-i-add-files-after-placing-an-order"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-can-i-order-several-languages-at-once">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-can-i-order-several-languages-at-once-a" aria-expanded="false" aria-controls="q-can-i-order-several-languages-at-once-a">Can I order several languages at once?</button></h3>
+              <div id="q-can-i-order-several-languages-at-once-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Yes. Each target language is priced separately and translated in parallel, so the delivery time stays the same.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-can-i-order-several-languages-at-once"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </section>
+          <section class="faq-group" id="cat-pricing" data-cat="pricing">
+            <h2><span class="faq-cat-icon sm"><i class="fa-solid fa-tags"></i></span>Pricing and payment</h2>
+            <div class="accordion faq-accordion">
+            <div class="accordion-item faq-item" id="q-how-much-does-a-certified-translation-cost">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-how-much-does-a-certified-translation-cost-a" aria-expanded="false" aria-controls="q-how-much-does-a-certified-translation-cost-a">How much does a certified translation cost?</button></h3>
+              <div id="q-how-much-does-a-certified-translation-cost-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>$22 per page, where a page is one side with up to 250 words. There's no minimum order. See all rates on the <a href="pricing.html">pricing page</a>.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-how-much-does-a-certified-translation-cost"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-how-much-does-a-standard-translation-cost">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-how-much-does-a-standard-translation-cost-a" aria-expanded="false" aria-controls="q-how-much-does-a-standard-translation-cost-a">How much does a standard translation cost?</button></h3>
+              <div id="q-how-much-does-a-standard-translation-cost-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>$0.08 per word, with a $25 minimum order. You can paste your text into the <a href="standard.html#count">word counter</a> to see the price.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-how-much-does-a-standard-translation-cost"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-are-there-any-hidden-fees">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-are-there-any-hidden-fees-a" aria-expanded="false" aria-controls="q-are-there-any-hidden-fees-a">Are there any hidden fees?</button></h3>
+              <div id="q-are-there-any-hidden-fees-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>No. The price at checkout includes the translation, the certificate, the second-linguist review and free revisions. Taxes, where they apply, are shown before you pay.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-are-there-any-hidden-fees"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-which-payment-methods-do-you-accept">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-which-payment-methods-do-you-accept-a" aria-expanded="false" aria-controls="q-which-payment-methods-do-you-accept-a">Which payment methods do you accept?</button></h3>
+              <div id="q-which-payment-methods-do-you-accept-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Visa, Mastercard, American Express, PayPal and bank transfer. Business accounts can pay by monthly invoice.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-which-payment-methods-do-you-accept"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-do-some-languages-cost-more">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-do-some-languages-cost-more-a" aria-expanded="false" aria-controls="q-do-some-languages-cost-more-a">Do some languages cost more?</button></h3>
+              <div id="q-do-some-languages-cost-more-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>No. All 70+ languages are the same price.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-do-some-languages-cost-more"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </section>
+          <section class="faq-group" id="cat-certified" data-cat="certified">
+            <h2><span class="faq-cat-icon sm"><i class="fa-solid fa-stamp"></i></span>Certified translation</h2>
+            <div class="accordion faq-accordion">
+            <div class="accordion-item faq-item" id="q-will-uscis-accept-your-translations">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-will-uscis-accept-your-translations-a" aria-expanded="false" aria-controls="q-will-uscis-accept-your-translations-a">Will USCIS accept your translations?</button></h3>
+              <div id="q-will-uscis-accept-your-translations-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Yes. Our certified translations meet USCIS requirements, and we guarantee acceptance. If one is rejected because of the translation, we fix it free or refund you.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-will-uscis-accept-your-translations"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-what-s-the-difference-between-certified-and-nota">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-what-s-the-difference-between-certified-and-nota-a" aria-expanded="false" aria-controls="q-what-s-the-difference-between-certified-and-nota-a">What&#x27;s the difference between certified and notarized?</button></h3>
+              <div id="q-what-s-the-difference-between-certified-and-nota-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>A certified translation includes a signed statement that it's accurate. Notarization only confirms who signed that statement. USCIS doesn't need notarization, but some courts and foreign offices do.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-what-s-the-difference-between-certified-and-nota"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-can-you-add-an-apostille">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-can-you-add-an-apostille-a" aria-expanded="false" aria-controls="q-can-you-add-an-apostille-a">Can you add an apostille?</button></h3>
+              <div id="q-can-you-add-an-apostille-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Yes, for $89 including notarization. You need one when a document will be used in another country that is part of the Hague Apostille Convention.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-can-you-add-an-apostille"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-how-do-you-spell-names">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-how-do-you-spell-names-a" aria-expanded="false" aria-controls="q-how-do-you-spell-names-a">How do you spell names?</button></h3>
+              <div id="q-how-do-you-spell-names-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>We use the spelling from your passport if you tell us. Otherwise we use standard transliteration, and you can ask for changes free of charge.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-how-do-you-spell-names"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </section>
+          <section class="faq-group" id="cat-delivery" data-cat="delivery">
+            <h2><span class="faq-cat-icon sm"><i class="fa-solid fa-truck-fast"></i></span>Delivery and shipping</h2>
+            <div class="accordion faq-accordion">
+            <div class="accordion-item faq-item" id="q-how-long-does-a-translation-take">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-how-long-does-a-translation-take-a" aria-expanded="false" aria-controls="q-how-long-does-a-translation-take-a">How long does a translation take?</button></h3>
+              <div id="q-how-long-does-a-translation-take-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Certified orders up to 3 pages and standard orders up to 1,500 words are ready in 24 hours. Rush delivery brings that to about 12 hours.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-how-long-does-a-translation-take"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-how-do-i-receive-my-translation">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-how-do-i-receive-my-translation-a" aria-expanded="false" aria-controls="q-how-do-i-receive-my-translation-a">How do I receive my translation?</button></h3>
+              <div id="q-how-do-i-receive-my-translation-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>By email as a PDF, and in your account if you have one. You can also add a printed copy by mail at checkout.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-how-do-i-receive-my-translation"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-how-long-does-shipping-take">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-how-long-does-shipping-take-a" aria-expanded="false" aria-controls="q-how-long-does-shipping-take-a">How long does shipping take?</button></h3>
+              <div id="q-how-long-does-shipping-take-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Priority mail takes 2 to 3 days, overnight courier arrives the next business day in the US, and international express takes 3 to 5 days.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-how-long-does-shipping-take"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-what-happens-if-you-re-late">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-what-happens-if-you-re-late-a" aria-expanded="false" aria-controls="q-what-happens-if-you-re-late-a">What happens if you&#x27;re late?</button></h3>
+              <div id="q-what-happens-if-you-re-late-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>You get a full refund of the translation fee and you keep the translation. See the <a href="refund-policy.html#late">refund policy</a>.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-what-happens-if-you-re-late"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </section>
+          <section class="faq-group" id="cat-revisions" data-cat="revisions">
+            <h2><span class="faq-cat-icon sm"><i class="fa-solid fa-rotate"></i></span>Revisions and refunds</h2>
+            <div class="accordion faq-accordion">
+            <div class="accordion-item faq-item" id="q-can-i-ask-for-changes">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-can-i-ask-for-changes-a" aria-expanded="false" aria-controls="q-can-i-ask-for-changes-a">Can I ask for changes?</button></h3>
+              <div id="q-can-i-ask-for-changes-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Yes, as many times as you need, free of charge. Most changes are done within a few hours.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-can-i-ask-for-changes"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-can-i-cancel-my-order">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-can-i-cancel-my-order-a" aria-expanded="false" aria-controls="q-can-i-cancel-my-order-a">Can I cancel my order?</button></h3>
+              <div id="q-can-i-cancel-my-order-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Yes. If no translator has started, you get a full refund. After work starts, we refund the pages not yet translated.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-can-i-cancel-my-order"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-how-long-do-refunds-take">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-how-long-do-refunds-take-a" aria-expanded="false" aria-controls="q-how-long-do-refunds-take-a">How long do refunds take?</button></h3>
+              <div id="q-how-long-do-refunds-take-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Card refunds usually appear within 5 to 10 business days. PayPal refunds are usually faster. Read the full <a href="refund-policy.html">refund policy</a>.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-how-long-do-refunds-take"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </section>
+          <section class="faq-group" id="cat-privacy" data-cat="privacy">
+            <h2><span class="faq-cat-icon sm"><i class="fa-solid fa-user-shield"></i></span>Privacy and security</h2>
+            <div class="accordion faq-accordion">
+            <div class="accordion-item faq-item" id="q-who-can-see-my-documents">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-who-can-see-my-documents-a" aria-expanded="false" aria-controls="q-who-can-see-my-documents-a">Who can see my documents?</button></h3>
+              <div id="q-who-can-see-my-documents-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Only the linguists assigned to your order and the support staff helping you. Everyone has signed a confidentiality agreement.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-who-can-see-my-documents"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-how-long-do-you-keep-my-files">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-how-long-do-you-keep-my-files-a" aria-expanded="false" aria-controls="q-how-long-do-you-keep-my-files-a">How long do you keep my files?</button></h3>
+              <div id="q-how-long-do-you-keep-my-files-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Documents are deleted 90 days after delivery, or sooner if you delete them from your account or ask us.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-how-long-do-you-keep-my-files"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-do-you-use-my-documents-to-train-ai">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-do-you-use-my-documents-to-train-ai-a" aria-expanded="false" aria-controls="q-do-you-use-my-documents-to-train-ai-a">Do you use my documents to train AI?</button></h3>
+              <div id="q-do-you-use-my-documents-to-train-ai-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>No, never. Your documents are only used to translate your order. See our <a href="privacy-policy.html">privacy policy</a>.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-do-you-use-my-documents-to-train-ai"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </section>
+          <section class="faq-group" id="cat-account" data-cat="account">
+            <h2><span class="faq-cat-icon sm"><i class="fa-solid fa-user"></i></span>Account and business</h2>
+            <div class="accordion faq-accordion">
+            <div class="accordion-item faq-item" id="q-i-forgot-my-password-what-do-i-do">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-i-forgot-my-password-what-do-i-do-a" aria-expanded="false" aria-controls="q-i-forgot-my-password-what-do-i-do-a">I forgot my password. What do I do?</button></h3>
+              <div id="q-i-forgot-my-password-what-do-i-do-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Go to <a href="login.html">Log in</a> and choose "Forgot password?". We'll email you a reset link that works for 30 minutes.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-i-forgot-my-password-what-do-i-do"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-do-you-offer-business-accounts">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-do-you-offer-business-accounts-a" aria-expanded="false" aria-controls="q-do-you-offer-business-accounts-a">Do you offer business accounts?</button></h3>
+              <div id="q-do-you-offer-business-accounts-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Yes. Business accounts get one monthly invoice, team members, volume pricing and a dedicated project manager. <a href="contact.html?topic=business">Talk to our team</a>.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-do-you-offer-business-accounts"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item faq-item" id="q-how-do-i-become-a-translator-with-burok">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-how-do-i-become-a-translator-with-burok-a" aria-expanded="false" aria-controls="q-how-do-i-become-a-translator-with-burok-a">How do I become a translator with Burok?</button></h3>
+              <div id="q-how-do-i-become-a-translator-with-burok-a" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  <p>Apply on the <a href="translator.html">become a translator</a> page. It takes about 15 minutes and we reply within 7 days.</p>
+                  <div class="faq-tools">
+                    <span class="faq-helpful">Helpful? <button type="button" data-vote="yes" aria-label="Yes, helpful"><i class="fa-regular fa-thumbs-up"></i></button><button type="button" data-vote="no" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button></span>
+                    <button type="button" class="faq-copy" data-q="q-how-do-i-become-a-translator-with-burok"><i class="fa-solid fa-link"></i>Copy link</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </section>
+        <div class="rv-empty" id="faqNone">
+          <i class="fa-regular fa-circle-question"></i>
+          <p>We couldn't find an answer for that. Ask us directly and a real person will reply.</p>
+          <a href="contact.html" class="btn btn-outline-ink">Ask a question</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-mint faq-contact">
+  <div class="container">
+    <div class="row justify-content-center"><div class="col-lg-7 text-center"><div class="section-head"><h2>Didn't find your answer?</h2><p>Our support team works around the clock.</p></div></div></div>
+    <div class="row g-3 g-lg-4">
+      <div class="col-md-4"><a href="contact.html" class="help-link"><span class="channel-icon"><i class="fa-regular fa-comments"></i></span><span><strong>Send a message</strong><small>Reply in about 10 minutes</small></span></a></div>
+      <div class="col-md-4"><a href="tel:+18005550199" class="help-link"><span class="channel-icon"><i class="fa-solid fa-phone"></i></span><span><strong>+1 (800) 555-0199</strong><small>24 hours, 7 days</small></span></a></div>
+      <div class="col-md-4"><a href="mailto:support@buroktranslation.com" class="help-link"><span class="channel-icon"><i class="fa-solid fa-envelope"></i></span><span><strong>Email support</strong><small>Reply within 1 hour</small></span></a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite"><i class="fa-solid fa-circle-check"></i><span>Link copied</span></div>
+
+
+<!-- =========================================================
+     FOOTER — reuse on every page
+========================================================== -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4 col-md-12">
+          <a class="brand brand-light" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <rect width="40" height="40" rx="11" fill="#1C995E"/>
+                <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+                <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">Burok<span>Translation</span></span>
+          </a>
+          <p class="footer-about">Certified human translation for immigration, education, legal and business documents in 70+ languages.</p>
+          <ul class="footer-contact list-unstyled">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li><i class="fa-solid fa-location-dot"></i>350 Fifth Avenue, Suite 4100, New York, NY</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Services</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="certified.html">Certified translation</a></li>
+            <li><a href="standard.html">Standard translation</a></li>
+            <li><a href="#">Notarization</a></li>
+            <li><a href="#">Apostille</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Solutions</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="languages.html">By language</a></li>
+            <li><a href="documents.html">By document</a></li>
+            <li><a href="use-cases.html">By use case</a></li>
+            <li><a href="industries.html">By industry</a></li>
+            <li><a href="#">Business accounts</a></li>
+            <li><a href="#">Translation API</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Company</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="translator.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Help</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="track.html">Track an order</a></li>
+            <li><a href="refund-policy.html#guarantee">Acceptance guarantee</a></li>
+            <li><a href="refund-policy.html">Refund policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-newsletter">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h6>Translation tips and immigration updates, once a month</h6>
+        </div>
+        <div class="col-lg-6">
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" class="form-control" id="newsEmail" placeholder="Your email address" aria-label="Email address" required>
+            <button class="btn btn-brand" type="submit">Subscribe</button>
+          </form>
+          <small class="news-msg" id="newsMsg" role="status"></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; <span id="year">2026</span> Burok Translation. All rights reserved.</p>
+        </div>
+        <div class="col-md-6">
+          <div class="footer-bottom-right">
+            <a href="#">Terms</a><a href="privacy-policy.html">Privacy</a><a href="#">Security</a><a href="sitemap.html">Sitemap</a>
+            <div class="footer-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     MOBILE APP TAB BAR — reuse on every page (phones only)
+========================================================== -->
+<nav class="app-tabbar d-md-none" aria-label="Quick navigation">
+  <a href="index.html" class="tab-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#servicesSheet" aria-controls="servicesSheet"><i class="fa-solid fa-layer-group"></i><span>Services</span></button>
+  <a href="order.html" class="tab-item tab-fab" aria-label="Start an order"><span class="fab-circle"><i class="fa-solid fa-plus"></i></span><span>Order</span></a>
+  <a href="index.html#languages" class="tab-item"><i class="fa-solid fa-language"></i><span>Languages</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
+</nav>
+
+<!-- Services bottom sheet (opens from the tab bar on phones) -->
+<div class="offcanvas offcanvas-bottom service-sheet d-md-none" tabindex="-1" id="servicesSheet" aria-labelledby="servicesSheetLabel">
+  <div class="sheet-handle" aria-hidden="true"><span></span></div>
+  <div class="offcanvas-header">
+    <div>
+      <h5 class="offcanvas-title" id="servicesSheetLabel">Our services</h5>
+      <small>Pick what you need to translate</small>
+    </div>
+    <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close services"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="sheet-list list-unstyled mb-0">
+      <li><a href="certified.html" class="sheet-item">
+        <span class="sheet-icon sheet-icon-brand"><i class="fa-solid fa-stamp"></i></span>
+        <span class="sheet-text"><strong>Certified translation</strong><small>Official, signed, accepted by USCIS</small></span>
+        <span class="sheet-price">$22<small>/page</small></span>
+      </a></li>
+      <li><a href="standard.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-file-pen"></i></span>
+        <span class="sheet-text"><strong>Standard translation</strong><small>Editable Word file, any purpose</small></span>
+        <span class="sheet-price">$0.08<small>/word</small></span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-certificate"></i></span>
+        <span class="sheet-text"><strong>Notarization &amp; apostille</strong><small>Add-ons for courts and embassies</small></span>
+        <span class="sheet-price">+$19.95</span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-bolt"></i></span>
+        <span class="sheet-text"><strong>Rush delivery</strong><small>Ready in 12 hours</small></span>
+        <span class="sheet-price">+50%</span>
+      </a></li>
+      <li><a href="index.html#documents" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-folder-open"></i></span>
+        <span class="sheet-text"><strong>Document types</strong><small>Birth certificates, diplomas, bank statements</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+      <li><a href="contact.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-building"></i></span>
+        <span class="sheet-text"><strong>Business accounts</strong><small>Team billing and volume pricing</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+    </ul>
+    <a href="index.html#quote" class="btn btn-brand w-100 sheet-cta">Get a free quote</a>
+  </div>
+</div>
+
+<!-- Back to top -->
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/faq.js"></script>
+</body>
+</html>

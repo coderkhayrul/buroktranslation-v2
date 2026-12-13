@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C995E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Burok">
+  <title>Burok Translation | Certified Document Translation Services</title>
+  <meta name="description" content="Burok Translation provides certified and professional document translation in 70+ languages. Accepted by USCIS, universities and courts. Delivered in as little as 24 hours.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Site styles (shared by every page) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Demo-image fallback: swaps any image that fails to load for a placeholder -->
+  <script>
+    document.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t.tagName === 'IMG' && !t.dataset.fallback) {
+        t.dataset.fallback = '1';
+        t.src = 'https://picsum.photos/seed/' + encodeURIComponent(t.alt || 'burok') + '/800/600';
+      }
+    }, true);
+  </script>
+</head>
+<body>
+
+<!-- =========================================================
+     HEADER (top bar + navigation) — reuse on every page
+========================================================== -->
+<header class="site-header" id="top">
+
+  <!-- Top bar -->
+  <div class="topbar d-none d-md-block">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-md-8">
+          <ul class="topbar-info list-unstyled mb-0">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li class="d-none d-lg-flex"><i class="fa-solid fa-headset"></i>Support open 24/7</li>
+          </ul>
+        </div>
+        <div class="col-lg-5 col-md-4">
+          <div class="topbar-right">
+            <a href="track.html" class="topbar-link d-none d-lg-inline-flex"><i class="fa-solid fa-magnifying-glass"></i>Track an order</a>
+            <div class="topbar-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation bar (sticks to the top while scrolling) -->
+<nav class="navbar navbar-expand-lg main-nav sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <rect width="40" height="40" rx="11" fill="#1C995E"/>
+          <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+          <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">Burok<span>Translation</span></span>
+    </a>
+
+    <!-- Mobile / tablet app-bar actions -->
+    <div class="appbar-actions d-lg-none">
+      <a href="tel:+18005550199" class="appbar-btn" aria-label="Call support"><i class="fa-solid fa-phone"></i></a>
+      <button class="appbar-btn navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Open menu">
+        <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
+      </button>
+    </div>
+
+    <!-- Menu: inline on desktop, slide-in drawer on tablet & mobile -->
+    <div class="offcanvas offcanvas-end nav-drawer" tabindex="-1" id="navMenu" aria-labelledby="navMenuLabel">
+      <div class="offcanvas-header">
+        <a class="brand" href="index.html" id="navMenuLabel">
+          <span class="brand-mark" aria-hidden="true"><img src="assets/img/favicon.svg" width="36" height="36" alt=""></span>
+          <span class="brand-text">Burok<span>Translation</span></span>
+        </a>
+        <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="offcanvas-body">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+          <ul class="dropdown-menu nav-dropdown">
+            <li><a class="dropdown-item" href="certified.html"><i class="fa-solid fa-stamp"></i><span><strong>Certified Translation</strong><small>Signed, official, from $22 per page</small></span></a></li>
+            <li><a class="dropdown-item" href="standard.html"><i class="fa-solid fa-file-pen"></i><span><strong>Standard Translation</strong><small>Editable files, from $0.08 per word</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-stamp"></i><span><strong>Notarization &amp; Apostille</strong><small>Add-ons for official submissions</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-building"></i><span><strong>Business Accounts</strong><small>Team billing and volume rates</small></span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown dropdown-mega">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Solutions</a>
+          <div class="dropdown-menu mega-menu">
+            <div class="row g-4">
+              <div class="col-lg-3 col-6">
+                <h6><a href="languages.html">By language</a></h6>
+                <a href="languages.html?q=Spanish">Spanish</a><a href="languages.html?q=Arabic">Arabic</a><a href="languages.html?q=Chinese">Chinese</a><a href="languages.html?q=Bengali">Bengali</a><a href="languages.html?q=French">French</a><a href="languages.html" class="mega-all">All 70+ languages</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="documents.html">By document</a></h6>
+                <a href="documents.html?q=Birth%20certificate">Birth certificate</a><a href="documents.html?q=Transcripts">Diploma &amp; transcripts</a><a href="documents.html?q=Marriage%20certificate">Marriage certificate</a><a href="documents.html?q=Bank%20statement">Bank statement</a><a href="documents.html?q=Driver">Driver's license</a><a href="documents.html" class="mega-all">All document types</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="use-cases.html">By use case</a></h6>
+                <a href="use-cases.html#green-card">Immigration (USCIS)</a><a href="use-cases.html#admission">University admission</a><a href="use-cases.html#court">Court &amp; legal</a><a href="use-cases.html#medical">Medical records</a><a href="use-cases.html#visa">Visa applications</a><a href="use-cases.html" class="mega-all">All use cases</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="industries.html">By industry</a></h6>
+                <a href="industries.html#legal">Legal</a><a href="industries.html#education">Education</a><a href="industries.html#healthcare">Healthcare</a><a href="industries.html#finance">Finance and banking</a><a href="industries.html#technology">Technology</a><a href="industries.html" class="mega-all">All industries</a>
+              </div>
+              <div class="col-12">
+                <div class="mega-promo">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <p>Every certified translation is covered by our acceptance guarantee.</p>
+                  <a href="refund-policy.html#guarantee" class="link-arrow">How the guarantee works</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Company</a>
+          <ul class="dropdown-menu nav-dropdown nav-dropdown-sm">
+            <li><a class="dropdown-item" href="about.html">About us</a></li>
+            <li><a class="dropdown-item" href="reviews.html">Customer reviews</a></li>
+            <li><a class="dropdown-item" href="translator.html">Become a translator</a></li>
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" aria-label="Log in"><i class="fa-regular fa-user"></i><span class="login-text">Log in</span></a>
+        <a href="order.html" class="btn btn-brand">Order now</a>
+      </div>
+
+      <!-- Drawer extras (tablet & mobile only) -->
+      <div class="drawer-help d-lg-none">
+        <div class="drawer-help-icon"><i class="fa-solid fa-headset"></i></div>
+        <div>
+          <strong>Need help choosing?</strong>
+          <span>Our team replies in about 10 minutes, any time.</span>
+          <a href="tel:+18005550199">+1 (800) 555-0199</a>
+        </div>
+      </div>
+      <div class="drawer-social d-lg-none">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- =========================================================
+     HERO
+========================================================== -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center gy-5">
+
+      <div class="col-lg-6">
+        <div class="hero-copy">
+          <div class="hero-rating" data-hero="1">
+            <div class="avatar-stack">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="Customer portrait 1">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="Customer portrait 2">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="Customer portrait 3">
+            </div>
+            <div>
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <small><strong>4.9</strong> from 18,400+ verified reviews</small>
+            </div>
+          </div>
+
+          <h1 class="hero-title" data-hero="2">Certified translations, accepted wherever you're headed.</h1>
+          <p class="hero-lead" data-hero="3">Official translations of birth certificates, diplomas, bank statements and legal papers in 70+ languages. Accepted by USCIS, universities and courts, and delivered in as little as 24 hours.</p>
+
+          <div class="hero-cta" data-hero="4">
+            <a href="order.html" class="btn btn-brand btn-lg">Start your order</a>
+            <a href="#quote" class="btn btn-outline-ink btn-lg"><i class="fa-solid fa-calculator"></i>Get a free quote</a>
+          </div>
+
+          <ul class="hero-points list-unstyled" data-hero="5">
+            <li><i class="fa-solid fa-circle-check"></i>From $22 per page</li>
+            <li><i class="fa-solid fa-circle-check"></i>100% USCIS acceptance</li>
+            <li><i class="fa-solid fa-circle-check"></i>Free revisions</li>
+          </ul>
+
+          <!-- Quick actions (app-style, mobile only) -->
+          <div class="quick-actions d-md-none" data-hero="5">
+            <a href="#services" class="qa-item"><span class="qa-icon"><i class="fa-solid fa-stamp"></i></span>Certified</a>
+            <a href="#services" class="qa-item"><span class="qa-icon"><i class="fa-solid fa-file-pen"></i></span>Standard</a>
+            <a href="#documents" class="qa-item"><span class="qa-icon"><i class="fa-solid fa-folder-open"></i></span>Documents</a>
+            <a href="track.html" class="qa-item"><span class="qa-icon"><i class="fa-solid fa-truck-fast"></i></span>Track order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <!-- Animated translation visual -->
+        <div class="doc-stage" aria-hidden="true">
+          <div class="doc doc-source">
+            <div class="doc-head">
+              <span class="doc-flag" id="srcLangCode">ES</span>
+              <span class="doc-title" id="srcTitle">Acta de Nacimiento</span>
+            </div>
+            <div class="doc-lines">
+              <span style="width:88%"></span><span style="width:72%"></span><span style="width:80%"></span><span style="width:54%"></span>
+              <span style="width:90%"></span><span style="width:66%"></span>
+            </div>
+          </div>
+
+          <div class="doc doc-target">
+            <div class="doc-head">
+              <span class="doc-flag doc-flag-en">EN</span>
+              <span class="doc-title">Birth Certificate</span>
+            </div>
+            <dl class="doc-fields">
+              <div><dt>Full name</dt><dd>Maria Elena Torres</dd></div>
+              <div><dt>Date of birth</dt><dd>14 March 1996</dd></div>
+              <div><dt>Place of birth</dt><dd id="docPlace">Guadalajara, Mexico</dd></div>
+            </dl>
+            <div class="doc-lines doc-lines-fill">
+              <span style="width:94%"></span><span style="width:78%"></span><span style="width:86%"></span>
+            </div>
+            <div class="doc-sign">
+              <svg viewBox="0 0 120 40" width="110" height="36"><path class="sig-path" d="M4 28c8-14 14-20 18-14s-6 16 2 14 10-18 16-16-2 16 6 14 8-12 14-10 0 10 8 8 12-8 18-8 10 4 16 2" fill="none" stroke="#0E2A1F" stroke-width="2" stroke-linecap="round"/></svg>
+              <small>Certified translator, ATA member</small>
+            </div>
+
+            <div class="stamp">
+              <svg viewBox="0 0 120 120" width="112" height="112">
+                <defs><path id="stampCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+                <circle cx="60" cy="60" r="56" fill="none" stroke="#1C995E" stroke-width="3"/>
+                <circle cx="60" cy="60" r="34" fill="none" stroke="#1C995E" stroke-width="1.5"/>
+                <text font-size="11" font-weight="700" letter-spacing="2.6" fill="#1C995E"><textPath href="#stampCircle">CERTIFIED TRANSLATION • BUROK •</textPath></text>
+                <path d="M47 61l9 9 17-19" fill="none" stroke="#1C995E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="float-chip chip-pair"><i class="fa-solid fa-language"></i><span id="pairText">Spanish to English</span></div>
+          <div class="float-chip chip-time"><i class="fa-regular fa-clock"></i><span>Delivered in <strong>24h</strong></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Trust badges -->
+    <div class="row trust-row trust-scroll g-3">
+      <div class="col-6 col-md-3"><div class="trust-item"><i class="fa-solid fa-award"></i><span><strong>ATA member</strong>Since 2014</span></div></div>
+      <div class="col-6 col-md-3"><div class="trust-item"><i class="fa-solid fa-shield-halved"></i><span><strong>Acceptance</strong>guarantee</span></div></div>
+      <div class="col-6 col-md-3"><div class="trust-item"><i class="fa-solid fa-lock"></i><span><strong>Encrypted</strong>&amp; confidential</span></div></div>
+      <div class="col-6 col-md-3"><div class="trust-item"><i class="fa-solid fa-headset"></i><span><strong>Human support</strong>24 hours a day</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CLIENT LOGOS (marquee)
+========================================================== -->
+<section class="logos">
+  <div class="container">
+    <p class="logos-title text-center">Trusted by law firms, universities and relocation teams</p>
+  </div>
+  <div class="marquee" aria-label="Client logos">
+    <div class="marquee-track">
+      <span class="logo-item"><i class="fa-solid fa-scale-balanced"></i>Meridian Law</span>
+      <span class="logo-item"><i class="fa-solid fa-building-columns"></i>Northgate University</span>
+      <span class="logo-item"><i class="fa-solid fa-plane-departure"></i>Atlas Relocation</span>
+      <span class="logo-item"><i class="fa-solid fa-heart-pulse"></i>Harbor Health</span>
+      <span class="logo-item"><i class="fa-solid fa-leaf"></i>Verde Capital</span>
+      <span class="logo-item"><i class="fa-solid fa-passport"></i>Summit Visa Partners</span>
+      <span class="logo-item"><i class="fa-solid fa-globe"></i>Bluewater Global</span>
+      <!-- duplicated for seamless loop -->
+      <span class="logo-item" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i>Meridian Law</span>
+      <span class="logo-item" aria-hidden="true"><i class="fa-solid fa-building-columns"></i>Northgate University</span>
+      <span class="logo-item" aria-hidden="true"><i class="fa-solid fa-plane-departure"></i>Atlas Relocation</span>
+      <span class="logo-item" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i>Harbor Health</span>
+      <span class="logo-item" aria-hidden="true"><i class="fa-solid fa-leaf"></i>Verde Capital</span>
+      <span class="logo-item" aria-hidden="true"><i class="fa-solid fa-passport"></i>Summit Visa Partners</span>
+      <span class="logo-item" aria-hidden="true"><i class="fa-solid fa-globe"></i>Bluewater Global</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SERVICES
+========================================================== -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <div class="section-head">
+          <h2>Two ways to translate, one standard of quality</h2>
+          <p>Pick certified when an office needs to accept it. Pick standard when you need to read it, edit it or publish it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4" id="pricing">
+      <div class="col-md-6 reveal">
+        <div class="service-card service-card-featured">
+          <div class="service-top">
+            <div class="service-icon"><i class="fa-solid fa-stamp"></i></div>
+            <span class="badge-soft">Most requested</span>
+          </div>
+          <h3>Certified translation</h3>
+          <p class="service-desc">Word-for-word translation with a signed certificate of accuracy. Made for immigration, courts, universities and government offices.</p>
+          <div class="service-price"><span class="amount">$22</span><span class="unit">per page</span></div>
+          <ul class="check-list list-unstyled">
+            <li><i class="fa-solid fa-check"></i>Signed and stamped PDF certificate</li>
+            <li><i class="fa-solid fa-check"></i>Accepted by USCIS, guaranteed</li>
+            <li><i class="fa-solid fa-check"></i>Delivered in 24 hours for up to 3 pages</li>
+            <li><i class="fa-solid fa-check"></i>Optional notarization, apostille and printed copies</li>
+          </ul>
+          <div class="service-actions">
+            <a href="order.html?service=certified" class="btn btn-brand">Order certified</a>
+            <a href="certified.html#sample" class="link-arrow">See sample certificate</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 reveal">
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon"><i class="fa-solid fa-file-pen"></i></div>
+            <span class="badge-soft badge-soft-ink">Editable files</span>
+          </div>
+          <h3>Standard translation</h3>
+          <p class="service-desc">Natural, human translation for reading and publishing. You receive an editable Word file that keeps your original layout.</p>
+          <div class="service-price"><span class="amount">$0.08</span><span class="unit">per word</span></div>
+          <ul class="check-list list-unstyled">
+            <li><i class="fa-solid fa-check"></i>Editable DOCX that keeps your formatting</li>
+            <li><i class="fa-solid fa-check"></i>Native-speaking, subject-matter translators</li>
+            <li><i class="fa-solid fa-check"></i>Unlimited free revisions</li>
+            <li><i class="fa-solid fa-check"></i>Optional desktop publishing and rush delivery</li>
+          </ul>
+          <div class="service-actions">
+            <a href="order.html?service=standard" class="btn btn-outline-ink">Order standard</a>
+            <a href="standard.html#compare" class="link-arrow">Compare both services</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Business banner -->
+    <div class="business-banner reveal">
+      <div class="row align-items-center g-0">
+        <div class="col-md-5">
+          <div class="business-img">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&h=640&fit=crop" alt="Business team reviewing documents">
+          </div>
+        </div>
+        <div class="col-md-7">
+          <div class="business-body">
+            <h3>Translating for a team or a client list?</h3>
+            <p>Business accounts get one monthly invoice, shared order history, volume pricing and a dedicated project manager.</p>
+            <ul class="inline-list list-unstyled">
+              <li><i class="fa-solid fa-users"></i>Unlimited team seats</li>
+              <li><i class="fa-solid fa-file-invoice-dollar"></i>Net-30 invoicing</li>
+              <li><i class="fa-solid fa-code"></i>Translation API</li>
+            </ul>
+            <a href="contact.html" class="btn btn-light-brand">Talk to our business team</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     HOW IT WORKS
+========================================================== -->
+<section class="section how bg-mint" id="how-it-works">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 text-center">
+        <div class="section-head">
+          <h2>From upload to certified copy in three steps</h2>
+          <p>No account forms, no phone calls. Most orders take under two minutes to place.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps" id="steps">
+      <div class="steps-line" aria-hidden="true"><span></span></div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <h4>Upload your document</h4>
+            <p>Send a scan or a clear phone photo. Choose the languages and delivery speed, then pay securely.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-icon"><i class="fa-solid fa-user-pen"></i></div>
+            <h4>A certified linguist translates</h4>
+            <p>A native-speaking professional translates it, then a second linguist checks every name, date and number.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+            <h4>Download and submit</h4>
+            <p>Your signed PDF arrives by email, ready to upload. Printed and notarized copies ship the same day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     LANGUAGES
+========================================================== -->
+<section class="section languages" id="languages">
+  <div class="container">
+    <div class="row align-items-end g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="section-head text-start mb-0">
+          <h2>70+ languages, translated by native speakers</h2>
+          <p>Every linguist translates into their own native language and is tested in legal and official terminology.</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="lang-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="langSearch" class="form-control" placeholder="Find your language, e.g. Portuguese" aria-label="Search languages">
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3" id="langGrid">
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Spanish" class="lang-chip"><span class="native">Español</span><span class="en">Spanish</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Arabic" class="lang-chip"><span class="native">العربية</span><span class="en">Arabic</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Chinese%20%28Simplified%29" class="lang-chip"><span class="native">中文</span><span class="en">Chinese</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Bengali" class="lang-chip"><span class="native">বাংলা</span><span class="en">Bengali</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=French" class="lang-chip"><span class="native">Français</span><span class="en">French</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=German" class="lang-chip"><span class="native">Deutsch</span><span class="en">German</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Japanese" class="lang-chip"><span class="native">日本語</span><span class="en">Japanese</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Hindi" class="lang-chip"><span class="native">हिन्दी</span><span class="en">Hindi</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Portuguese" class="lang-chip"><span class="native">Português</span><span class="en">Portuguese</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Russian" class="lang-chip"><span class="native">Русский</span><span class="en">Russian</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Korean" class="lang-chip"><span class="native">한국어</span><span class="en">Korean</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Turkish" class="lang-chip"><span class="native">Türkçe</span><span class="en">Turkish</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Farsi" class="lang-chip"><span class="native">فارسی</span><span class="en">Farsi</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Italian" class="lang-chip"><span class="native">Italiano</span><span class="en">Italian</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Urdu" class="lang-chip"><span class="native">اردو</span><span class="en">Urdu</span></a></div>
+      <div class="col-6 col-md-4 col-lg-3 lang-col"><a href="order.html?from=Vietnamese" class="lang-chip"><span class="native">Tiếng Việt</span><span class="en">Vietnamese</span></a></div>
+    </div>
+    <p class="lang-empty text-center" id="langEmpty">We didn't find that language here. <a href="contact.html">Ask us</a>, we likely translate it.</p>
+
+    <div class="text-center mt-4">
+      <a href="languages.html" class="btn btn-outline-ink">See all 70+ languages</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     DOCUMENTS
+========================================================== -->
+<section class="section documents bg-ink" id="documents">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">
+        <div class="section-head text-start mb-0">
+          <h2>Whatever the paper says, we translate it</h2>
+          <p>We handle stamps, seals, handwritten notes and margin text, and we mirror the layout of your original so officials can compare them line by line.</p>
+          <a href="documents.html" class="btn btn-brand mt-2">Browse all document types</a>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-6"><a href="documents.html?q=Birth%20certificate" class="doc-link"><i class="fa-solid fa-baby"></i>Birth certificate</a></div>
+          <div class="col-6"><a href="documents.html?q=Marriage%20certificate" class="doc-link"><i class="fa-solid fa-ring"></i>Marriage certificate</a></div>
+          <div class="col-6"><a href="documents.html?q=Diploma" class="doc-link"><i class="fa-solid fa-graduation-cap"></i>Diploma &amp; transcripts</a></div>
+          <div class="col-6"><a href="documents.html?q=Driver%27s%20license" class="doc-link"><i class="fa-solid fa-id-card"></i>Driver's license</a></div>
+          <div class="col-6"><a href="documents.html?q=Bank%20statement" class="doc-link"><i class="fa-solid fa-building-columns"></i>Bank statement</a></div>
+          <div class="col-6"><a href="documents.html?q=Medical%20records" class="doc-link"><i class="fa-solid fa-notes-medical"></i>Medical records</a></div>
+          <div class="col-6"><a href="documents.html?q=Court" class="doc-link"><i class="fa-solid fa-gavel"></i>Court &amp; divorce decrees</a></div>
+          <div class="col-6"><a href="documents.html?q=Vaccination%20record" class="doc-link"><i class="fa-solid fa-syringe"></i>Vaccination record</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     USE CASES (tabs)
+========================================================== -->
+<section class="section use-cases" id="use-cases">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 text-center">
+        <div class="section-head">
+          <h2>Built for the office you're submitting to</h2>
+          <p>Each office has its own rules. We format every translation to meet them.</p>
+        </div>
+      </div>
+    </div>
+
+    <ul class="nav case-tabs justify-content-center" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#case-immigration" type="button" role="tab"><i class="fa-solid fa-passport"></i>Immigration</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#case-academic" type="button" role="tab"><i class="fa-solid fa-graduation-cap"></i>Academic</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#case-legal" type="button" role="tab"><i class="fa-solid fa-scale-balanced"></i>Legal</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#case-business" type="button" role="tab"><i class="fa-solid fa-briefcase"></i>Business</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#case-medical" type="button" role="tab"><i class="fa-solid fa-stethoscope"></i>Medical</button></li>
+    </ul>
+
+    <div class="tab-content case-content">
+      <div class="tab-pane fade show active" id="case-immigration" role="tabpanel">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-md-6"><div class="case-img"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&h=640&fit=crop" alt="Airplane wing above the clouds"></div></div>
+          <div class="col-md-6">
+            <h3>USCIS, visas and residency</h3>
+            <p>Certified translations formatted to USCIS requirements, with the translator's statement of competency included. If an officer rejects it, we fix it free or refund you.</p>
+            <ul class="check-list list-unstyled">
+              <li><i class="fa-solid fa-check"></i>Green card, citizenship and visa applications</li>
+              <li><i class="fa-solid fa-check"></i>Embassy and consulate submissions</li>
+              <li><i class="fa-solid fa-check"></i>Police clearances and civil records</li>
+            </ul>
+            <a href="order.html?service=certified&amp;purpose=immigration" class="btn btn-brand">Translate for immigration</a>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="case-academic" role="tabpanel">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-md-6"><div class="case-img"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900&h=640&fit=crop" alt="Graduation caps in the air"></div></div>
+          <div class="col-md-6">
+            <h3>Universities and credential evaluation</h3>
+            <p>Transcripts, diplomas and recommendation letters translated for admissions offices and evaluators such as WES and ECE.</p>
+            <ul class="check-list list-unstyled">
+              <li><i class="fa-solid fa-check"></i>Grades and course titles kept exactly as issued</li>
+              <li><i class="fa-solid fa-check"></i>Sealed hard copies mailed on request</li>
+              <li><i class="fa-solid fa-check"></i>Student pricing for multi-page transcripts</li>
+            </ul>
+            <a href="order.html?service=certified&amp;purpose=academic" class="btn btn-brand">Translate for admission</a>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="case-legal" role="tabpanel">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-md-6"><div class="case-img"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900&h=640&fit=crop" alt="Justice scale and law books"></div></div>
+          <div class="col-md-6">
+            <h3>Courts, contracts and law firms</h3>
+            <p>Legal translators with courtroom experience handle contracts, affidavits, judgments and evidence, under signed confidentiality agreements.</p>
+            <ul class="check-list list-unstyled">
+              <li><i class="fa-solid fa-check"></i>Notarized affidavits of accuracy</li>
+              <li><i class="fa-solid fa-check"></i>Apostille handled for foreign courts</li>
+              <li><i class="fa-solid fa-check"></i>NDA signed before you upload</li>
+            </ul>
+            <a href="order.html?service=certified&amp;purpose=legal" class="btn btn-brand">Translate legal documents</a>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="case-business" role="tabpanel">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-md-6"><div class="case-img"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&h=640&fit=crop" alt="Business meeting around a table"></div></div>
+          <div class="col-md-6">
+            <h3>Companies expanding abroad</h3>
+            <p>Financial statements, incorporation papers, HR policies and marketing material, translated by specialists in your industry.</p>
+            <ul class="check-list list-unstyled">
+              <li><i class="fa-solid fa-check"></i>Glossaries kept consistent across every order</li>
+              <li><i class="fa-solid fa-check"></i>Layout recreated in InDesign or Word</li>
+              <li><i class="fa-solid fa-check"></i>Volume discounts from 50 pages a month</li>
+            </ul>
+            <a href="contact.html" class="btn btn-brand">Talk to sales</a>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="case-medical" role="tabpanel">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-md-6"><div class="case-img"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&h=640&fit=crop" alt="Doctor reviewing records on a tablet"></div></div>
+          <div class="col-md-6">
+            <h3>Hospitals, clinics and patients</h3>
+            <p>Medical records, prescriptions and vaccination cards translated by linguists trained in clinical terminology, handled in line with HIPAA.</p>
+            <ul class="check-list list-unstyled">
+              <li><i class="fa-solid fa-check"></i>Terminology reviewed by medical specialists</li>
+              <li><i class="fa-solid fa-check"></i>Vaccination records for travel and school</li>
+              <li><i class="fa-solid fa-check"></i>Files deleted on request after delivery</li>
+            </ul>
+            <a href="order.html?service=certified&amp;purpose=medical" class="btn btn-brand">Translate medical records</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     STATS
+========================================================== -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-box">
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-3"><div class="stat"><span class="stat-num"><span class="counter" data-target="240">0</span>k+</span><span class="stat-label">Documents translated</span></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><span class="stat-num"><span class="counter" data-target="70">0</span>+</span><span class="stat-label">Languages</span></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><span class="stat-num"><span class="counter" data-target="1200">0</span>+</span><span class="stat-label">Certified linguists</span></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><span class="stat-num"><span class="counter" data-target="100">0</span>%</span><span class="stat-label">USCIS acceptance</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     WHY CHOOSE US
+========================================================== -->
+<section class="section why" id="why">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5 order-2 order-lg-2">
+        <div class="why-visual">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&h=960&fit=crop" alt="Professional translator at work">
+          <div class="why-card">
+            <div class="why-card-icon"><i class="fa-solid fa-user-check"></i></div>
+            <div>
+              <strong>Two linguists per order</strong>
+              <small>One translates, one proofreads</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 order-1 order-lg-1">
+        <div class="section-head text-start">
+          <h2>Why people choose Burok for papers that matter</h2>
+          <p>An error in a name or a date can delay a visa by months. Our process is built so that doesn't happen.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-sm-6">
+            <div class="feature">
+              <div class="feature-icon"><i class="fa-solid fa-medal"></i></div>
+              <div class="feature-text"><h5>Professional quality</h5><p>Only certified human translators. No machine output, ever.</p></div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="feature">
+              <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+              <div class="feature-text"><h5>Fast turnaround</h5><p>24 hours for most documents, or 12 hours with rush delivery.</p></div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="feature">
+              <div class="feature-icon"><i class="fa-solid fa-tags"></i></div>
+              <div class="feature-text"><h5>Clear pricing</h5><p>A flat price per page. The quote you see is the price you pay.</p></div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="feature">
+              <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
+              <div class="feature-text"><h5>Secure &amp; confidential</h5><p>256-bit encryption, NDAs on every linguist, deletion on request.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     TESTIMONIALS
+========================================================== -->
+<section class="section reviews bg-mint" id="reviews">
+  <div class="container">
+    <div class="row align-items-end g-4 mb-4">
+      <div class="col-lg-7">
+        <div class="section-head text-start mb-0">
+          <h2>18,400 customers rated us 4.9 out of 5</h2>
+          <p>Real reviews from people who submitted our translations to immigration offices, universities and courts.</p>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="review-controls">
+          <div class="review-sources">
+            <span><i class="fa-brands fa-google"></i>4.9</span>
+            <span><i class="fa-solid fa-star"></i>Trustpilot 4.8</span>
+          </div>
+          <div class="slider-btns">
+            <button class="slider-btn" id="revPrev" aria-label="Previous reviews"><i class="fa-solid fa-arrow-left"></i></button>
+            <button class="slider-btn" id="revNext" aria-label="Next reviews"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-track" id="reviewTrack">
+      <article class="review-card">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"Uploaded my birth certificate at night and had the certified PDF before breakfast. USCIS accepted it with no questions."</p>
+        <div class="review-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop" alt="Sofia R.">
+          <div><strong>Sofia R.</strong><small>Spanish to English</small></div>
+        </div>
+      </article>
+      <article class="review-card">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"My university transcript had 6 pages of course names. Every single one was correct, and the layout matched the original."</p>
+        <div class="review-author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop" alt="Arif H.">
+          <div><strong>Arif H.</strong><small>Bengali to English</small></div>
+        </div>
+      </article>
+      <article class="review-card">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"We use Burok for all our client contracts. The project manager answers within the hour and the invoices are simple."</p>
+        <div class="review-author">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop" alt="Daniel K.">
+          <div><strong>Daniel K.</strong><small>German to English, law firm</small></div>
+        </div>
+      </article>
+      <article class="review-card">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"I asked for a small change to a spelling of my mother's name and got the corrected version in 20 minutes. Free."</p>
+        <div class="review-author">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop" alt="Leila M.">
+          <div><strong>Leila M.</strong><small>Arabic to English</small></div>
+        </div>
+      </article>
+      <article class="review-card">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+        <p>"Needed notarized copies mailed to the consulate. They tracked everything and the package arrived two days early."</p>
+        <div class="review-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop" alt="Kenji T.">
+          <div><strong>Kenji T.</strong><small>Japanese to English</small></div>
+        </div>
+      </article>
+      <article class="review-card">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"Clear price before paying, friendly support on chat, and the medical records were translated with real care."</p>
+        <div class="review-author">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop" alt="Ana P.">
+          <div><strong>Ana P.</strong><small>Portuguese to English</small></div>
+        </div>
+      </article>
+    </div>
+    <div class="text-center mt-4">
+      <a href="reviews.html" class="btn btn-outline-ink">Read all 18,400 reviews</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     QUOTE CALCULATOR
+========================================================== -->
+<section class="section quote" id="quote">
+  <div class="container">
+    <div class="quote-box">
+      <div class="row g-0">
+        <div class="col-lg-5">
+          <div class="quote-intro">
+            <h2>Get your price in seconds</h2>
+            <p>Choose your service and size. The total updates as you go, with no sign-up needed.</p>
+            <ul class="quote-perks list-unstyled">
+              <li><i class="fa-solid fa-circle-check"></i>No hidden fees or minimums on standard orders</li>
+              <li><i class="fa-solid fa-circle-check"></i>Pay securely by card, PayPal or bank transfer</li>
+              <li><i class="fa-solid fa-circle-check"></i>Full refund if we can't deliver on time</li>
+            </ul>
+            <div class="quote-help">
+              <i class="fa-solid fa-headset"></i>
+              <span>Not sure what you need? <a href="tel:+18005550199">Call +1 (800) 555-0199</a></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <form class="quote-form" id="quoteForm" novalidate>
+            <div class="service-toggle" role="radiogroup" aria-label="Service type">
+              <input type="radio" class="btn-check" name="qService" id="qCertified" value="certified" checked>
+              <label for="qCertified"><i class="fa-solid fa-stamp"></i>Certified<small>$22 per page</small></label>
+              <input type="radio" class="btn-check" name="qService" id="qStandard" value="standard">
+              <label for="qStandard"><i class="fa-solid fa-file-pen"></i>Standard<small>$0.08 per word</small></label>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="qFrom">Translate from</label>
+                <select class="form-select" id="qFrom">
+                  <option>Spanish</option><option>Arabic</option><option>Bengali</option><option value="Chinese (Simplified)">Chinese</option><option>French</option><option>German</option><option>Portuguese</option><option>Other</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="qTo">Translate to</label>
+                <select class="form-select" id="qTo">
+                  <option>English</option><option>Spanish</option><option>French</option><option>German</option><option>Arabic</option><option>Other</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="qAmount" id="qAmountLabel">Number of pages</label>
+                <div class="qty">
+                  <button type="button" class="qty-btn" data-step="-1" aria-label="Decrease"><i class="fa-solid fa-minus"></i></button>
+                  <input type="number" class="form-control" id="qAmount" value="1" min="1">
+                  <button type="button" class="qty-btn" data-step="1" aria-label="Increase"><i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="qSpeed">Delivery speed</label>
+                <select class="form-select" id="qSpeed">
+                  <option value="1">Standard, 24 hours</option>
+                  <option value="1.5">Rush, 12 hours (+50%)</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <div class="form-check addon">
+                  <input class="form-check-input" type="checkbox" id="qNotary" value="19.95">
+                  <label class="form-check-label" for="qNotary">Add notarization <span>+$19.95</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="quote-total">
+              <div>
+                <small>Estimated total</small>
+                <span class="total" id="qTotal">$22.00</span>
+              </div>
+              <a href="order.html" class="btn btn-brand btn-lg" id="qContinue">Continue to upload</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FAQ
+========================================================== -->
+<section class="section faq" id="faq">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <div class="section-head text-start">
+          <h2>Questions before you order</h2>
+          <p>Can't find your answer? Our team replies within 10 minutes, day or night.</p>
+          <a href="contact.html" class="btn btn-outline-ink mt-2"><i class="fa-regular fa-comments"></i>Chat with support</a>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion faq-accordion" id="faqAcc">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1" aria-expanded="true">What is the difference between certified and standard translation?</button></h3>
+            <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc"><div class="accordion-body">A certified translation comes with a signed statement that it is complete and accurate, which official bodies like USCIS require. A standard translation is for reading or publishing and is delivered as an editable file without a certificate.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2" aria-expanded="false">Will USCIS accept your translations?</button></h3>
+            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Yes. Our certified translations meet USCIS requirements, and we guarantee acceptance. If a translation is ever rejected, we revise it at no charge or refund your order.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3" aria-expanded="false">How long does a translation take?</button></h3>
+            <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Certified orders of up to 3 pages are delivered within 24 hours. Rush delivery brings that to 12 hours. Larger orders get a firm delivery date before you pay.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4" aria-expanded="false">How is a page counted?</button></h3>
+            <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">One page is one side of a document with up to 250 words. A two-sided birth certificate counts as two pages only if the back has text that needs translating.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5" aria-expanded="false">Can you notarize or apostille my translation?</button></h3>
+            <div id="f5" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Yes. Add notarization or an apostille at checkout. Notarized translations are delivered digitally, and printed copies can be mailed anywhere in the world.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f6" aria-expanded="false">Is my document kept private?</button></h3>
+            <div id="f6" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Files are encrypted in transit and at rest, only your assigned linguists can open them, and every linguist has signed an NDA. You can delete your files from your account at any time.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CTA BANNER
+========================================================== -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h2>Your translation can be ready by this time tomorrow</h2>
+          <p>Upload now and a certified linguist starts within the hour.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <div class="cta-btns">
+            <a href="order.html" class="btn btn-white btn-lg">Start your order</a>
+            <a href="#quote" class="btn btn-outline-white btn-lg">Get a quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER — reuse on every page
+========================================================== -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4 col-md-12">
+          <a class="brand brand-light" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <rect width="40" height="40" rx="11" fill="#1C995E"/>
+                <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+                <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">Burok<span>Translation</span></span>
+          </a>
+          <p class="footer-about">Certified human translation for immigration, education, legal and business documents in 70+ languages.</p>
+          <ul class="footer-contact list-unstyled">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li><i class="fa-solid fa-location-dot"></i>350 Fifth Avenue, Suite 4100, New York, NY</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Services</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="certified.html">Certified translation</a></li>
+            <li><a href="standard.html">Standard translation</a></li>
+            <li><a href="#">Notarization</a></li>
+            <li><a href="#">Apostille</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Solutions</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="languages.html">By language</a></li>
+            <li><a href="documents.html">By document</a></li>
+            <li><a href="use-cases.html">By use case</a></li>
+            <li><a href="industries.html">By industry</a></li>
+            <li><a href="#">Business accounts</a></li>
+            <li><a href="#">Translation API</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Company</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="translator.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Help</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="track.html">Track an order</a></li>
+            <li><a href="refund-policy.html#guarantee">Acceptance guarantee</a></li>
+            <li><a href="refund-policy.html">Refund policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-newsletter">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h6>Translation tips and immigration updates, once a month</h6>
+        </div>
+        <div class="col-lg-6">
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" class="form-control" id="newsEmail" placeholder="Your email address" aria-label="Email address" required>
+            <button class="btn btn-brand" type="submit">Subscribe</button>
+          </form>
+          <small class="news-msg" id="newsMsg" role="status"></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; <span id="year">2026</span> Burok Translation. All rights reserved.</p>
+        </div>
+        <div class="col-md-6">
+          <div class="footer-bottom-right">
+            <a href="#">Terms</a><a href="privacy-policy.html">Privacy</a><a href="#">Security</a><a href="sitemap.html">Sitemap</a>
+            <div class="footer-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     MOBILE APP TAB BAR — reuse on every page (phones only)
+========================================================== -->
+<nav class="app-tabbar d-md-none" aria-label="Quick navigation">
+  <a href="#home" class="tab-item active" data-spy="#home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <button type="button" class="tab-item" data-spy="#services" data-bs-toggle="offcanvas" data-bs-target="#servicesSheet" aria-controls="servicesSheet"><i class="fa-solid fa-layer-group"></i><span>Services</span></button>
+  <a href="order.html" class="tab-item tab-fab" aria-label="Start an order"><span class="fab-circle"><i class="fa-solid fa-plus"></i></span><span>Order</span></a>
+  <a href="#languages" class="tab-item" data-spy="#languages"><i class="fa-solid fa-language"></i><span>Languages</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
+</nav>
+
+<!-- Services bottom sheet (opens from the tab bar on phones) -->
+<div class="offcanvas offcanvas-bottom service-sheet d-md-none" tabindex="-1" id="servicesSheet" aria-labelledby="servicesSheetLabel">
+  <div class="sheet-handle" aria-hidden="true"><span></span></div>
+  <div class="offcanvas-header">
+    <div>
+      <h5 class="offcanvas-title" id="servicesSheetLabel">Our services</h5>
+      <small>Pick what you need to translate</small>
+    </div>
+    <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close services"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="sheet-list list-unstyled mb-0">
+      <li><a href="certified.html" class="sheet-item">
+        <span class="sheet-icon sheet-icon-brand"><i class="fa-solid fa-stamp"></i></span>
+        <span class="sheet-text"><strong>Certified translation</strong><small>Official, signed, accepted by USCIS</small></span>
+        <span class="sheet-price">$22<small>/page</small></span>
+      </a></li>
+      <li><a href="standard.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-file-pen"></i></span>
+        <span class="sheet-text"><strong>Standard translation</strong><small>Editable Word file, any purpose</small></span>
+        <span class="sheet-price">$0.08<small>/word</small></span>
+      </a></li>
+      <li><a href="#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-certificate"></i></span>
+        <span class="sheet-text"><strong>Notarization &amp; apostille</strong><small>Add-ons for courts and embassies</small></span>
+        <span class="sheet-price">+$19.95</span>
+      </a></li>
+      <li><a href="#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-bolt"></i></span>
+        <span class="sheet-text"><strong>Rush delivery</strong><small>Ready in 12 hours</small></span>
+        <span class="sheet-price">+50%</span>
+      </a></li>
+      <li><a href="#documents" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-folder-open"></i></span>
+        <span class="sheet-text"><strong>Document types</strong><small>Birth certificates, diplomas, bank statements</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+      <li><a href="contact.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-building"></i></span>
+        <span class="sheet-text"><strong>Business accounts</strong><small>Team billing and volume pricing</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+    </ul>
+    <a href="#quote" class="btn btn-brand w-100 sheet-cta">Get a free quote</a>
+  </div>
+</div>
+
+<!-- Back to top -->
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C995E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Burok">
+  <title>Languages We Translate | Burok Translation</title>
+  <meta name="description" content="Certified and standard translation in more than 70 languages, by native-speaking linguists. Same price for every language.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Site styles (shared by every page) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Demo-image fallback: swaps any image that fails to load for a placeholder -->
+  <script>
+    document.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t.tagName === 'IMG' && !t.dataset.fallback) {
+        t.dataset.fallback = '1';
+        t.src = 'https://picsum.photos/seed/' + encodeURIComponent(t.alt || 'burok') + '/800/600';
+      }
+    }, true);
+  </script>
+</head>
+<body class="page-solutions">
+
+<!-- =========================================================
+     HEADER (top bar + navigation) — reuse on every page
+========================================================== -->
+<header class="site-header" id="top">
+
+  <!-- Top bar -->
+  <div class="topbar d-none d-md-block">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-md-8">
+          <ul class="topbar-info list-unstyled mb-0">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li class="d-none d-lg-flex"><i class="fa-solid fa-headset"></i>Support open 24/7</li>
+          </ul>
+        </div>
+        <div class="col-lg-5 col-md-4">
+          <div class="topbar-right">
+            <a href="track.html" class="topbar-link d-none d-lg-inline-flex"><i class="fa-solid fa-magnifying-glass"></i>Track an order</a>
+            <div class="topbar-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation bar (sticks to the top while scrolling) -->
+<nav class="navbar navbar-expand-lg main-nav sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <rect width="40" height="40" rx="11" fill="#1C995E"/>
+          <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+          <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">Burok<span>Translation</span></span>
+    </a>
+
+    <!-- Mobile / tablet app-bar actions -->
+    <div class="appbar-actions d-lg-none">
+      <a href="tel:+18005550199" class="appbar-btn" aria-label="Call support"><i class="fa-solid fa-phone"></i></a>
+      <button class="appbar-btn navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Open menu">
+        <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
+      </button>
+    </div>
+
+    <!-- Menu: inline on desktop, slide-in drawer on tablet & mobile -->
+    <div class="offcanvas offcanvas-end nav-drawer" tabindex="-1" id="navMenu" aria-labelledby="navMenuLabel">
+      <div class="offcanvas-header">
+        <a class="brand" href="index.html" id="navMenuLabel">
+          <span class="brand-mark" aria-hidden="true"><img src="assets/img/favicon.svg" width="36" height="36" alt=""></span>
+          <span class="brand-text">Burok<span>Translation</span></span>
+        </a>
+        <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="offcanvas-body">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+          <ul class="dropdown-menu nav-dropdown">
+            <li><a class="dropdown-item" href="certified.html"><i class="fa-solid fa-stamp"></i><span><strong>Certified Translation</strong><small>Signed, official, from $22 per page</small></span></a></li>
+            <li><a class="dropdown-item" href="standard.html"><i class="fa-solid fa-file-pen"></i><span><strong>Standard Translation</strong><small>Editable files, from $0.08 per word</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-stamp"></i><span><strong>Notarization &amp; Apostille</strong><small>Add-ons for official submissions</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-building"></i><span><strong>Business Accounts</strong><small>Team billing and volume rates</small></span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown dropdown-mega">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Solutions</a>
+          <div class="dropdown-menu mega-menu">
+            <div class="row g-4">
+              <div class="col-lg-3 col-6">
+                <h6><a href="languages.html" class="active" aria-current="page">By language</a></h6>
+                <a href="languages.html?q=Spanish">Spanish</a><a href="languages.html?q=Arabic">Arabic</a><a href="languages.html?q=Chinese">Chinese</a><a href="languages.html?q=Bengali">Bengali</a><a href="languages.html?q=French">French</a><a href="languages.html" class="mega-all">All 70+ languages</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="documents.html">By document</a></h6>
+                <a href="documents.html?q=Birth%20certificate">Birth certificate</a><a href="documents.html?q=Transcripts">Diploma &amp; transcripts</a><a href="documents.html?q=Marriage%20certificate">Marriage certificate</a><a href="documents.html?q=Bank%20statement">Bank statement</a><a href="documents.html?q=Driver">Driver's license</a><a href="documents.html" class="mega-all">All document types</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="use-cases.html">By use case</a></h6>
+                <a href="use-cases.html#green-card">Immigration (USCIS)</a><a href="use-cases.html#admission">University admission</a><a href="use-cases.html#court">Court &amp; legal</a><a href="use-cases.html#medical">Medical records</a><a href="use-cases.html#visa">Visa applications</a><a href="use-cases.html" class="mega-all">All use cases</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="industries.html">By industry</a></h6>
+                <a href="industries.html#legal">Legal</a><a href="industries.html#education">Education</a><a href="industries.html#healthcare">Healthcare</a><a href="industries.html#finance">Finance and banking</a><a href="industries.html#technology">Technology</a><a href="industries.html" class="mega-all">All industries</a>
+              </div>
+              <div class="col-12">
+                <div class="mega-promo">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <p>Every certified translation is covered by our acceptance guarantee.</p>
+                  <a href="refund-policy.html#guarantee" class="link-arrow">How the guarantee works</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Company</a>
+          <ul class="dropdown-menu nav-dropdown nav-dropdown-sm">
+            <li><a class="dropdown-item" href="about.html">About us</a></li>
+            <li><a class="dropdown-item" href="reviews.html">Customer reviews</a></li>
+            <li><a class="dropdown-item" href="translator.html">Become a translator</a></li>
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" aria-label="Log in"><i class="fa-regular fa-user"></i><span class="login-text">Log in</span></a>
+        <a href="order.html" class="btn btn-brand">Order now</a>
+      </div>
+
+      <!-- Drawer extras (tablet & mobile only) -->
+      <div class="drawer-help d-lg-none">
+        <div class="drawer-help-icon"><i class="fa-solid fa-headset"></i></div>
+        <div>
+          <strong>Need help choosing?</strong>
+          <span>Our team replies in about 10 minutes, any time.</span>
+          <a href="tel:+18005550199">+1 (800) 555-0199</a>
+        </div>
+      </div>
+      <div class="drawer-social d-lg-none">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="sol-hero">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-9 col-xl-8">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb page-crumb justify-content-center">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><span>Solutions</span></li>
+            <li class="breadcrumb-item active" aria-current="page">By language</li>
+          </ol>
+        </nav>
+        <h1 class="page-title">Certified translation in more than 70 languages</h1>
+        <p class="page-lead mx-auto">Every language is translated by a native-speaking linguist and costs the same. Find yours below, then start your order in one tap.</p>
+        <div class="sol-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" class="form-control" id="langSearch" placeholder="Search a language, e.g. Bengali or বাংলা" aria-label="Search a language, e.g. Bengali or বাংলা" autocomplete="off">
+          <button type="button" class="sol-search-clear" aria-label="Clear search" hidden><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="sol-stats list-unstyled"><li><strong>80</strong><span>languages</span></li><li><strong>1,200</strong><span>native linguists</span></li><li><strong>$22</strong><span>per page, any language</span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="container"><nav class="legal-tabs sol-switch" aria-label="Solutions"><a href="languages.html" class="legal-tab active" aria-current="page"><i class="fa-solid fa-language"></i>By language</a><a href="documents.html" class="legal-tab"><i class="fa-solid fa-file-lines"></i>By document</a><a href="use-cases.html" class="legal-tab"><i class="fa-solid fa-route"></i>By use case</a><a href="industries.html" class="legal-tab"><i class="fa-solid fa-industry"></i>By industry</a></nav></div>
+
+<section class="section lang-dir-section">
+  <div class="container">
+    <div class="dir-toolbar">
+      <div class="rv-filters" role="group" aria-label="Filter by region"><button type="button" class="rv-filter active" data-region="all">All regions</button><button type="button" class="rv-filter" data-region="europe">Europe</button><button type="button" class="rv-filter" data-region="mideast">Middle East & Central Asia</button><button type="button" class="rv-filter" data-region="southasia">South Asia</button><button type="button" class="rv-filter" data-region="eastasia">East & Southeast Asia</button><button type="button" class="rv-filter" data-region="africa">Africa</button><button type="button" class="rv-filter" data-region="americas">Americas</button></div>
+      <div class="az-bar" role="group" aria-label="Jump to letter"><button type="button" class="az-btn" data-letter="A">A</button><button type="button" class="az-btn" data-letter="B">B</button><button type="button" class="az-btn" data-letter="C">C</button><button type="button" class="az-btn" data-letter="D">D</button><button type="button" class="az-btn" data-letter="E">E</button><button type="button" class="az-btn" data-letter="F">F</button><button type="button" class="az-btn" data-letter="G">G</button><button type="button" class="az-btn" data-letter="H">H</button><button type="button" class="az-btn" data-letter="I">I</button><button type="button" class="az-btn" data-letter="J">J</button><button type="button" class="az-btn" data-letter="K">K</button><button type="button" class="az-btn" data-letter="L">L</button><button type="button" class="az-btn" data-letter="M">M</button><button type="button" class="az-btn" data-letter="N">N</button><button type="button" class="az-btn" data-letter="P">P</button><button type="button" class="az-btn" data-letter="Q">Q</button><button type="button" class="az-btn" data-letter="R">R</button><button type="button" class="az-btn" data-letter="S">S</button><button type="button" class="az-btn" data-letter="T">T</button><button type="button" class="az-btn" data-letter="U">U</button><button type="button" class="az-btn" data-letter="V">V</button><button type="button" class="az-btn" data-letter="Y">Y</button><button type="button" class="az-btn" data-letter="Z">Z</button></div>
+    </div>
+    <p class="rv-count-line" id="langCount" role="status"></p>
+    <ul class="lang-dir list-unstyled" id="langDir">
+      <li class="lang-item" data-region="africa" data-letter="A" data-search="afrikaans afrikaans">
+        <a href="order.html?from=Afrikaans">
+          <span class="lang-native" lang="">Afrikaans</span>
+          <span class="lang-en">Afrikaans</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="A" data-search="albanian shqip">
+        <a href="order.html?from=Albanian">
+          <span class="lang-native" lang="">Shqip</span>
+          <span class="lang-en">Albanian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="africa" data-letter="A" data-search="amharic አማርኛ">
+        <a href="order.html?from=Amharic">
+          <span class="lang-native" lang="">አማርኛ</span>
+          <span class="lang-en">Amharic</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="A" data-search="arabic العربية">
+        <a href="order.html?from=Arabic">
+          <span class="lang-native" lang="">العربية</span>
+          <span class="lang-en">Arabic</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="A" data-search="armenian հայերեն">
+        <a href="order.html?from=Armenian">
+          <span class="lang-native" lang="">Հայերեն</span>
+          <span class="lang-en">Armenian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="A" data-search="azerbaijani azərbaycanca">
+        <a href="order.html?from=Azerbaijani">
+          <span class="lang-native" lang="">Azərbaycanca</span>
+          <span class="lang-en">Azerbaijani</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="southasia" data-letter="B" data-search="bengali বাংলা">
+        <a href="order.html?from=Bengali">
+          <span class="lang-native" lang="">বাংলা</span>
+          <span class="lang-en">Bengali</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="B" data-search="bosnian bosanski">
+        <a href="order.html?from=Bosnian">
+          <span class="lang-native" lang="">Bosanski</span>
+          <span class="lang-en">Bosnian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="B" data-search="bulgarian български">
+        <a href="order.html?from=Bulgarian">
+          <span class="lang-native" lang="">Български</span>
+          <span class="lang-en">Bulgarian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="B" data-search="burmese မြန်မာ">
+        <a href="order.html?from=Burmese">
+          <span class="lang-native" lang="">မြန်မာ</span>
+          <span class="lang-en">Burmese</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="C" data-search="catalan català">
+        <a href="order.html?from=Catalan">
+          <span class="lang-native" lang="">Català</span>
+          <span class="lang-en">Catalan</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="C" data-search="chinese (simplified) 简体中文">
+        <a href="order.html?from=Chinese%20%28Simplified%29">
+          <span class="lang-native" lang="">简体中文</span>
+          <span class="lang-en">Chinese (Simplified)</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="C" data-search="chinese (traditional) 繁體中文">
+        <a href="order.html?from=Chinese%20%28Traditional%29">
+          <span class="lang-native" lang="">繁體中文</span>
+          <span class="lang-en">Chinese (Traditional)</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="C" data-search="croatian hrvatski">
+        <a href="order.html?from=Croatian">
+          <span class="lang-native" lang="">Hrvatski</span>
+          <span class="lang-en">Croatian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="C" data-search="czech čeština">
+        <a href="order.html?from=Czech">
+          <span class="lang-native" lang="">Čeština</span>
+          <span class="lang-en">Czech</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="D" data-search="danish dansk">
+        <a href="order.html?from=Danish">
+          <span class="lang-native" lang="">Dansk</span>
+          <span class="lang-en">Danish</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="D" data-search="dari دری">
+        <a href="order.html?from=Dari">
+          <span class="lang-native" lang="">دری</span>
+          <span class="lang-en">Dari</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="D" data-search="dutch nederlands">
+        <a href="order.html?from=Dutch">
+          <span class="lang-native" lang="">Nederlands</span>
+          <span class="lang-en">Dutch</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="americas" data-letter="E" data-search="english english">
+        <a href="order.html?from=English">
+          <span class="lang-native" lang="">English</span>
+          <span class="lang-en">English</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="E" data-search="estonian eesti">
+        <a href="order.html?from=Estonian">
+          <span class="lang-native" lang="">Eesti</span>
+          <span class="lang-en">Estonian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="F" data-search="farsi فارسی">
+        <a href="order.html?from=Farsi">
+          <span class="lang-native" lang="">فارسی</span>
+          <span class="lang-en">Farsi</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="F" data-search="finnish suomi">
+        <a href="order.html?from=Finnish">
+          <span class="lang-native" lang="">Suomi</span>
+          <span class="lang-en">Finnish</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="F" data-search="french français">
+        <a href="order.html?from=French">
+          <span class="lang-native" lang="">Français</span>
+          <span class="lang-en">French</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="G" data-search="georgian ქართული">
+        <a href="order.html?from=Georgian">
+          <span class="lang-native" lang="">ქართული</span>
+          <span class="lang-en">Georgian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="G" data-search="german deutsch">
+        <a href="order.html?from=German">
+          <span class="lang-native" lang="">Deutsch</span>
+          <span class="lang-en">German</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="G" data-search="greek ελληνικά">
+        <a href="order.html?from=Greek">
+          <span class="lang-native" lang="">Ελληνικά</span>
+          <span class="lang-en">Greek</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="southasia" data-letter="G" data-search="gujarati ગુજરાતી">
+        <a href="order.html?from=Gujarati">
+          <span class="lang-native" lang="">ગુજરાતી</span>
+          <span class="lang-en">Gujarati</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="americas" data-letter="H" data-search="haitian creole kreyòl ayisyen">
+        <a href="order.html?from=Haitian%20Creole">
+          <span class="lang-native" lang="">Kreyòl ayisyen</span>
+          <span class="lang-en">Haitian Creole</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="africa" data-letter="H" data-search="hausa hausa">
+        <a href="order.html?from=Hausa">
+          <span class="lang-native" lang="">Hausa</span>
+          <span class="lang-en">Hausa</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="H" data-search="hebrew עברית">
+        <a href="order.html?from=Hebrew">
+          <span class="lang-native" lang="">עברית</span>
+          <span class="lang-en">Hebrew</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="southasia" data-letter="H" data-search="hindi हिन्दी">
+        <a href="order.html?from=Hindi">
+          <span class="lang-native" lang="">हिन्दी</span>
+          <span class="lang-en">Hindi</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="H" data-search="hungarian magyar">
+        <a href="order.html?from=Hungarian">
+          <span class="lang-native" lang="">Magyar</span>
+          <span class="lang-en">Hungarian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="I" data-search="icelandic íslenska">
+        <a href="order.html?from=Icelandic">
+          <span class="lang-native" lang="">Íslenska</span>
+          <span class="lang-en">Icelandic</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="africa" data-letter="I" data-search="igbo igbo">
+        <a href="order.html?from=Igbo">
+          <span class="lang-native" lang="">Igbo</span>
+          <span class="lang-en">Igbo</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="I" data-search="indonesian bahasa indonesia">
+        <a href="order.html?from=Indonesian">
+          <span class="lang-native" lang="">Bahasa Indonesia</span>
+          <span class="lang-en">Indonesian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="I" data-search="irish gaeilge">
+        <a href="order.html?from=Irish">
+          <span class="lang-native" lang="">Gaeilge</span>
+          <span class="lang-en">Irish</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="I" data-search="italian italiano">
+        <a href="order.html?from=Italian">
+          <span class="lang-native" lang="">Italiano</span>
+          <span class="lang-en">Italian</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="J" data-search="japanese 日本語">
+        <a href="order.html?from=Japanese">
+          <span class="lang-native" lang="">日本語</span>
+          <span class="lang-en">Japanese</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="K" data-search="kazakh қазақ тілі">
+        <a href="order.html?from=Kazakh">
+          <span class="lang-native" lang="">Қазақ тілі</span>
+          <span class="lang-en">Kazakh</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="K" data-search="khmer ខ្មែរ">
+        <a href="order.html?from=Khmer">
+          <span class="lang-native" lang="">ខ្មែរ</span>
+          <span class="lang-en">Khmer</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="K" data-search="korean 한국어">
+        <a href="order.html?from=Korean">
+          <span class="lang-native" lang="">한국어</span>
+          <span class="lang-en">Korean</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="K" data-search="kurdish kurdî">
+        <a href="order.html?from=Kurdish">
+          <span class="lang-native" lang="">Kurdî</span>
+          <span class="lang-en">Kurdish</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="L" data-search="lao ລາວ">
+        <a href="order.html?from=Lao">
+          <span class="lang-native" lang="">ລາວ</span>
+          <span class="lang-en">Lao</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="L" data-search="latvian latviešu">
+        <a href="order.html?from=Latvian">
+          <span class="lang-native" lang="">Latviešu</span>
+          <span class="lang-en">Latvian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="L" data-search="lithuanian lietuvių">
+        <a href="order.html?from=Lithuanian">
+          <span class="lang-native" lang="">Lietuvių</span>
+          <span class="lang-en">Lithuanian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="M" data-search="macedonian македонски">
+        <a href="order.html?from=Macedonian">
+          <span class="lang-native" lang="">Македонски</span>
+          <span class="lang-en">Macedonian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="M" data-search="malay bahasa melayu">
+        <a href="order.html?from=Malay">
+          <span class="lang-native" lang="">Bahasa Melayu</span>
+          <span class="lang-en">Malay</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="southasia" data-letter="M" data-search="marathi मराठी">
+        <a href="order.html?from=Marathi">
+          <span class="lang-native" lang="">मराठी</span>
+          <span class="lang-en">Marathi</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="M" data-search="mongolian монгол">
+        <a href="order.html?from=Mongolian">
+          <span class="lang-native" lang="">Монгол</span>
+          <span class="lang-en">Mongolian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="southasia" data-letter="N" data-search="nepali नेपाली">
+        <a href="order.html?from=Nepali">
+          <span class="lang-native" lang="">नेपाली</span>
+          <span class="lang-en">Nepali</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="N" data-search="norwegian norsk">
+        <a href="order.html?from=Norwegian">
+          <span class="lang-native" lang="">Norsk</span>
+          <span class="lang-en">Norwegian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="P" data-search="pashto پښتو">
+        <a href="order.html?from=Pashto">
+          <span class="lang-native" lang="">پښتو</span>
+          <span class="lang-en">Pashto</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="P" data-search="polish polski">
+        <a href="order.html?from=Polish">
+          <span class="lang-native" lang="">Polski</span>
+          <span class="lang-en">Polish</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="P" data-search="portuguese português">
+        <a href="order.html?from=Portuguese">
+          <span class="lang-native" lang="">Português</span>
+          <span class="lang-en">Portuguese</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="americas" data-letter="P" data-search="portuguese (brazil) português do brasil">
+        <a href="order.html?from=Portuguese%20%28Brazil%29">
+          <span class="lang-native" lang="">Português do Brasil</span>
+          <span class="lang-en">Portuguese (Brazil)</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="southasia" data-letter="P" data-search="punjabi ਪੰਜਾਬੀ">
+        <a href="order.html?from=Punjabi">
+          <span class="lang-native" lang="">ਪੰਜਾਬੀ</span>
+          <span class="lang-en">Punjabi</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="americas" data-letter="Q" data-search="quechua runa simi">
+        <a href="order.html?from=Quechua">
+          <span class="lang-native" lang="">Runa Simi</span>
+          <span class="lang-en">Quechua</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="R" data-search="romanian română">
+        <a href="order.html?from=Romanian">
+          <span class="lang-native" lang="">Română</span>
+          <span class="lang-en">Romanian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="R" data-search="russian русский">
+        <a href="order.html?from=Russian">
+          <span class="lang-native" lang="">Русский</span>
+          <span class="lang-en">Russian</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="S" data-search="serbian српски">
+        <a href="order.html?from=Serbian">
+          <span class="lang-native" lang="">Српски</span>
+          <span class="lang-en">Serbian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="southasia" data-letter="S" data-search="sinhala සිංහල">
+        <a href="order.html?from=Sinhala">
+          <span class="lang-native" lang="">සිංහල</span>
+          <span class="lang-en">Sinhala</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="S" data-search="slovak slovenčina">
+        <a href="order.html?from=Slovak">
+          <span class="lang-native" lang="">Slovenčina</span>
+          <span class="lang-en">Slovak</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="S" data-search="slovenian slovenščina">
+        <a href="order.html?from=Slovenian">
+          <span class="lang-native" lang="">Slovenščina</span>
+          <span class="lang-en">Slovenian</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="africa" data-letter="S" data-search="somali soomaali">
+        <a href="order.html?from=Somali">
+          <span class="lang-native" lang="">Soomaali</span>
+          <span class="lang-en">Somali</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="S" data-search="spanish español">
+        <a href="order.html?from=Spanish">
+          <span class="lang-native" lang="">Español</span>
+          <span class="lang-en">Spanish</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="americas" data-letter="S" data-search="spanish (latin america) español latino">
+        <a href="order.html?from=Spanish%20%28Latin%20America%29">
+          <span class="lang-native" lang="">Español latino</span>
+          <span class="lang-en">Spanish (Latin America)</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="africa" data-letter="S" data-search="swahili kiswahili">
+        <a href="order.html?from=Swahili">
+          <span class="lang-native" lang="">Kiswahili</span>
+          <span class="lang-en">Swahili</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="S" data-search="swedish svenska">
+        <a href="order.html?from=Swedish">
+          <span class="lang-native" lang="">Svenska</span>
+          <span class="lang-en">Swedish</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="T" data-search="tagalog tagalog">
+        <a href="order.html?from=Tagalog">
+          <span class="lang-native" lang="">Tagalog</span>
+          <span class="lang-en">Tagalog</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="southasia" data-letter="T" data-search="tamil தமிழ்">
+        <a href="order.html?from=Tamil">
+          <span class="lang-native" lang="">தமிழ்</span>
+          <span class="lang-en">Tamil</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="southasia" data-letter="T" data-search="telugu తెలుగు">
+        <a href="order.html?from=Telugu">
+          <span class="lang-native" lang="">తెలుగు</span>
+          <span class="lang-en">Telugu</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="T" data-search="thai ไทย">
+        <a href="order.html?from=Thai">
+          <span class="lang-native" lang="">ไทย</span>
+          <span class="lang-en">Thai</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="africa" data-letter="T" data-search="tigrinya ትግርኛ">
+        <a href="order.html?from=Tigrinya">
+          <span class="lang-native" lang="">ትግርኛ</span>
+          <span class="lang-en">Tigrinya</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="T" data-search="turkish türkçe">
+        <a href="order.html?from=Turkish">
+          <span class="lang-native" lang="">Türkçe</span>
+          <span class="lang-en">Turkish</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="europe" data-letter="U" data-search="ukrainian українська">
+        <a href="order.html?from=Ukrainian">
+          <span class="lang-native" lang="">Українська</span>
+          <span class="lang-en">Ukrainian</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="southasia" data-letter="U" data-search="urdu اردو">
+        <a href="order.html?from=Urdu">
+          <span class="lang-native" lang="">اردو</span>
+          <span class="lang-en">Urdu</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="mideast" data-letter="U" data-search="uzbek oʻzbek">
+        <a href="order.html?from=Uzbek">
+          <span class="lang-native" lang="">Oʻzbek</span>
+          <span class="lang-en">Uzbek</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="eastasia" data-letter="V" data-search="vietnamese tiếng việt">
+        <a href="order.html?from=Vietnamese">
+          <span class="lang-native" lang="">Tiếng Việt</span>
+          <span class="lang-en">Vietnamese</span>
+          <span class="lang-pop">Popular</span><i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="africa" data-letter="Y" data-search="yoruba yorùbá">
+        <a href="order.html?from=Yoruba">
+          <span class="lang-native" lang="">Yorùbá</span>
+          <span class="lang-en">Yoruba</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li class="lang-item" data-region="africa" data-letter="Z" data-search="zulu isizulu">
+        <a href="order.html?from=Zulu">
+          <span class="lang-native" lang="">isiZulu</span>
+          <span class="lang-en">Zulu</span>
+          <i class="fa-solid fa-arrow-right lang-go" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+    <div class="rv-empty" id="langNone">
+      <i class="fa-solid fa-language"></i>
+      <p>We didn't find that language in the list, but we probably still translate it.</p>
+      <a href="contact.html?topic=quote" class="btn btn-outline-ink">Ask about your language</a>
+    </div>
+  </div>
+</section>
+
+<section class="section pairs-section bg-mint">
+  <div class="container">
+    <div class="section-head text-start"><h2>Most ordered language pairs</h2><p>Tap a pair to start an order with the languages already chosen.</p></div>
+    <div class="row g-3"><div class="col-6 col-md-4 col-lg-3"><a class="pair-card" href="order.html?from=Spanish&amp;to=English"><span class="pair-langs">Spanish<i class="fa-solid fa-arrow-right"></i>English</span><small><i class="fa-regular fa-clock"></i>24 hours</small></a></div><div class="col-6 col-md-4 col-lg-3"><a class="pair-card" href="order.html?from=Arabic&amp;to=English"><span class="pair-langs">Arabic<i class="fa-solid fa-arrow-right"></i>English</span><small><i class="fa-regular fa-clock"></i>24 hours</small></a></div><div class="col-6 col-md-4 col-lg-3"><a class="pair-card" href="order.html?from=Chinese&amp;to=English"><span class="pair-langs">Chinese<i class="fa-solid fa-arrow-right"></i>English</span><small><i class="fa-regular fa-clock"></i>24 hours</small></a></div><div class="col-6 col-md-4 col-lg-3"><a class="pair-card" href="order.html?from=Bengali&amp;to=English"><span class="pair-langs">Bengali<i class="fa-solid fa-arrow-right"></i>English</span><small><i class="fa-regular fa-clock"></i>24 hours</small></a></div><div class="col-6 col-md-4 col-lg-3"><a class="pair-card" href="order.html?from=Portuguese&amp;to=English"><span class="pair-langs">Portuguese<i class="fa-solid fa-arrow-right"></i>English</span><small><i class="fa-regular fa-clock"></i>24 hours</small></a></div><div class="col-6 col-md-4 col-lg-3"><a class="pair-card" href="order.html?from=French&amp;to=English"><span class="pair-langs">French<i class="fa-solid fa-arrow-right"></i>English</span><small><i class="fa-regular fa-clock"></i>24 hours</small></a></div><div class="col-6 col-md-4 col-lg-3"><a class="pair-card" href="order.html?from=English&amp;to=Spanish"><span class="pair-langs">English<i class="fa-solid fa-arrow-right"></i>Spanish</span><small><i class="fa-regular fa-clock"></i>24 hours</small></a></div><div class="col-6 col-md-4 col-lg-3"><a class="pair-card" href="order.html?from=Ukrainian&amp;to=English"><span class="pair-langs">Ukrainian<i class="fa-solid fa-arrow-right"></i>English</span><small><i class="fa-regular fa-clock"></i>24 to 36 hours</small></a></div></div>
+  </div>
+</section>
+
+<section class="section lang-promise">
+  <div class="container">
+    <div class="row g-3 g-lg-4">
+      <div class="col-md-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-user-check"></i></div><h3>Native speakers only</h3><p>Every linguist translates into their own native language.</p></div></div>
+      <div class="col-md-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-tags"></i></div><h3>One price for every language</h3><p>Rare languages cost the same as common ones. No surcharges.</p></div></div>
+      <div class="col-md-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-spell-check"></i></div><h3>Names transliterated your way</h3><p>Tell us your passport spelling and we'll use it everywhere.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4"><div class="section-head text-start"><h2>Language questions</h2><p>Need a pair that isn't listed? <a href="contact.html?topic=quote">Ask us</a>.</p></div></div>
+      <div class="col-lg-8"><div class="accordion faq-accordion" id="langFaq">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#langFaq0" aria-expanded="true">Do rare languages cost more?</button></h3>
+            <div id="langFaq0" class="accordion-collapse collapse show" data-bs-parent="#langFaq"><div class="accordion-body">No. Every language is $22 per certified page or $0.08 per word for standard translation. Some rare pairs can take an extra day, and we tell you before you pay.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#langFaq1" aria-expanded="false">Can you translate between two languages that aren't English?</button></h3>
+            <div id="langFaq1" class="accordion-collapse collapse" data-bs-parent="#langFaq"><div class="accordion-body">Yes. For example Arabic to French or Bengali to German. Most of these pairs are translated directly by a linguist who speaks both.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#langFaq2" aria-expanded="false">Do you handle dialects and regional spelling?</button></h3>
+            <div id="langFaq2" class="accordion-collapse collapse" data-bs-parent="#langFaq"><div class="accordion-body">Yes. Tell us where the document is from and where it will be used, for example Brazilian or European Portuguese, and we match the regional conventions.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#langFaq3" aria-expanded="false">How do you spell names from non-Latin scripts?</button></h3>
+            <div id="langFaq3" class="accordion-collapse collapse" data-bs-parent="#langFaq"><div class="accordion-body">We follow the spelling in your passport if you give it to us. Otherwise we use the standard transliteration for that language and you can ask for changes free of charge.</div></div>
+          </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8"><h2>Your language, translated by tomorrow</h2><p>Native linguists in 70+ languages, from $22 per page.</p></div>
+        <div class="col-lg-4 text-lg-end"><div class="cta-btns">
+          <a href="order.html" class="btn btn-white btn-lg">Start your order</a>
+          <a href="pricing.html" class="btn btn-outline-white btn-lg">See pricing</a>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER — reuse on every page
+========================================================== -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4 col-md-12">
+          <a class="brand brand-light" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <rect width="40" height="40" rx="11" fill="#1C995E"/>
+                <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+                <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">Burok<span>Translation</span></span>
+          </a>
+          <p class="footer-about">Certified human translation for immigration, education, legal and business documents in 70+ languages.</p>
+          <ul class="footer-contact list-unstyled">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li><i class="fa-solid fa-location-dot"></i>350 Fifth Avenue, Suite 4100, New York, NY</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Services</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="certified.html">Certified translation</a></li>
+            <li><a href="standard.html">Standard translation</a></li>
+            <li><a href="#">Notarization</a></li>
+            <li><a href="#">Apostille</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Solutions</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="languages.html">By language</a></li>
+            <li><a href="documents.html">By document</a></li>
+            <li><a href="use-cases.html">By use case</a></li>
+            <li><a href="industries.html">By industry</a></li>
+            <li><a href="#">Business accounts</a></li>
+            <li><a href="#">Translation API</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Company</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="translator.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Help</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="track.html">Track an order</a></li>
+            <li><a href="refund-policy.html#guarantee">Acceptance guarantee</a></li>
+            <li><a href="refund-policy.html">Refund policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-newsletter">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h6>Translation tips and immigration updates, once a month</h6>
+        </div>
+        <div class="col-lg-6">
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" class="form-control" id="newsEmail" placeholder="Your email address" aria-label="Email address" required>
+            <button class="btn btn-brand" type="submit">Subscribe</button>
+          </form>
+          <small class="news-msg" id="newsMsg" role="status"></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; <span id="year">2026</span> Burok Translation. All rights reserved.</p>
+        </div>
+        <div class="col-md-6">
+          <div class="footer-bottom-right">
+            <a href="#">Terms</a><a href="privacy-policy.html">Privacy</a><a href="#">Security</a><a href="sitemap.html">Sitemap</a>
+            <div class="footer-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     MOBILE APP TAB BAR — reuse on every page (phones only)
+========================================================== -->
+<nav class="app-tabbar d-md-none" aria-label="Quick navigation">
+  <a href="index.html" class="tab-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#servicesSheet" aria-controls="servicesSheet"><i class="fa-solid fa-layer-group"></i><span>Services</span></button>
+  <a href="order.html" class="tab-item tab-fab" aria-label="Start an order"><span class="fab-circle"><i class="fa-solid fa-plus"></i></span><span>Order</span></a>
+  <a href="index.html#languages" class="tab-item"><i class="fa-solid fa-language"></i><span>Languages</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
+</nav>
+
+<!-- Services bottom sheet (opens from the tab bar on phones) -->
+<div class="offcanvas offcanvas-bottom service-sheet d-md-none" tabindex="-1" id="servicesSheet" aria-labelledby="servicesSheetLabel">
+  <div class="sheet-handle" aria-hidden="true"><span></span></div>
+  <div class="offcanvas-header">
+    <div>
+      <h5 class="offcanvas-title" id="servicesSheetLabel">Our services</h5>
+      <small>Pick what you need to translate</small>
+    </div>
+    <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close services"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="sheet-list list-unstyled mb-0">
+      <li><a href="certified.html" class="sheet-item">
+        <span class="sheet-icon sheet-icon-brand"><i class="fa-solid fa-stamp"></i></span>
+        <span class="sheet-text"><strong>Certified translation</strong><small>Official, signed, accepted by USCIS</small></span>
+        <span class="sheet-price">$22<small>/page</small></span>
+      </a></li>
+      <li><a href="standard.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-file-pen"></i></span>
+        <span class="sheet-text"><strong>Standard translation</strong><small>Editable Word file, any purpose</small></span>
+        <span class="sheet-price">$0.08<small>/word</small></span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-certificate"></i></span>
+        <span class="sheet-text"><strong>Notarization &amp; apostille</strong><small>Add-ons for courts and embassies</small></span>
+        <span class="sheet-price">+$19.95</span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-bolt"></i></span>
+        <span class="sheet-text"><strong>Rush delivery</strong><small>Ready in 12 hours</small></span>
+        <span class="sheet-price">+50%</span>
+      </a></li>
+      <li><a href="index.html#documents" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-folder-open"></i></span>
+        <span class="sheet-text"><strong>Document types</strong><small>Birth certificates, diplomas, bank statements</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+      <li><a href="contact.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-building"></i></span>
+        <span class="sheet-text"><strong>Business accounts</strong><small>Team billing and volume pricing</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+    </ul>
+    <a href="index.html#quote" class="btn btn-brand w-100 sheet-cta">Get a free quote</a>
+  </div>
+</div>
+
+<!-- Back to top -->
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/solutions.js"></script>
+</body>
+</html>

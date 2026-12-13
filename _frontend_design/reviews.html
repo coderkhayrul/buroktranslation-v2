@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C995E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Burok">
+  <title>Customer Reviews | Burok Translation</title>
+  <meta name="description" content="Read 18,400 verified reviews of Burok Translation, rated 4.9 out of 5 for certified and standard document translation.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Site styles (shared by every page) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Demo-image fallback: swaps any image that fails to load for a placeholder -->
+  <script>
+    document.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t.tagName === 'IMG' && !t.dataset.fallback) {
+        t.dataset.fallback = '1';
+        t.src = 'https://picsum.photos/seed/' + encodeURIComponent(t.alt || 'burok') + '/800/600';
+      }
+    }, true);
+  </script>
+</head>
+<body class="page-reviews">
+
+<!-- =========================================================
+     HEADER (top bar + navigation) — reuse on every page
+========================================================== -->
+<header class="site-header" id="top">
+
+  <!-- Top bar -->
+  <div class="topbar d-none d-md-block">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-md-8">
+          <ul class="topbar-info list-unstyled mb-0">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li class="d-none d-lg-flex"><i class="fa-solid fa-headset"></i>Support open 24/7</li>
+          </ul>
+        </div>
+        <div class="col-lg-5 col-md-4">
+          <div class="topbar-right">
+            <a href="track.html" class="topbar-link d-none d-lg-inline-flex"><i class="fa-solid fa-magnifying-glass"></i>Track an order</a>
+            <div class="topbar-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation bar (sticks to the top while scrolling) -->
+<nav class="navbar navbar-expand-lg main-nav sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <rect width="40" height="40" rx="11" fill="#1C995E"/>
+          <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+          <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">Burok<span>Translation</span></span>
+    </a>
+
+    <!-- Mobile / tablet app-bar actions -->
+    <div class="appbar-actions d-lg-none">
+      <a href="tel:+18005550199" class="appbar-btn" aria-label="Call support"><i class="fa-solid fa-phone"></i></a>
+      <button class="appbar-btn navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Open menu">
+        <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
+      </button>
+    </div>
+
+    <!-- Menu: inline on desktop, slide-in drawer on tablet & mobile -->
+    <div class="offcanvas offcanvas-end nav-drawer" tabindex="-1" id="navMenu" aria-labelledby="navMenuLabel">
+      <div class="offcanvas-header">
+        <a class="brand" href="index.html" id="navMenuLabel">
+          <span class="brand-mark" aria-hidden="true"><img src="assets/img/favicon.svg" width="36" height="36" alt=""></span>
+          <span class="brand-text">Burok<span>Translation</span></span>
+        </a>
+        <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="offcanvas-body">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+          <ul class="dropdown-menu nav-dropdown">
+            <li><a class="dropdown-item" href="certified.html"><i class="fa-solid fa-stamp"></i><span><strong>Certified Translation</strong><small>Signed, official, from $22 per page</small></span></a></li>
+            <li><a class="dropdown-item" href="standard.html"><i class="fa-solid fa-file-pen"></i><span><strong>Standard Translation</strong><small>Editable files, from $0.08 per word</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-stamp"></i><span><strong>Notarization &amp; Apostille</strong><small>Add-ons for official submissions</small></span></a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa-solid fa-building"></i><span><strong>Business Accounts</strong><small>Team billing and volume rates</small></span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown dropdown-mega">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Solutions</a>
+          <div class="dropdown-menu mega-menu">
+            <div class="row g-4">
+              <div class="col-lg-3 col-6">
+                <h6><a href="languages.html">By language</a></h6>
+                <a href="languages.html?q=Spanish">Spanish</a><a href="languages.html?q=Arabic">Arabic</a><a href="languages.html?q=Chinese">Chinese</a><a href="languages.html?q=Bengali">Bengali</a><a href="languages.html?q=French">French</a><a href="languages.html" class="mega-all">All 70+ languages</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="documents.html">By document</a></h6>
+                <a href="documents.html?q=Birth%20certificate">Birth certificate</a><a href="documents.html?q=Transcripts">Diploma &amp; transcripts</a><a href="documents.html?q=Marriage%20certificate">Marriage certificate</a><a href="documents.html?q=Bank%20statement">Bank statement</a><a href="documents.html?q=Driver">Driver's license</a><a href="documents.html" class="mega-all">All document types</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="use-cases.html">By use case</a></h6>
+                <a href="use-cases.html#green-card">Immigration (USCIS)</a><a href="use-cases.html#admission">University admission</a><a href="use-cases.html#court">Court &amp; legal</a><a href="use-cases.html#medical">Medical records</a><a href="use-cases.html#visa">Visa applications</a><a href="use-cases.html" class="mega-all">All use cases</a>
+              </div>
+              <div class="col-lg-3 col-6">
+                <h6><a href="industries.html">By industry</a></h6>
+                <a href="industries.html#legal">Legal</a><a href="industries.html#education">Education</a><a href="industries.html#healthcare">Healthcare</a><a href="industries.html#finance">Finance and banking</a><a href="industries.html#technology">Technology</a><a href="industries.html" class="mega-all">All industries</a>
+              </div>
+              <div class="col-12">
+                <div class="mega-promo">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <p>Every certified translation is covered by our acceptance guarantee.</p>
+                  <a href="refund-policy.html#guarantee" class="link-arrow">How the guarantee works</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Company</a>
+          <ul class="dropdown-menu nav-dropdown nav-dropdown-sm">
+            <li><a class="dropdown-item" href="about.html">About us</a></li>
+            <li><a class="dropdown-item active" aria-current="page" href="reviews.html">Customer reviews</a></li>
+            <li><a class="dropdown-item" href="translator.html">Become a translator</a></li>
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" aria-label="Log in"><i class="fa-regular fa-user"></i><span class="login-text">Log in</span></a>
+        <a href="order.html" class="btn btn-brand">Order now</a>
+      </div>
+
+      <!-- Drawer extras (tablet & mobile only) -->
+      <div class="drawer-help d-lg-none">
+        <div class="drawer-help-icon"><i class="fa-solid fa-headset"></i></div>
+        <div>
+          <strong>Need help choosing?</strong>
+          <span>Our team replies in about 10 minutes, any time.</span>
+          <a href="tel:+18005550199">+1 (800) 555-0199</a>
+        </div>
+      </div>
+      <div class="drawer-social d-lg-none">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- =========================================================
+     PAGE HEADER + RATING SUMMARY
+========================================================== -->
+<section class="page-hero reviews-hero">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb page-crumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Customer reviews</li>
+          </ol>
+        </nav>
+        <h1 class="page-title">What our customers say</h1>
+        <p class="page-lead">Every review comes from a verified order. We publish the good, the average and the critical, and we reply to each one.</p>
+        <div class="review-sources mt-4">
+          <span><i class="fa-brands fa-google"></i>Google 4.9</span>
+          <span><i class="fa-solid fa-star"></i>Trustpilot 4.8</span>
+          <span><i class="fa-solid fa-circle-check"></i>18,400 verified</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="rating-card">
+          <div class="rating-big">
+            <strong>4.9</strong>
+            <span class="stars" aria-label="4.9 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+            <small>18,412 reviews</small>
+          </div>
+          <ul class="rating-bars list-unstyled">
+            <li><span>5 <i class="fa-solid fa-star"></i></span><div class="bar"><i style="--w:88%"></i></div><small>88%</small></li>
+            <li><span>4 <i class="fa-solid fa-star"></i></span><div class="bar"><i style="--w:9%"></i></div><small>9%</small></li>
+            <li><span>3 <i class="fa-solid fa-star"></i></span><div class="bar"><i style="--w:2%"></i></div><small>2%</small></li>
+            <li><span>2 <i class="fa-solid fa-star"></i></span><div class="bar"><i style="--w:0.6%"></i></div><small>&lt;1%</small></li>
+            <li><span>1 <i class="fa-solid fa-star"></i></span><div class="bar"><i style="--w:0.4%"></i></div><small>&lt;1%</small></li>
+          </ul>
+          <button type="button" class="btn btn-brand w-100" data-bs-toggle="modal" data-bs-target="#writeReview"><i class="fa-regular fa-pen-to-square"></i>Write a review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FEATURED REVIEW
+========================================================== -->
+<section class="featured-review-section">
+  <div class="container">
+    <figure class="featured-review">
+      <i class="fa-solid fa-quote-left fr-mark" aria-hidden="true"></i>
+      <blockquote>My visa interview was in four days and I'd just found out my documents needed certified translations. Burok had all three back to me the next morning, and the officer didn't question a single page.</blockquote>
+      <figcaption>
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop" alt="Amira N.">
+        <span><strong>Amira N.</strong><small>Arabic to English, student visa</small></span>
+        <span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- =========================================================
+     REVIEWS LIST
+========================================================== -->
+<section class="section reviews-list-section" id="all-reviews">
+  <div class="container">
+
+    <div class="rv-toolbar">
+      <div class="rv-filters" role="group" aria-label="Filter reviews">
+        <button type="button" class="rv-filter active" data-filter="all">All</button>
+        <button type="button" class="rv-filter" data-filter="immigration">Immigration</button>
+        <button type="button" class="rv-filter" data-filter="academic">Academic</button>
+        <button type="button" class="rv-filter" data-filter="legal">Legal</button>
+        <button type="button" class="rv-filter" data-filter="business">Business</button>
+        <button type="button" class="rv-filter" data-filter="medical">Medical</button>
+      </div>
+      <div class="rv-tools">
+        <div class="rv-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" class="form-control" id="rvSearch" placeholder="Search reviews" aria-label="Search reviews">
+        </div>
+        <select class="form-select" id="rvSort" aria-label="Sort reviews">
+          <option value="newest">Newest</option>
+          <option value="helpful">Most helpful</option>
+          <option value="high">Highest rating</option>
+          <option value="low">Lowest rating</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="rv-count-line" id="rvCountLine" role="status"></p>
+
+    <div class="rv-grid" id="rvGrid">
+      <article class="rv-card" data-cat="immigration" data-rating="5" data-date="2026-12-03" data-helpful="42">
+        <header class="rv-head">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Sofia R.">
+          <div class="rv-who"><strong>Sofia R.</strong><small>Houston, US</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-12-03">Dec 3, 2026</time></div>
+        <h3>Accepted by USCIS first time</h3>
+        <p>I uploaded my birth certificate at night and had the certified PDF before breakfast. USCIS accepted it with no questions, and the layout matched the original exactly.</p>
+        <div class="rv-tags"><span>Certified</span><span>Spanish to English</span><span>Immigration</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">42</span></button>
+      </article>
+      <article class="rv-card" data-cat="academic" data-rating="5" data-date="2026-11-28" data-helpful="31">
+        <header class="rv-head">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop" alt="Arif H.">
+          <div class="rv-who"><strong>Arif H.</strong><small>Dhaka, Bangladesh</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-11-28">Nov 28, 2026</time></div>
+        <h3>Six pages of transcripts, zero mistakes</h3>
+        <p>My university transcript had dozens of course names. Every one was correct, and WES accepted it without asking for anything else.</p>
+        <div class="rv-tags"><span>Certified</span><span>Bengali to English</span><span>Academic</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">31</span></button>
+      </article>
+      <article class="rv-card" data-cat="legal" data-rating="5" data-date="2026-11-25" data-helpful="18">
+        <header class="rv-head">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="Daniel K.">
+          <div class="rv-who"><strong>Daniel K.</strong><small>Chicago, US</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-11-25">Nov 25, 2026</time></div>
+        <h3>Our firm&#x27;s go-to for contracts</h3>
+        <p>We send all our client contracts here now. The project manager answers within the hour and the monthly invoice keeps our accounting simple.</p>
+        <div class="rv-tags"><span>Certified</span><span>German to English</span><span>Legal</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">18</span></button>
+      </article>
+      <article class="rv-card" data-cat="immigration" data-rating="5" data-date="2026-11-20" data-helpful="27">
+        <header class="rv-head">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop" alt="Leila M.">
+          <div class="rv-who"><strong>Leila M.</strong><small>Toronto, Canada</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-11-20">Nov 20, 2026</time></div>
+        <h3>Fixed a spelling in 20 minutes</h3>
+        <p>I asked for a small change to the spelling of my mother&#x27;s name and had the corrected version in 20 minutes, free of charge.</p>
+        <div class="rv-tags"><span>Certified</span><span>Arabic to English</span><span>Immigration</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">27</span></button>
+      </article>
+      <article class="rv-card" data-cat="legal" data-rating="4" data-date="2026-11-14" data-helpful="9">
+        <header class="rv-head">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Kenji T.">
+          <div class="rv-who"><strong>Kenji T.</strong><small>Seattle, US</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="4 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></span><time datetime="2026-11-14">Nov 14, 2026</time></div>
+        <h3>Notarized copies arrived early</h3>
+        <p>I needed notarized copies mailed to the consulate. They tracked everything and the package arrived two days early. Checkout could be a little simpler.</p>
+        <div class="rv-tags"><span>Certified</span><span>Japanese to English</span><span>Legal</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">9</span></button>
+      </article>
+      <article class="rv-card" data-cat="medical" data-rating="5" data-date="2026-11-09" data-helpful="15">
+        <header class="rv-head">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop" alt="Ana P.">
+          <div class="rv-who"><strong>Ana P.</strong><small>Lisbon, Portugal</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-11-09">Nov 9, 2026</time></div>
+        <h3>Medical records handled with care</h3>
+        <p>Clear price before paying, friendly support on chat, and my father&#x27;s medical records were translated with real care for the terminology.</p>
+        <div class="rv-tags"><span>Standard</span><span>Portuguese to English</span><span>Medical</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">15</span></button>
+      </article>
+      <article class="rv-card" data-cat="immigration" data-rating="5" data-date="2026-11-02" data-helpful="22">
+        <header class="rv-head">
+          <span class="rv-initials" aria-hidden="true">RU</span>
+          <div class="rv-who"><strong>Rahim U.</strong><small>Sylhet, Bangladesh</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-11-02">Nov 2, 2026</time></div>
+        <h3>Marriage certificate for a spouse visa</h3>
+        <p>The translator kept every stamp and seal in the right place. The embassy accepted it the same day I submitted.</p>
+        <div class="rv-tags"><span>Certified</span><span>Bengali to English</span><span>Immigration</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">22</span></button>
+      </article>
+      <article class="rv-card" data-cat="academic" data-rating="5" data-date="2026-10-27" data-helpful="12">
+        <header class="rv-head">
+          <span class="rv-initials" aria-hidden="true">MG</span>
+          <div class="rv-who"><strong>Marta G.</strong><small>Madrid, Spain</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-10-27">Oct 27, 2026</time></div>
+        <h3>Diploma and transcript in one day</h3>
+        <p>I ordered at lunch and had both documents by the next morning. The university admissions office didn&#x27;t ask a single question.</p>
+        <div class="rv-tags"><span>Certified</span><span>Spanish to English</span><span>Academic</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">12</span></button>
+      </article>
+      <article class="rv-card" data-cat="business" data-rating="4" data-date="2026-10-19" data-helpful="6">
+        <header class="rv-head">
+          <span class="rv-initials" aria-hidden="true">PS</span>
+          <div class="rv-who"><strong>Priya S.</strong><small>Pune, India</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="4 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></span><time datetime="2026-10-19">Oct 19, 2026</time></div>
+        <h3>Good quality, fair price</h3>
+        <p>Our HR policies were translated clearly and kept our formatting. One heading needed a small fix, which they did within the hour.</p>
+        <div class="rv-tags"><span>Standard</span><span>Hindi to English</span><span>Business</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">6</span></button>
+      </article>
+      <article class="rv-card" data-cat="business" data-rating="5" data-date="2026-10-11" data-helpful="8">
+        <header class="rv-head">
+          <span class="rv-initials" aria-hidden="true">OF</span>
+          <div class="rv-who"><strong>Omar F.</strong><small>Cairo, Egypt</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-10-11">Oct 11, 2026</time></div>
+        <h3>Great for our company documents</h3>
+        <p>Incorporation papers and financial statements translated by someone who clearly knew accounting terms. Fast and well formatted.</p>
+        <div class="rv-tags"><span>Standard</span><span>Arabic to English</span><span>Business</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">8</span></button>
+      </article>
+      <article class="rv-card" data-cat="immigration" data-rating="5" data-date="2026-10-04" data-helpful="34">
+        <header class="rv-head">
+          <span class="rv-initials" aria-hidden="true">EV</span>
+          <div class="rv-who"><strong>Elena V.</strong><small>Kyiv, Ukraine</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-10-04">Oct 4, 2026</time></div>
+        <h3>Calm, quick help when I was stressed</h3>
+        <p>I had a deadline in two days. Support answered at 3 AM and the translation was ready in 12 hours. Thank you for being so kind.</p>
+        <div class="rv-tags"><span>Certified</span><span>Ukrainian to English</span><span>Immigration</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">34</span></button>
+      </article>
+      <article class="rv-card" data-cat="academic" data-rating="3" data-date="2026-09-26" data-helpful="4">
+        <header class="rv-head">
+          <span class="rv-initials" aria-hidden="true">LM</span>
+          <div class="rv-who"><strong>Lucas M.</strong><small>São Paulo, Brazil</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="3 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i></span><time datetime="2026-09-26">Sep 26, 2026</time></div>
+        <h3>Accurate, but I had to wait</h3>
+        <p>The translation itself was excellent. My order took a day longer than estimated because of a public holiday, though they did warn me in advance.</p>
+        <div class="rv-tags"><span>Standard</span><span>Portuguese to English</span><span>Academic</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">4</span></button>
+      </article>
+      <article class="rv-card" data-cat="medical" data-rating="5" data-date="2026-09-18" data-helpful="11">
+        <header class="rv-head">
+          <span class="rv-initials" aria-hidden="true">ML</span>
+          <div class="rv-who"><strong>Mei L.</strong><small>Vancouver, Canada</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-09-18">Sep 18, 2026</time></div>
+        <h3>Vaccination record for school</h3>
+        <p>Simple process, clear price and the school accepted it right away. I&#x27;ll use Burok again for my son&#x27;s records.</p>
+        <div class="rv-tags"><span>Certified</span><span>Chinese to English</span><span>Medical</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">11</span></button>
+      </article>
+      <article class="rv-card" data-cat="legal" data-rating="5" data-date="2026-09-09" data-helpful="13">
+        <header class="rv-head">
+          <span class="rv-initials" aria-hidden="true">HA</span>
+          <div class="rv-who"><strong>Hassan A.</strong><small>Tehran, Iran</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-09-09">Sep 9, 2026</time></div>
+        <h3>Court documents done right</h3>
+        <p>The legal terminology was spot on and the notarized affidavit was exactly what my lawyer needed.</p>
+        <div class="rv-tags"><span>Certified</span><span>Farsi to English</span><span>Legal</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">13</span></button>
+      </article>
+      <article class="rv-card" data-cat="business" data-rating="5" data-date="2026-08-30" data-helpful="7">
+        <header class="rv-head">
+          <span class="rv-initials" aria-hidden="true">GO</span>
+          <div class="rv-who"><strong>Grace O.</strong><small>Lagos, Nigeria</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><time datetime="2026-08-30">Aug 30, 2026</time></div>
+        <h3>Bank statements for a business loan</h3>
+        <p>Six months of statements translated in one day. The bank accepted them without any follow-up questions.</p>
+        <div class="rv-tags"><span>Certified</span><span>French to English</span><span>Business</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">7</span></button>
+      </article>
+      <article class="rv-card" data-cat="immigration" data-rating="4" data-date="2026-08-21" data-helpful="10">
+        <header class="rv-head">
+          <span class="rv-initials" aria-hidden="true">NK</span>
+          <div class="rv-who"><strong>Nadia K.</strong><small>Karachi, Pakistan</small></div>
+          <span class="rv-verified" title="Verified order"><i class="fa-solid fa-circle-check"></i>Verified</span>
+        </header>
+        <div class="rv-meta"><span class="stars" aria-label="4 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></span><time datetime="2026-08-21">Aug 21, 2026</time></div>
+        <h3>Easy to order from my phone</h3>
+        <p>I took photos of my documents on my phone and uploaded them in a minute. The result was clean and accurate.</p>
+        <div class="rv-tags"><span>Certified</span><span>Urdu to English</span><span>Immigration</span></div>
+        <button type="button" class="rv-helpful" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i>Helpful <span class="rv-count">10</span></button>
+      </article>
+    </div>
+
+    <div class="rv-empty" id="rvEmpty">
+      <i class="fa-regular fa-face-meh"></i>
+      <p>No reviews match that search. Try another word or show all reviews.</p>
+      <button type="button" class="btn btn-outline-ink" id="rvReset">Show all reviews</button>
+    </div>
+
+    <div class="text-center mt-4">
+      <button type="button" class="btn btn-outline-ink btn-lg" id="rvMore">Show more reviews</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CTA
+========================================================== -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h2>Join 18,400 happy customers</h2>
+          <p>Certified translations from $22 per page, delivered in 24 hours.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <div class="cta-btns">
+            <a href="order.html" class="btn btn-white btn-lg">Start your order</a>
+            <a href="pricing.html" class="btn btn-outline-white btn-lg">See pricing</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Write a review -->
+<div class="modal fade" id="writeReview" tabindex="-1" aria-labelledby="writeReviewTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content auth-modal review-modal">
+      <button type="button" class="drawer-close modal-x" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div id="reviewFormPanel">
+        <h2 id="writeReviewTitle">Write a review</h2>
+        <p>Reviews are published once we match them to an order.</p>
+        <form id="reviewForm" class="text-start" novalidate>
+          <div class="field">
+            <span class="form-label d-block" id="rateLabel">Your rating</span>
+            <div class="star-input" role="radiogroup" aria-labelledby="rateLabel">
+              <input type="radio" name="rate" id="r5" value="5"><label for="r5" title="5 stars"><i class="fa-solid fa-star"></i><span class="visually-hidden">5 stars</span></label>
+              <input type="radio" name="rate" id="r4" value="4"><label for="r4" title="4 stars"><i class="fa-solid fa-star"></i><span class="visually-hidden">4 stars</span></label>
+              <input type="radio" name="rate" id="r3" value="3"><label for="r3" title="3 stars"><i class="fa-solid fa-star"></i><span class="visually-hidden">3 stars</span></label>
+              <input type="radio" name="rate" id="r2" value="2"><label for="r2" title="2 stars"><i class="fa-solid fa-star"></i><span class="visually-hidden">2 stars</span></label>
+              <input type="radio" name="rate" id="r1" value="1"><label for="r1" title="1 star"><i class="fa-solid fa-star"></i><span class="visually-hidden">1 star</span></label>
+            </div>
+            <div class="field-error">Choose a star rating.</div>
+          </div>
+          <div class="row g-3">
+            <div class="col-sm-6 field">
+              <label class="form-label" for="rvName">Name</label>
+              <input type="text" class="form-control" id="rvName" autocomplete="name">
+              <div class="field-error">Enter your name.</div>
+            </div>
+            <div class="col-sm-6 field">
+              <label class="form-label" for="rvOrder">Order number</label>
+              <input type="text" class="form-control" id="rvOrder" placeholder="BT-123456">
+              <div class="field-error">Enter your order number.</div>
+            </div>
+            <div class="col-12 field">
+              <label class="form-label" for="rvText">Your review</label>
+              <textarea class="form-control" id="rvText" rows="4" placeholder="What went well, and what could be better?"></textarea>
+              <div class="field-error">Write at least 20 characters.</div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-brand btn-lg w-100 mt-4" id="reviewBtn">Submit review</button>
+        </form>
+      </div>
+      <div id="reviewDone" hidden>
+        <div class="auth-modal-icon"><i class="fa-solid fa-heart"></i></div>
+        <h2>Thank you</h2>
+        <p>Your review will appear here once we've matched it to your order, usually within a day.</p>
+        <button type="button" class="btn btn-outline-ink w-100" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- =========================================================
+     FOOTER — reuse on every page
+========================================================== -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4 col-md-12">
+          <a class="brand brand-light" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="40" height="40">
+                <rect width="40" height="40" rx="11" fill="#1C995E"/>
+                <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
+                <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">Burok<span>Translation</span></span>
+          </a>
+          <p class="footer-about">Certified human translation for immigration, education, legal and business documents in 70+ languages.</p>
+          <ul class="footer-contact list-unstyled">
+            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
+            <li><i class="fa-solid fa-location-dot"></i>350 Fifth Avenue, Suite 4100, New York, NY</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Services</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="certified.html">Certified translation</a></li>
+            <li><a href="standard.html">Standard translation</a></li>
+            <li><a href="#">Notarization</a></li>
+            <li><a href="#">Apostille</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Solutions</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="languages.html">By language</a></li>
+            <li><a href="documents.html">By document</a></li>
+            <li><a href="use-cases.html">By use case</a></li>
+            <li><a href="industries.html">By industry</a></li>
+            <li><a href="#">Business accounts</a></li>
+            <li><a href="#">Translation API</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Company</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="translator.html">Careers</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-title" role="button" tabindex="0">Help</h6>
+          <ul class="footer-links list-unstyled">
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="track.html">Track an order</a></li>
+            <li><a href="refund-policy.html#guarantee">Acceptance guarantee</a></li>
+            <li><a href="refund-policy.html">Refund policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-newsletter">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h6>Translation tips and immigration updates, once a month</h6>
+        </div>
+        <div class="col-lg-6">
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" class="form-control" id="newsEmail" placeholder="Your email address" aria-label="Email address" required>
+            <button class="btn btn-brand" type="submit">Subscribe</button>
+          </form>
+          <small class="news-msg" id="newsMsg" role="status"></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; <span id="year">2026</span> Burok Translation. All rights reserved.</p>
+        </div>
+        <div class="col-md-6">
+          <div class="footer-bottom-right">
+            <a href="#">Terms</a><a href="privacy-policy.html">Privacy</a><a href="#">Security</a><a href="sitemap.html">Sitemap</a>
+            <div class="footer-social">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     MOBILE APP TAB BAR — reuse on every page (phones only)
+========================================================== -->
+<nav class="app-tabbar d-md-none" aria-label="Quick navigation">
+  <a href="index.html" class="tab-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#servicesSheet" aria-controls="servicesSheet"><i class="fa-solid fa-layer-group"></i><span>Services</span></button>
+  <a href="order.html" class="tab-item tab-fab" aria-label="Start an order"><span class="fab-circle"><i class="fa-solid fa-plus"></i></span><span>Order</span></a>
+  <a href="index.html#languages" class="tab-item"><i class="fa-solid fa-language"></i><span>Languages</span></a>
+  <button type="button" class="tab-item" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
+</nav>
+
+<!-- Services bottom sheet (opens from the tab bar on phones) -->
+<div class="offcanvas offcanvas-bottom service-sheet d-md-none" tabindex="-1" id="servicesSheet" aria-labelledby="servicesSheetLabel">
+  <div class="sheet-handle" aria-hidden="true"><span></span></div>
+  <div class="offcanvas-header">
+    <div>
+      <h5 class="offcanvas-title" id="servicesSheetLabel">Our services</h5>
+      <small>Pick what you need to translate</small>
+    </div>
+    <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close services"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="sheet-list list-unstyled mb-0">
+      <li><a href="certified.html" class="sheet-item">
+        <span class="sheet-icon sheet-icon-brand"><i class="fa-solid fa-stamp"></i></span>
+        <span class="sheet-text"><strong>Certified translation</strong><small>Official, signed, accepted by USCIS</small></span>
+        <span class="sheet-price">$22<small>/page</small></span>
+      </a></li>
+      <li><a href="standard.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-file-pen"></i></span>
+        <span class="sheet-text"><strong>Standard translation</strong><small>Editable Word file, any purpose</small></span>
+        <span class="sheet-price">$0.08<small>/word</small></span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-certificate"></i></span>
+        <span class="sheet-text"><strong>Notarization &amp; apostille</strong><small>Add-ons for courts and embassies</small></span>
+        <span class="sheet-price">+$19.95</span>
+      </a></li>
+      <li><a href="index.html#quote" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-bolt"></i></span>
+        <span class="sheet-text"><strong>Rush delivery</strong><small>Ready in 12 hours</small></span>
+        <span class="sheet-price">+50%</span>
+      </a></li>
+      <li><a href="index.html#documents" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-folder-open"></i></span>
+        <span class="sheet-text"><strong>Document types</strong><small>Birth certificates, diplomas, bank statements</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+      <li><a href="contact.html" class="sheet-item">
+        <span class="sheet-icon"><i class="fa-solid fa-building"></i></span>
+        <span class="sheet-text"><strong>Business accounts</strong><small>Team billing and volume pricing</small></span>
+        <i class="fa-solid fa-chevron-right sheet-chevron"></i>
+      </a></li>
+    </ul>
+    <a href="index.html#quote" class="btn btn-brand w-100 sheet-cta">Get a free quote</a>
+  </div>
+</div>
+
+<!-- Back to top -->
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/reviews.js"></script>
+</body>
+</html>
