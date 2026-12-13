@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\DocumentAnalyzerController;
 use App\Http\Controllers\QuoteController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +19,9 @@ Route::get('/', function () {
 
 // Live price check for the quote calculator and order form (JSON; send the X-CSRF-TOKEN header).
 Route::post('/quote', QuoteController::class)->middleware('throttle:quote')->name('quote.calculate');
+
+// Page / word / character estimates for an uploaded file (JSON; send the X-CSRF-TOKEN header).
+Route::post('/documents/analyze', DocumentAnalyzerController::class)->middleware('throttle:document-analysis')->name('documents.analyze');
 
 /*
 |--------------------------------------------------------------------------

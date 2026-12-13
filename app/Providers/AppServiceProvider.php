@@ -61,6 +61,14 @@ class AppServiceProvider extends ServiceProvider
             $request->filled('promo_code') ? Limit::perMinute(10)->by('quote-promo|'.$request->ip()) : null,
         ]));
 
+        // Document analysis reads whole files: 30 a minute per visitor (an order has up to 10 files).
+        RateLimiter::for('document-analysis', fn (Request $request): Limit => Limit::perMinute(30)
+            ->by('documents|'.match (true) {
+                $request->user() !== null => 'user:'.$request->user()->getAuthIdentifier(),
+                $request->user('admin') !== null => 'admin:'.$request->user('admin')->getAuthIdentifier(),
+                default => 'ip:'.$request->ip(),
+            }));
+
         // "Send test email / SMS" in System -> Settings.
         RateLimiter::for('settings-test', fn (Request $request): Limit => Limit::perMinute(5)->by('settings-test|'.($request->user('admin')?->getAuthIdentifier() ?? $request->ip())));
 
