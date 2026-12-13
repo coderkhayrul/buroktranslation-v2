@@ -34,7 +34,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'name' => 'Manager',
                 'description' => 'Runs day-to-day operations: orders, linguists, customers, payments and content.',
                 'permissions' => [
-                    P::DashboardView, P::OrdersView, P::OrdersManage, P::PaymentsView, P::PaymentsRefund,
+                    P::DashboardView, P::OrdersView, P::OrdersManage, P::PaymentsView, P::PaymentsRefund, P::PaymentsManage, P::PromoCodesManage,
                     P::CustomersView, P::CustomersManage, P::LinguistsView, P::LinguistsManage,
                     P::ContentManage, P::AdminsView, P::ActivityLogsView,
                 ],

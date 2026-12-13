@@ -17,6 +17,8 @@ enum AdminPermission: string
 
     case PaymentsView = 'payments.view';
     case PaymentsRefund = 'payments.refund';
+    case PaymentsManage = 'payments.manage';
+    case PromoCodesManage = 'promo_codes.manage';
 
     case CustomersView = 'customers.view';
     case CustomersManage = 'customers.manage';
@@ -40,6 +42,8 @@ enum AdminPermission: string
             self::OrdersManage => 'Manage and assign orders',
             self::PaymentsView => 'View payments and invoices',
             self::PaymentsRefund => 'Issue refunds',
+            self::PaymentsManage => 'Verify bank transfers and generate invoices',
+            self::PromoCodesManage => 'Manage promo codes',
             self::CustomersView => 'View customers',
             self::CustomersManage => 'Edit customers',
             self::LinguistsView => 'View linguists',
@@ -58,7 +62,7 @@ enum AdminPermission: string
         return match ($this) {
             self::DashboardView => 'General',
             self::OrdersView, self::OrdersManage => 'Orders',
-            self::PaymentsView, self::PaymentsRefund => 'Finance',
+            self::PaymentsView, self::PaymentsRefund, self::PaymentsManage, self::PromoCodesManage => 'Finance',
             self::CustomersView, self::CustomersManage => 'Customers',
             self::LinguistsView, self::LinguistsManage => 'Linguists',
             self::ContentManage, self::SettingsManage => 'Content and settings',

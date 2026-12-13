@@ -4,6 +4,7 @@
         'pricing' => ['Pricing', 'admin.settings.pricing.*'],
         'mail' => ['Email (SMTP)', 'admin.settings.mail.*'],
         'sms' => ['SMS', 'admin.settings.sms.*'],
+        'payments' => ['Payment gateways', 'admin.settings.payments.*'],
         'tracking' => ['Tracking & SEO', 'admin.settings.tracking.*'],
         'email-templates' => ['Email templates', 'admin.settings.email-templates.*'],
         'notifications' => ['Notifications', 'admin.settings.notifications.*'],

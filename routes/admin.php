@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\Auth\ForgotPasswordController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Admin\Catalog;
+use App\Http\Controllers\Admin\Finance;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\Settings;
@@ -57,6 +58,22 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             Route::resource('document-types', Catalog\DocumentTypeController::class)->except('show');
         });
 
+        // Finance. Each action checks its own policy (payments.view / .refund / .manage, promo_codes.manage).
+        Route::resource('promo-codes', Finance\PromoCodeController::class)->except('show');
+        Route::get('payments', [Finance\PaymentController::class, 'index'])->name('payments.index');
+        Route::get('payments/{payment}', [Finance\PaymentController::class, 'show'])->name('payments.show');
+        Route::post('payments/{payment}/verify', [Finance\PaymentController::class, 'verify'])->name('payments.verify');
+        Route::post('payments/{payment}/refund', [Finance\PaymentController::class, 'refund'])->name('payments.refund');
+        Route::get('refunds', [Finance\RefundController::class, 'index'])->name('refunds.index');
+        Route::get('refunds/{refund}', [Finance\RefundController::class, 'show'])->name('refunds.show');
+        Route::post('refunds/{refund}/approve', [Finance\RefundController::class, 'approve'])->name('refunds.approve');
+        Route::post('refunds/{refund}/reject', [Finance\RefundController::class, 'reject'])->name('refunds.reject');
+        Route::post('refunds/{refund}/retry', [Finance\RefundController::class, 'retry'])->name('refunds.retry');
+        Route::get('invoices', [Finance\InvoiceController::class, 'index'])->name('invoices.index');
+        Route::post('invoices/generate', [Finance\InvoiceController::class, 'generate'])->middleware('throttle:10,1')->name('invoices.generate');
+        Route::get('invoices/{invoice}', [Finance\InvoiceController::class, 'show'])->name('invoices.show');
+        Route::get('invoices/{invoice}/pdf', [Finance\InvoiceController::class, 'pdf'])->middleware('throttle:30,1')->name('invoices.pdf');
+
         // System -> Settings
         Route::prefix('settings')
             ->name('settings.')
@@ -71,6 +88,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
                     'sms' => Settings\SmsSettingsController::class,
                     'tracking' => Settings\TrackingSettingsController::class,
                     'notifications' => Settings\NotificationSettingsController::class,
+                    'payments' => Settings\PaymentSettingsController::class,
                 ] as $section => $controller) {
                     Route::get($section, [$controller, 'edit'])->name("$section.edit");
                     Route::put($section, [$controller, 'update'])->name("$section.update");

@@ -10,6 +10,8 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\DocumentAnalyzerController;
+use App\Http\Controllers\PaymentReturnController;
+use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\QuoteController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +24,14 @@ Route::post('/quote', QuoteController::class)->middleware('throttle:quote')->nam
 
 // Page / word / character estimates for an uploaded file (JSON; send the X-CSRF-TOKEN header).
 Route::post('/documents/analyze', DocumentAnalyzerController::class)->middleware('throttle:document-analysis')->name('documents.analyze');
+
+// Payments: customers come back here from Stripe / PayPal; gateways post webhooks (signature-checked, no CSRF).
+Route::get('/payments/{payment}/return', [PaymentReturnController::class, 'return'])->middleware('throttle:60,1')->name('payments.return');
+Route::get('/payments/{payment}/cancel', [PaymentReturnController::class, 'cancel'])->middleware('throttle:60,1')->name('payments.cancel');
+Route::post('/webhooks/payments/{gateway}', PaymentWebhookController::class)
+    ->whereIn('gateway', ['stripe', 'paypal'])
+    ->middleware('throttle:payment-webhooks')
+    ->name('webhooks.payments');
 
 /*
 |--------------------------------------------------------------------------

@@ -57,13 +57,19 @@
       <li><a href="#" class="sb-link"><i class="fa-solid fa-star"></i><span>Reviews</span></a></li>
     </ul>
 
+    @canany(['payments.view', 'promo_codes.manage'])
     <p class="sb-label">Finance</p>
     <ul class="sb-menu list-unstyled">
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-file-invoice-dollar"></i><span>Invoices</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-rotate-left"></i><span>Refunds</span><span class="sb-badge warn">3</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-ticket"></i><span>Promo codes</span></a></li>
+      @can('payments.view')
+      <li><a href="{{ route('admin.payments.index') }}" class="sb-link @if (request()->routeIs('admin.payments.*')) active @endif" @if (request()->routeIs('admin.payments.*')) aria-current="page" @endif><i class="fa-solid fa-credit-card"></i><span>Payments</span></a></li>
+      <li><a href="{{ route('admin.invoices.index') }}" class="sb-link @if (request()->routeIs('admin.invoices.*')) active @endif" @if (request()->routeIs('admin.invoices.*')) aria-current="page" @endif><i class="fa-solid fa-file-invoice-dollar"></i><span>Invoices</span></a></li>
+      <li><a href="{{ route('admin.refunds.index') }}" class="sb-link @if (request()->routeIs('admin.refunds.*')) active @endif" @if (request()->routeIs('admin.refunds.*')) aria-current="page" @endif><i class="fa-solid fa-rotate-left"></i><span>Refunds</span>@if ($openRefunds > 0)<span class="sb-badge warn" title="Refund requests waiting">{{ $openRefunds }}</span>@endif</a></li>
+      @endcan
+      @can('promo_codes.manage')
+      <li><a href="{{ route('admin.promo-codes.index') }}" class="sb-link @if (request()->routeIs('admin.promo-codes.*')) active @endif" @if (request()->routeIs('admin.promo-codes.*')) aria-current="page" @endif><i class="fa-solid fa-ticket"></i><span>Promo codes</span></a></li>
+      @endcan
     </ul>
+    @endcanany
 
     <p class="sb-label">Content</p>
     <ul class="sb-menu list-unstyled">
@@ -92,7 +98,7 @@
         <ul class="sb-sub collapse list-unstyled @if ($inSettings) show @endif" id="sbSettings">
           <li><a href="{{ route('admin.settings.general.edit') }}" @if (request()->routeIs('admin.settings.general.*', 'admin.settings.mail.*', 'admin.settings.sms.*', 'admin.settings.tracking.*')) class="active" aria-current="page" @endif>General</a></li>
           <li><a href="{{ route('admin.settings.pricing.edit') }}" @if (request()->routeIs('admin.settings.pricing.*')) class="active" aria-current="page" @endif>Pricing</a></li>
-          <li><a href="#">Payment gateways</a></li>
+          <li><a href="{{ route('admin.settings.payments.edit') }}" @if (request()->routeIs('admin.settings.payments.*')) class="active" aria-current="page" @endif>Payment gateways</a></li>
           <li><a href="{{ route('admin.settings.email-templates.index') }}" @if (request()->routeIs('admin.settings.email-templates.*')) class="active" aria-current="page" @endif>Email templates</a></li>
           <li><a href="{{ route('admin.settings.notifications.edit') }}" @if (request()->routeIs('admin.settings.notifications.*')) class="active" aria-current="page" @endif>Notifications</a></li>
         </ul>

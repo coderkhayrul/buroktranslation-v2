@@ -26,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
         // One instance per request/worker so settings are read from cache at most once.
         $this->app->singleton(SettingService::class);
         $this->app->singleton(SmsManager::class);
+        $this->app->singleton(\App\Services\Payments\PaymentGatewayManager::class);
     }
 
     public function boot(): void
@@ -33,6 +34,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
         $this->configureAuthorization();
         $this->configureSettings();
+        $this->configureAdminSidebar();
 
         // Customer password rules (match the hints on the register and reset forms).
         Password::defaults(fn (): Password => Password::min(8)->mixedCase()->numbers());
@@ -69,10 +71,24 @@ class AppServiceProvider extends ServiceProvider
                 default => 'ip:'.$request->ip(),
             }));
 
+        // Payment webhooks: generous, but stops floods of fake (unsigned) events.
+        RateLimiter::for('payment-webhooks', fn (Request $request): Limit => Limit::perMinute(120)->by('webhooks|'.$request->ip()));
+
         // "Send test email / SMS" in System -> Settings.
         RateLimiter::for('settings-test', fn (Request $request): Limit => Limit::perMinute(5)->by('settings-test|'.($request->user('admin')?->getAuthIdentifier() ?? $request->ip())));
 
         RateLimiter::for('auth-actions', fn (Request $request): Limit => Limit::perMinute(6)->by('auth-actions|'.($request->user()?->getAuthIdentifier() ?? $request->ip())));
+    }
+
+    /** Admin sidebar: refund requests waiting for a decision (badge on Finance -> Refunds). */
+    private function configureAdminSidebar(): void
+    {
+        View::composer('partials.admin.sidebar', function (\Illuminate\View\View $view): void {
+            $admin = auth('admin')->user();
+            $view->with('openRefunds', $admin?->can(\App\Enums\AdminPermission::PaymentsView->value)
+                ? app(\App\Services\Payments\PaymentListService::class)->openRefundRequests()
+                : 0);
+        });
     }
 
     private function configureSettings(): void

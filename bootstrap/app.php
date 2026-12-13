@@ -31,6 +31,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'linguist.approved' => EnsureLinguistIsApproved::class,
         ]);
 
+        // Payment gateways post webhooks without a CSRF token; each driver verifies its signature instead.
+        $middleware->validateCsrfTokens(except: ['webhooks/payments/*']);
+
         // Each portal sends guests to its own login page.
         $middleware->redirectGuestsTo(fn (Request $request): string => match (true) {
             $request->is('admin', 'admin/*') => route('admin.login'),

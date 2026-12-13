@@ -41,6 +41,18 @@ class PromoCode extends Model
         ];
     }
 
+    /** active, scheduled, expired, used_up or inactive (for lists and filters). */
+    public function state(): string
+    {
+        return match (true) {
+            ! $this->is_active => 'inactive',
+            $this->expires_at !== null && $this->expires_at->isPast() => 'expired',
+            $this->max_redemptions !== null && $this->redemptions_count >= $this->max_redemptions => 'used_up',
+            $this->starts_at !== null && $this->starts_at->isFuture() => 'scheduled',
+            default => 'active',
+        };
+    }
+
     /** Codes are case-insensitive: always stored uppercase. */
     protected function code(): Attribute
     {

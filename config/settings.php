@@ -98,6 +98,38 @@ return [
             'robots' => 'index, follow',
         ],
 
+        // Payment gateways: each has its own on/off switch, a sandbox/live mode and
+        // separate credentials per mode, so switching mode never needs keys re-typed.
+        'payments' => [
+            'stripe_enabled' => false,
+            'stripe_mode' => 'sandbox',
+            'stripe_sandbox_publishable_key' => null,
+            'stripe_sandbox_secret_key' => null,
+            'stripe_sandbox_webhook_secret' => null,
+            'stripe_live_publishable_key' => null,
+            'stripe_live_secret_key' => null,
+            'stripe_live_webhook_secret' => null,
+
+            'paypal_enabled' => false,
+            'paypal_mode' => 'sandbox',
+            'paypal_sandbox_client_id' => null,
+            'paypal_sandbox_client_secret' => null,
+            'paypal_sandbox_webhook_id' => null,
+            'paypal_live_client_id' => null,
+            'paypal_live_client_secret' => null,
+            'paypal_live_webhook_id' => null,
+
+            'bank_enabled' => false,
+            'bank_account_name' => null,
+            'bank_name' => null,
+            'bank_account_number' => null,
+            'bank_routing_number' => null,
+            'bank_swift' => null,
+            'bank_iban' => null,
+            'bank_instructions' => null,
+            'bank_payment_days' => 7,
+        ],
+
         'notifications' => [
             'admin_recipients' => null,
             'order_placed_customer_email' => true,
@@ -113,6 +145,10 @@ return [
     'secrets' => [
         'mail' => ['password', 'ses_secret', 'mailgun_secret', 'postmark_token'],
         'sms' => ['api_key', 'api_secret'],
+        'payments' => [
+            'stripe_sandbox_secret_key', 'stripe_sandbox_webhook_secret', 'stripe_live_secret_key', 'stripe_live_webhook_secret',
+            'paypal_sandbox_client_secret', 'paypal_live_client_secret',
+        ],
     ],
 
     // Uploaded images (stored on the public disk under settings/).
