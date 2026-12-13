@@ -1,0 +1,105 @@
+<aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+  <div class="sidebar-head">
+    <a href="{{ url('/admin') }}" class="sb-brand">
+      <img src="{{ asset('admin/img/favicon.svg') }}" width="36" height="36" alt="">
+      <span class="sb-brand-text">Burok<span>Admin</span></span>
+    </a>
+    <button type="button" class="sb-close d-xl-none" data-sidebar-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <nav class="sidebar-nav" id="sidebarNav">
+    <p class="sb-label">Main</p>
+    <ul class="sb-menu list-unstyled">
+      <li><a href="{{ url('/admin') }}" class="sb-link @if (request()->is('admin')) active @endif" @if (request()->is('admin')) aria-current="page" @endif><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a></li>
+    </ul>
+
+    <p class="sb-label">Orders</p>
+    <ul class="sb-menu list-unstyled">
+      <li>
+        <a href="#sbOrders" class="sb-link sb-toggle" data-bs-toggle="collapse" role="button" aria-expanded="true" aria-controls="sbOrders"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span><span class="sb-badge">128</span><i class="fa-solid fa-chevron-down sb-caret"></i></a>
+        <ul class="sb-sub collapse show list-unstyled" id="sbOrders">
+          <li><a href="#">All orders</a></li>
+          <li><a href="#">Unassigned <span class="sb-pill warn">9</span></a></li>
+          <li><a href="#">In progress</a></li>
+          <li><a href="#">Due today <span class="sb-pill">14</span></a></li>
+          <li><a href="#">Completed</a></li>
+          <li><a href="#">Cancelled</a></li>
+        </ul>
+      </li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-file-invoice"></i><span>Quotes</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-truck-fast"></i><span>Shipping</span></a></li>
+    </ul>
+
+    <p class="sb-label">Translation</p>
+    <ul class="sb-menu list-unstyled">
+      <li>
+        <a href="#sbLinguists" class="sb-link sb-toggle collapsed" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sbLinguists"><i class="fa-solid fa-user-pen"></i><span>Linguists</span><i class="fa-solid fa-chevron-down sb-caret"></i></a>
+        <ul class="sb-sub collapse list-unstyled" id="sbLinguists">
+          <li><a href="#">All linguists</a></li>
+          <li><a href="#">Applications <span class="sb-pill">14</span></a></li>
+          <li><a href="#">Assignments</a></li>
+          <li><a href="#">Payouts</a></li>
+        </ul>
+      </li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-language"></i><span>Languages</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-file-lines"></i><span>Document types</span></a></li>
+    </ul>
+
+    <p class="sb-label">Customers</p>
+    <ul class="sb-menu list-unstyled">
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-users"></i><span>Customers</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-building"></i><span>Business accounts</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-star"></i><span>Reviews</span></a></li>
+    </ul>
+
+    <p class="sb-label">Finance</p>
+    <ul class="sb-menu list-unstyled">
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-file-invoice-dollar"></i><span>Invoices</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-rotate-left"></i><span>Refunds</span><span class="sb-badge warn">3</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-ticket"></i><span>Promo codes</span></a></li>
+    </ul>
+
+    <p class="sb-label">Content</p>
+    <ul class="sb-menu list-unstyled">
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-file"></i><span>Pages</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-newspaper"></i><span>Blog</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-circle-question"></i><span>FAQ</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-photo-film"></i><span>Media library</span></a></li>
+    </ul>
+
+    <p class="sb-label">Support</p>
+    <ul class="sb-menu list-unstyled">
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-headset"></i><span>Tickets</span><span class="sb-badge">6</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-envelope"></i><span>Messages</span></a></li>
+    </ul>
+
+    <p class="sb-label">System</p>
+    <ul class="sb-menu list-unstyled">
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a></li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-user-shield"></i><span>Admins and roles</span></a></li>
+      <li>
+        <a href="#sbSettings" class="sb-link sb-toggle collapsed" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sbSettings"><i class="fa-solid fa-gear"></i><span>Settings</span><i class="fa-solid fa-chevron-down sb-caret"></i></a>
+        <ul class="sb-sub collapse list-unstyled" id="sbSettings">
+          <li><a href="#">General</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Payment gateways</a></li>
+          <li><a href="#">Email templates</a></li>
+          <li><a href="#">Notifications</a></li>
+        </ul>
+      </li>
+      <li><a href="#" class="sb-link"><i class="fa-solid fa-clock-rotate-left"></i><span>Activity log</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="sb-storage">
+      <div class="sb-storage-head"><span><i class="fa-solid fa-database"></i>File storage</span><strong>68%</strong></div>
+      <div class="sb-meter" role="progressbar" aria-label="File storage used" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><span style="width:68%"></span></div>
+      <small>340 GB of 500 GB used</small>
+    </div>
+    <a href="{{ url('/') }}" class="sb-site" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>View website</span></a>
+  </div>
+</aside>
+<div class="sidebar-backdrop" data-sidebar-close></div>

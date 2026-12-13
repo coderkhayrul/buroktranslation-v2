@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'tracking' => [
+        'gtm_id' => env('GOOGLE_TAG_MANAGER_ID'),
+        'ga4_id' => env('GOOGLE_ANALYTICS_ID'),
+        'meta_pixel_id' => env('META_PIXEL_ID'),
+    ],
+
 ];
