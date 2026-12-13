@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\Auth\ForgotPasswordController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
+use App\Http\Controllers\Admin\Catalog;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\Settings;
@@ -49,6 +50,12 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('activity-logs', [ActivityLogController::class, 'index'])
             ->middleware('admin.permission:'.P::ActivityLogsView->value)
             ->name('activity-logs.index');
+
+        // Catalogue: languages and document types offered on the site.
+        Route::middleware('admin.permission:'.P::ContentManage->value)->group(function (): void {
+            Route::resource('languages', Catalog\LanguageController::class)->except('show');
+            Route::resource('document-types', Catalog\DocumentTypeController::class)->except('show');
+        });
 
         // System -> Settings
         Route::prefix('settings')

@@ -55,6 +55,12 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('register', fn (Request $request): Limit => Limit::perHour(10)->by('register|'.$request->ip()));
 
         // Resend verification email and confirm password.
+        // Quote calculator: generous for live updates, tighter when a promo code is tried (stops guessing codes).
+        RateLimiter::for('quote', fn (Request $request): array => array_filter([
+            Limit::perMinute(60)->by('quote|'.$request->ip()),
+            $request->filled('promo_code') ? Limit::perMinute(10)->by('quote-promo|'.$request->ip()) : null,
+        ]));
+
         // "Send test email / SMS" in System -> Settings.
         RateLimiter::for('settings-test', fn (Request $request): Limit => Limit::perMinute(5)->by('settings-test|'.($request->user('admin')?->getAuthIdentifier() ?? $request->ip())));
 

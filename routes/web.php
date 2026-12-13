@@ -9,11 +9,15 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\QuoteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
+
+// Live price check for the quote calculator and order form (JSON; send the X-CSRF-TOKEN header).
+Route::post('/quote', QuoteController::class)->middleware('throttle:quote')->name('quote.calculate');
 
 /*
 |--------------------------------------------------------------------------

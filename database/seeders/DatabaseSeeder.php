@@ -14,6 +14,9 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
             SuperAdminSeeder::class,
             EmailTemplateSeeder::class,
+            LanguageSeeder::class,
+            DocumentTypeSeeder::class,
+            PromoCodeSeeder::class,
         ]);
     }
 }

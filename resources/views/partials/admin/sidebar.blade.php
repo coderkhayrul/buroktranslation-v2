@@ -42,8 +42,12 @@
           <li><a href="#">Payouts</a></li>
         </ul>
       </li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-language"></i><span>Languages</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-file-lines"></i><span>Document types</span></a></li>
+      @can('content.manage')
+      <li><a href="{{ route('admin.languages.index') }}" class="sb-link @if (request()->routeIs('admin.languages.*')) active @endif" @if (request()->routeIs('admin.languages.*')) aria-current="page" @endif><i class="fa-solid fa-language"></i><span>Languages</span></a></li>
+      @endcan
+      @can('content.manage')
+      <li><a href="{{ route('admin.document-types.index') }}" class="sb-link @if (request()->routeIs('admin.document-types.*')) active @endif" @if (request()->routeIs('admin.document-types.*')) aria-current="page" @endif><i class="fa-solid fa-file-lines"></i><span>Document types</span></a></li>
+      @endcan
     </ul>
 
     <p class="sb-label">Customers</p>

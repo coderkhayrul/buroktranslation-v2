@@ -71,6 +71,12 @@
       el.setSelectionRange(start + text.length, start + text.length);
     });
 
+    /* icon fields: live preview of a Font Awesome icon name */
+    $('[data-icon-input]').on('input', function () {
+      var name = $.trim($(this).val());
+      if (/^fa-[a-z0-9-]+$/.test(name)) $('[data-icon-preview]').attr('class', 'fa-solid ' + name);
+    });
+
     /* image fields: preview the picked file */
     $('.img-field input[type="file"]').on('change', function () {
       var file = this.files && this.files[0], $preview = $('[data-preview-for="' + this.id + '"]');
