@@ -35,7 +35,7 @@
 
             @include('auth.partials.alert', ['id' => 'loginAlert'])
 
-            <form method="POST" action="{{ url('/login') }}" id="loginForm" class="auth-form" novalidate>
+            <form method="POST" action="{{ route('login') }}" id="loginForm" class="auth-form" novalidate>
               @csrf
               <div class="field @error('email') has-error @enderror">
                 <label class="form-label" for="loginEmail">Email</label>
@@ -49,7 +49,7 @@
               <div class="field @error('password') has-error @enderror">
                 <div class="label-row">
                   <label class="form-label" for="loginPassword">Password</label>
-                  <a href="{{ url('/forgot-password') }}" class="small-link">Forgot password?</a>
+                  <a href="{{ route('password.request') }}" class="small-link">Forgot password?</a>
                 </div>
                 <div class="input-icon">
                   <i class="fa-solid fa-lock"></i>
@@ -67,7 +67,7 @@
               <button type="submit" class="btn btn-brand btn-lg w-100" id="loginBtn" data-busy="Logging in">Log in</button>
             </form>
 
-            <p class="auth-switch">New to Burok? <a href="{{ url('/register') }}">Create an account</a></p>
+            <p class="auth-switch">New to Burok? <a href="{{ route('register') }}">Create an account</a></p>
             <p class="auth-guest"><a href="{{ url('/order') }}"><i class="fa-solid fa-bolt"></i>Order without an account</a></p>
           </div>
         </div>

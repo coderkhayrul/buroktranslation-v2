@@ -25,9 +25,9 @@
               <h1>Check your email</h1>
               <p>If an account exists for <strong>{{ old('email', 'that email') }}</strong>, a reset link is on its way. It expires in {{ config('auth.passwords.users.expire', 60) }} minutes.</p>
               <div class="verify-actions">
-                <a href="{{ url('/login') }}" class="btn btn-outline-ink w-100">Back to log in</a>
+                <a href="{{ route('login') }}" class="btn btn-outline-ink w-100">Back to log in</a>
               </div>
-              <p class="auth-switch">Didn't get it? <a href="{{ url('/forgot-password') }}">Send another link</a></p>
+              <p class="auth-switch">Didn't get it? <a href="{{ route('password.request') }}">Send another link</a></p>
             </div>
             @else
             <div id="forgotForm">
@@ -39,7 +39,7 @@
 
               @include('auth.partials.alert', ['id' => 'forgotAlert'])
 
-              <form method="POST" action="{{ url('/forgot-password') }}" id="resetForm" class="auth-form" novalidate>
+              <form method="POST" action="{{ route('password.email') }}" id="resetForm" class="auth-form" novalidate>
                 @csrf
                 <div class="field @error('email') has-error @enderror">
                   <label class="form-label" for="resetEmail">Email</label>
@@ -52,7 +52,7 @@
                 <button type="submit" class="btn btn-brand btn-lg w-100" id="resetBtn" data-busy="Sending">Send reset link</button>
               </form>
 
-              <p class="auth-switch">Remembered it? <a href="{{ url('/login') }}">Back to log in</a></p>
+              <p class="auth-switch">Remembered it? <a href="{{ route('login') }}">Back to log in</a></p>
             </div>
             @endif
 

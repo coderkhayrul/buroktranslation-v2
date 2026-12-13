@@ -20,12 +20,12 @@
             <div class="auth-head">
               <div class="auth-modal-icon ms-0"><i class="fa-solid fa-lock"></i></div>
               <h1>Choose a new password</h1>
-              <p>Pick a password you haven't used for Burok before. You'll be logged in once it's saved.</p>
+              <p>Pick a password you haven't used for Burok before, then log in with it.</p>
             </div>
 
             @include('auth.partials.alert', ['id' => 'resetAlert'])
 
-            <form method="POST" action="{{ url('/reset-password') }}" id="newPasswordForm" class="auth-form" novalidate>
+            <form method="POST" action="{{ route('password.store') }}" id="newPasswordForm" class="auth-form" novalidate>
               @csrf
               <input type="hidden" name="token" value="{{ request()->route('token') }}">
 
@@ -67,7 +67,7 @@
               <button type="submit" class="btn btn-brand btn-lg w-100" id="newPasswordBtn" data-busy="Saving">Save new password</button>
             </form>
 
-            <p class="auth-switch">Link expired? <a href="{{ url('/forgot-password') }}">Get a new one</a></p>
+            <p class="auth-switch">Link expired? <a href="{{ route('password.request') }}">Get a new one</a></p>
           </div>
         </div>
 

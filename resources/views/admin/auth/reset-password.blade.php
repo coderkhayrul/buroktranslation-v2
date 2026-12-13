@@ -2,12 +2,12 @@
 
 @section('title', 'Choose a New Password')
 @section('portal', 'Admin')
-@section('brand_url', url('/admin/login'))
+@section('brand_url', route('admin.login'))
 
 @section('content')
   @include('panel-auth.reset-form', [
-      'action' => url('/admin/reset-password'),
-      'forgotUrl' => url('/admin/forgot-password'),
+      'action' => route('admin.password.store'),
+      'forgotUrl' => route('admin.password.request'),
   ])
 @endsection
 

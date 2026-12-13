@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Admin;
+use App\Models\Linguist;
 use App\Models\User;
 
 return [
@@ -38,9 +40,22 @@ return [
     */
 
     'guards' => [
+        // Customers (public website, /account/*)
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+        ],
+
+        // Staff (/admin/*)
+        'admin' => [
+            'driver' => 'session',
+            'provider' => 'admins',
+        ],
+
+        // Translators (/linguist/*)
+        'linguist' => [
+            'driver' => 'session',
+            'provider' => 'linguists',
         ],
     ],
 
@@ -65,6 +80,16 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'admins' => [
+            'driver' => 'eloquent',
+            'model' => Admin::class,
+        ],
+
+        'linguists' => [
+            'driver' => 'eloquent',
+            'model' => Linguist::class,
         ],
 
         // 'users' => [
@@ -96,6 +121,20 @@ return [
         'users' => [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+
+        'admins' => [
+            'provider' => 'admins',
+            'table' => 'admin_password_reset_tokens',
+            'expire' => 30,
+            'throttle' => 60,
+        ],
+
+        'linguists' => [
+            'provider' => 'linguists',
+            'table' => 'linguist_password_reset_tokens',
             'expire' => 60,
             'throttle' => 60,
         ],

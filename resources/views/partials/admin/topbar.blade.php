@@ -46,11 +46,10 @@
     </div>
 
     @php
-        // The admin guard arrives with the auth phase; until then these fall back to placeholders.
-        $adminUser = config('auth.guards.admin') ? auth('admin')->user() : null;
+        $adminUser = auth('admin')->user();
         $adminName = $adminUser?->name ?? 'Admin';
         $adminEmail = $adminUser?->email ?? '';
-        $adminRole = 'Admin';
+        $adminRole = $adminUser?->role?->name ?? 'Admin';
     @endphp
     <div class="dropdown">
       <button type="button" class="tb-profile" data-bs-toggle="dropdown" aria-expanded="false">
@@ -66,10 +65,12 @@
         <li><hr class="dropdown-divider"></li>
         <li><a class="dropdown-item" href="#"><i class="fa-regular fa-user"></i>My profile</a></li>
         <li><a class="dropdown-item" href="#"><i class="fa-solid fa-gear"></i>Account settings</a></li>
-        <li><a class="dropdown-item" href="#"><i class="fa-solid fa-clock-rotate-left"></i>Activity log</a></li>
+        @can('activity_logs.view')
+        <li><a class="dropdown-item" href="{{ route('admin.activity-logs.index') }}"><i class="fa-solid fa-clock-rotate-left"></i>Activity log</a></li>
+        @endcan
         <li><hr class="dropdown-divider"></li>
         <li>
-          <form method="POST" action="{{ url('/admin/logout') }}">
+          <form method="POST" action="{{ route('admin.logout') }}">
             @csrf
             <button type="submit" class="dropdown-item text-danger-soft"><i class="fa-solid fa-right-from-bracket"></i>Log out</button>
           </form>

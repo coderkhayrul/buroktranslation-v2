@@ -1,6 +1,6 @@
 <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
   <div class="sidebar-head">
-    <a href="{{ url('/admin') }}" class="sb-brand">
+    <a href="{{ route('admin.dashboard') }}" class="sb-brand">
       <img src="{{ asset('admin/img/favicon.svg') }}" width="36" height="36" alt="">
       <span class="sb-brand-text">Burok<span>Admin</span></span>
     </a>
@@ -10,7 +10,7 @@
   <nav class="sidebar-nav" id="sidebarNav">
     <p class="sb-label">Main</p>
     <ul class="sb-menu list-unstyled">
-      <li><a href="{{ url('/admin') }}" class="sb-link @if (request()->is('admin')) active @endif" @if (request()->is('admin')) aria-current="page" @endif><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+      <li><a href="{{ route('admin.dashboard') }}" class="sb-link @if (request()->routeIs('admin.dashboard')) active @endif" @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
       <li><a href="#" class="sb-link"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a></li>
     </ul>
 
@@ -78,7 +78,9 @@
     <p class="sb-label">System</p>
     <ul class="sb-menu list-unstyled">
       <li><a href="#" class="sb-link"><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-user-shield"></i><span>Admins and roles</span></a></li>
+      @can('admins.view')
+      <li><a href="{{ route('admin.admins.index') }}" class="sb-link @if (request()->routeIs('admin.admins.*', 'admin.roles.*')) active @endif" @if (request()->routeIs('admin.admins.*', 'admin.roles.*')) aria-current="page" @endif><i class="fa-solid fa-user-shield"></i><span>Admins and roles</span></a></li>
+      @endcan
       <li>
         <a href="#sbSettings" class="sb-link sb-toggle collapsed" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sbSettings"><i class="fa-solid fa-gear"></i><span>Settings</span><i class="fa-solid fa-chevron-down sb-caret"></i></a>
         <ul class="sb-sub collapse list-unstyled" id="sbSettings">
@@ -89,7 +91,9 @@
           <li><a href="#">Notifications</a></li>
         </ul>
       </li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-clock-rotate-left"></i><span>Activity log</span></a></li>
+      @can('activity_logs.view')
+      <li><a href="{{ route('admin.activity-logs.index') }}" class="sb-link @if (request()->routeIs('admin.activity-logs.*')) active @endif" @if (request()->routeIs('admin.activity-logs.*')) aria-current="page" @endif><i class="fa-solid fa-clock-rotate-left"></i><span>Activity log</span></a></li>
+      @endcan
     </ul>
   </nav>
 

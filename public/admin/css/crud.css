@@ -1,0 +1,94 @@
+/* =============================================================
+   Burok Translation — Admin forms, filters and list screens
+   Load after admin.css: uses its tokens (light + dark).
+   -------------------------------------------------------------
+   1. Flash + page actions   2. Filter bar   3. Forms
+   4. Permission grid        5. Table extras 6. Log details
+============================================================= */
+
+/* 1. Flash + page actions ------------------------------------- */
+.ad-flash { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; font-size: .9rem; }
+.ad-flash i { font-size: 1rem; }
+.ad-flash.success { background: var(--good-bg); color: var(--good); border: 1px solid color-mix(in srgb, var(--good) 25%, transparent); }
+.ad-flash.error { background: var(--critical-bg); color: var(--critical); border: 1px solid color-mix(in srgb, var(--critical) 25%, transparent); }
+.ad-flash p { margin: 0; flex: 1; }
+
+/* 2. Filter bar ----------------------------------------------- */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filter-bar .form-select, .filter-bar .form-control-ad { height: 36px; border-radius: 10px; border-color: var(--line); background-color: var(--surface-2); color: var(--text); font-size: .88rem; }
+.filter-bar .form-select { width: auto; min-width: 150px; padding-right: 2.2rem; }
+.filter-bar .form-select:focus, .filter-bar .form-control-ad:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(28, 153, 94, .15); }
+.filter-bar .form-control-ad { width: 150px; }
+.filter-bar .btn-sm { height: 36px; }
+a.tab-line { display: inline-block; text-decoration: none; }
+
+/* 3. Forms ---------------------------------------------------- */
+.ad-form { max-width: 760px; }
+.ad-form.ad-form-wide { max-width: none; }
+.ad-form-narrow { max-width: 760px; }
+.ad-form-section + .ad-form-section { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line-2); }
+.ad-form-section h3 { font-size: 1rem; margin: 0 0 4px; }
+.ad-form-section > p { margin: 0 0 16px; color: var(--text-3); font-size: .85rem; }
+.ad-form .form-label { font-weight: 600; color: var(--text); font-size: .87rem; margin-bottom: 6px; }
+.ad-form .form-label .opt { font-weight: 500; color: var(--text-3); margin-left: 4px; }
+.ad-form .form-control, .ad-form .form-select {
+  height: 44px; border-radius: 11px; border: 1px solid var(--line); background-color: var(--surface-2); color: var(--text); font-size: .92rem;
+}
+.ad-form textarea.form-control { height: auto; min-height: 88px; padding-top: 10px; }
+.ad-form .form-control::placeholder { color: var(--text-3); }
+.ad-form .form-control:focus, .ad-form .form-select:focus { border-color: var(--brand); background-color: var(--surface); box-shadow: 0 0 0 4px rgba(28, 153, 94, .15); color: var(--text); }
+.ad-form .is-invalid { border-color: var(--critical) !important; background-image: none; }
+.ad-form .invalid-feedback { color: var(--critical); font-size: .82rem; }
+.ad-form .form-text { color: var(--text-3); font-size: .8rem; }
+.ad-switch { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+.ad-switch .form-check-input { width: 2.4em; height: 1.3em; margin: .1em 0 0; flex: 0 0 auto; background-color: var(--surface); border-color: var(--line); cursor: pointer; }
+.ad-switch .form-check-input:checked { background-color: var(--brand); border-color: var(--brand); }
+.ad-switch .form-check-input:disabled { opacity: .55; cursor: not-allowed; }
+.ad-switch strong { display: block; color: var(--text); font-size: .9rem; }
+.ad-switch small { color: var(--text-3); }
+.ad-form-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line-2); }
+.ad-form-actions .btn { height: 42px; padding: 0 18px; }
+.ad-form-actions .ms-auto { margin-left: auto; }
+.btn-danger-ad { border: 1px solid color-mix(in srgb, var(--critical) 35%, transparent); background: var(--critical-bg); color: var(--critical); }
+.btn-danger-ad:hover { background: var(--critical); border-color: var(--critical); color: #fff; }
+
+/* 4. Permission grid ------------------------------------------ */
+.perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.perm-group { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+.perm-group-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.perm-group-head strong { color: var(--text); font-size: .88rem; }
+.perm-group .form-check { margin: 0; padding: 5px 0 5px 1.8em; }
+.perm-group .form-check-input { width: 17px; height: 17px; margin-left: -1.8em; margin-top: .2em; background-color: var(--surface); border-color: var(--line); }
+.perm-group .form-check-input:checked { background-color: var(--brand); border-color: var(--brand); }
+.perm-group .form-check-label { color: var(--text-2); font-size: .86rem; }
+.perm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.perm-chip { padding: 2px 9px; border-radius: 99px; background: var(--line-2); color: var(--text-2); font-size: .75rem; font-weight: 600; }
+
+/* 5. Table extras --------------------------------------------- */
+.ad-table td.wrap { white-space: normal; }
+.ad-table .muted { color: var(--text-3); font-size: .8rem; }
+.ad-table .row-actions { display: inline-flex; gap: 6px; }
+.ad-table .row-actions form { display: inline; }
+.role-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; background: var(--brand-soft); color: var(--brand-700); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+[data-theme="dark"] .role-badge { color: #6FD3A0; }
+.you-chip { margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: var(--info-bg); color: var(--info); font-size: .7rem; font-weight: 700; }
+.system-chip { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 99px; background: var(--line-2); color: var(--text-3); font-size: .72rem; font-weight: 700; }
+
+/* 6. Log details ---------------------------------------------- */
+.log-event { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; color: var(--text-2); }
+.log-desc { color: var(--text); font-weight: 500; }
+.log-props summary { cursor: pointer; color: var(--brand); font-weight: 600; font-size: .8rem; list-style: none; }
+.log-props summary::-webkit-details-marker { display: none; }
+.log-props pre { margin: 8px 0 0; padding: 10px 12px; max-width: 520px; max-height: 260px; overflow: auto; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text-2); font-size: .76rem; white-space: pre-wrap; word-break: break-word; }
+
+@media (max-width: 767.98px) {
+  /* list tables without a checkbox column, shown as cards on phones (see admin.css) */
+  .ad-table.no-check tr { padding-left: 16px; }
+  .ad-table td.cell-main { margin-bottom: 8px; padding-right: 40px !important; }
+  .ad-table td.cell-stack { margin-bottom: 8px; }
+  .ad-table td.cell-inline { display: inline-block; width: auto; margin-right: 10px; }
+  .filter-bar { width: 100%; }
+  .filter-bar .form-select, .filter-bar .form-control-ad, .filter-bar .tbl-search, .filter-bar .tbl-search .form-control { flex: 1 1 100%; width: 100%; }
+  .ad-form-actions .btn { flex: 1 1 auto; }
+  .ad-form-actions .ms-auto { margin-left: 0; }
+}

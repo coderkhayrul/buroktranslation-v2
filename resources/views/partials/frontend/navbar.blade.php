@@ -92,9 +92,9 @@
 
       <div class="nav-actions">
         @auth
-        <a href="{{ url('/account') }}" class="btn btn-ghost" aria-label="My account"><i class="fa-regular fa-user"></i><span class="login-text">My account</span></a>
+        <a href="{{ route('account.dashboard') }}" class="btn btn-ghost" aria-label="My account"><i class="fa-regular fa-user"></i><span class="login-text">My account</span></a>
         @else
-        <a href="{{ url('/login') }}" class="btn btn-ghost" aria-label="Log in" @if (request()->is('login', 'register')) aria-current="page" @endif><i class="fa-regular fa-user"></i><span class="login-text">Log in</span></a>
+        <a href="{{ route('login') }}" class="btn btn-ghost" aria-label="Log in" @if (request()->is('login', 'register')) aria-current="page" @endif><i class="fa-regular fa-user"></i><span class="login-text">Log in</span></a>
         @endauth
         <a href="{{ url('/order') }}" class="btn btn-brand">Order now</a>
       </div>

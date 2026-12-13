@@ -38,7 +38,7 @@
 
               @include('auth.partials.alert', ['id' => 'registerAlert'])
 
-              <form method="POST" action="{{ url('/register') }}" id="registerForm" class="auth-form" novalidate>
+              <form method="POST" action="{{ route('register') }}" id="registerForm" class="auth-form" novalidate>
                 @csrf
                 <div class="account-type" role="radiogroup" aria-label="Account type">
                   <input type="radio" class="btn-check" name="account_type" id="typePersonal" value="personal" @checked(! $isBusiness)>
@@ -121,7 +121,7 @@
                 <button type="submit" class="btn btn-brand btn-lg w-100" id="registerBtn" data-busy="Creating account">Create account</button>
               </form>
 
-              <p class="auth-switch">Already have an account? <a href="{{ url('/login') }}">Log in</a></p>
+              <p class="auth-switch">Already have an account? <a href="{{ route('login') }}">Log in</a></p>
             </div>
 
           </div>

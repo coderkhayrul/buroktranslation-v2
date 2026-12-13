@@ -2,12 +2,12 @@
 
 @section('title', 'Sign In')
 @section('portal', 'Linguist')
-@section('brand_url', url('/linguist/login'))
+@section('brand_url', route('linguist.login'))
 
 @section('content')
   @include('panel-auth.login-form', [
-      'action' => url('/linguist/login'),
-      'forgotUrl' => url('/linguist/forgot-password'),
+      'action' => route('linguist.login.store'),
+      'forgotUrl' => route('linguist.password.request'),
       'chip' => 'Linguist portal',
       'heading' => 'Sign in to Burok Linguist',
       'lead' => 'Use your linguist account to see assignments, deadlines and payouts.',

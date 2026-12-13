@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <!-- Admin styles (shared by every admin page) -->
   <link rel="stylesheet" href="{{ asset('admin/css/admin.css') }}">
+  <link rel="stylesheet" href="{{ asset('admin/css/crud.css') }}">
   @stack('styles')
 </head>
 <body>
@@ -75,6 +76,7 @@
 </script>
 <!-- Admin script (shared by every admin page) -->
 <script src="{{ asset('admin/js/admin.js') }}"></script>
+<script src="{{ asset('admin/js/crud.js') }}"></script>
 @if (session('status'))
 <script>
   $(function () { window.adminToast(@json(session('status'))); });

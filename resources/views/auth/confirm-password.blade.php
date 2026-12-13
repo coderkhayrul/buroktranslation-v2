@@ -25,12 +25,12 @@
 
             @include('auth.partials.alert', ['id' => 'confirmAlert'])
 
-            <form method="POST" action="{{ url('/confirm-password') }}" id="confirmForm" class="auth-form" novalidate>
+            <form method="POST" action="{{ route('password.confirm') }}" id="confirmForm" class="auth-form" novalidate>
               @csrf
               <div class="field @error('password') has-error @enderror">
                 <div class="label-row">
                   <label class="form-label" for="confirmPassword">Password</label>
-                  <a href="{{ url('/forgot-password') }}" class="small-link">Forgot password?</a>
+                  <a href="{{ route('password.request') }}" class="small-link">Forgot password?</a>
                 </div>
                 <div class="input-icon">
                   <i class="fa-solid fa-lock"></i>

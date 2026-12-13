@@ -28,13 +28,13 @@
 
               <div class="verify-actions">
                 <a href="{{ url('/order') }}" class="btn btn-brand btn-lg w-100">Start an order</a>
-                <form method="POST" action="{{ url('/email/verification-notification') }}" id="resendForm">
+                <form method="POST" action="{{ route('verification.send') }}" id="resendForm">
                   @csrf
                   <button type="submit" class="btn btn-outline-ink w-100" id="resendBtn">Resend email</button>
                 </form>
               </div>
 
-              <form method="POST" action="{{ url('/logout') }}" class="auth-switch">
+              <form method="POST" action="{{ route('logout') }}" class="auth-switch">
                 @csrf
                 Wrong email? <button type="submit" class="btn btn-link p-0 align-baseline fw-bold">Log out and sign up again</button>
               </form>
