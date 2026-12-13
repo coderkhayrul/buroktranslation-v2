@@ -33,15 +33,24 @@
 
     <p class="sb-label">Translation</p>
     <ul class="sb-menu list-unstyled">
+      @canany(['linguists.view', 'orders.view'])
+      @php $lgOpen = request()->routeIs('admin.linguists.*', 'admin.linguist-applications.*', 'admin.assignments.*', 'admin.linguist-payouts.*'); @endphp
       <li>
-        <a href="#sbLinguists" class="sb-link sb-toggle collapsed" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sbLinguists"><i class="fa-solid fa-user-pen"></i><span>Linguists</span><i class="fa-solid fa-chevron-down sb-caret"></i></a>
-        <ul class="sb-sub collapse list-unstyled" id="sbLinguists">
-          <li><a href="#">All linguists</a></li>
-          <li><a href="#">Applications <span class="sb-pill">14</span></a></li>
-          <li><a href="#">Assignments</a></li>
-          <li><a href="#">Payouts</a></li>
+        <a href="#sbLinguists" class="sb-link sb-toggle @unless ($lgOpen) collapsed @endunless" data-bs-toggle="collapse" role="button" aria-expanded="{{ $lgOpen ? 'true' : 'false' }}" aria-controls="sbLinguists"><i class="fa-solid fa-user-pen"></i><span>Linguists</span><i class="fa-solid fa-chevron-down sb-caret"></i></a>
+        <ul class="sb-sub collapse @if ($lgOpen) show @endif list-unstyled" id="sbLinguists">
+          @can('linguists.view')
+          <li><a href="{{ route('admin.linguists.index') }}" @if (request()->routeIs('admin.linguists.*')) class="active" aria-current="page" @endif>All linguists</a></li>
+          <li><a href="{{ route('admin.linguist-applications.index') }}" @if (request()->routeIs('admin.linguist-applications.*')) class="active" aria-current="page" @endif>Applications @if ($pendingApplications > 0)<span class="sb-pill">{{ $pendingApplications }}</span>@endif</a></li>
+          @endcan
+          @can('orders.view')
+          <li><a href="{{ route('admin.assignments.index') }}" @if (request()->routeIs('admin.assignments.*')) class="active" aria-current="page" @endif>Assignments</a></li>
+          @endcan
+          @can('linguists.view')
+          <li><a href="{{ route('admin.linguist-payouts.index') }}" @if (request()->routeIs('admin.linguist-payouts.*')) class="active" aria-current="page" @endif>Payouts</a></li>
+          @endcan
         </ul>
       </li>
+      @endcanany
       @can('content.manage')
       <li><a href="{{ route('admin.languages.index') }}" class="sb-link @if (request()->routeIs('admin.languages.*')) active @endif" @if (request()->routeIs('admin.languages.*')) aria-current="page" @endif><i class="fa-solid fa-language"></i><span>Languages</span></a></li>
       @endcan

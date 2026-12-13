@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Admin\Catalog;
 use App\Http\Controllers\Admin\Finance;
+use App\Http\Controllers\Admin\Linguists;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\Settings;
@@ -57,6 +58,38 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             Route::resource('languages', Catalog\LanguageController::class)->except('show');
             Route::resource('document-types', Catalog\DocumentTypeController::class)->except('show');
         });
+
+        // Linguists. Each action checks its own policy (linguists.view / .manage / .payouts, orders.view / .manage).
+        Route::get('linguists', [Linguists\LinguistController::class, 'index'])->name('linguists.index');
+        Route::get('linguists/{linguist}', [Linguists\LinguistController::class, 'show'])->whereNumber('linguist')->name('linguists.show');
+        Route::get('linguists/{linguist}/edit', [Linguists\LinguistController::class, 'edit'])->whereNumber('linguist')->name('linguists.edit');
+        Route::put('linguists/{linguist}', [Linguists\LinguistController::class, 'update'])->whereNumber('linguist')->name('linguists.update');
+        Route::post('linguists/{linguist}/approve', [Linguists\LinguistController::class, 'approve'])->whereNumber('linguist')->name('linguists.approve');
+        Route::post('linguists/{linguist}/suspend', [Linguists\LinguistController::class, 'suspend'])->whereNumber('linguist')->name('linguists.suspend');
+
+        Route::get('linguist-applications', [Linguists\LinguistApplicationController::class, 'index'])->name('linguist-applications.index');
+        Route::get('linguist-applications/{application}', [Linguists\LinguistApplicationController::class, 'show'])->name('linguist-applications.show');
+        Route::get('linguist-applications/{application}/cv', [Linguists\LinguistApplicationController::class, 'cv'])->middleware('throttle:60,1')->name('linguist-applications.cv');
+        Route::post('linguist-applications/{application}/approve', [Linguists\LinguistApplicationController::class, 'approve'])->name('linguist-applications.approve');
+        Route::post('linguist-applications/{application}/reject', [Linguists\LinguistApplicationController::class, 'reject'])->name('linguist-applications.reject');
+
+        Route::get('assignments', [Linguists\AssignmentController::class, 'index'])->name('assignments.index');
+        Route::get('assignments/create', [Linguists\AssignmentController::class, 'create'])->name('assignments.create');
+        Route::post('assignments', [Linguists\AssignmentController::class, 'store'])->name('assignments.store');
+        Route::get('assignments/{assignment}', [Linguists\AssignmentController::class, 'show'])->whereNumber('assignment')->name('assignments.show');
+        Route::post('assignments/{assignment}/complete', [Linguists\AssignmentController::class, 'complete'])->name('assignments.complete');
+        Route::post('assignments/{assignment}/revision', [Linguists\AssignmentController::class, 'revision'])->name('assignments.revision');
+        Route::post('assignments/{assignment}/cancel', [Linguists\AssignmentController::class, 'cancel'])->name('assignments.cancel');
+        Route::post('assignments/{assignment}/notes', [Linguists\AssignmentController::class, 'note'])->name('assignments.notes');
+        Route::post('assignments/{assignment}/files', [Linguists\AssignmentController::class, 'addFiles'])->name('assignments.files');
+        Route::get('order-files/{file}', [Linguists\OrderFileController::class, 'download'])->middleware('throttle:120,1')->name('order-files.download');
+
+        Route::get('linguist-payouts', [Linguists\LinguistPayoutController::class, 'index'])->name('linguist-payouts.index');
+        Route::get('linguist-payouts/create', [Linguists\LinguistPayoutController::class, 'create'])->name('linguist-payouts.create');
+        Route::post('linguist-payouts', [Linguists\LinguistPayoutController::class, 'store'])->name('linguist-payouts.store');
+        Route::get('linguist-payouts/{payout}', [Linguists\LinguistPayoutController::class, 'show'])->name('linguist-payouts.show');
+        Route::post('linguist-payouts/{payout}/paid', [Linguists\LinguistPayoutController::class, 'paid'])->name('linguist-payouts.paid');
+        Route::post('linguist-payouts/{payout}/cancel', [Linguists\LinguistPayoutController::class, 'cancel'])->name('linguist-payouts.cancel');
 
         // Finance. Each action checks its own policy (payments.view / .refund / .manage, promo_codes.manage).
         Route::resource('promo-codes', Finance\PromoCodeController::class)->except('show');

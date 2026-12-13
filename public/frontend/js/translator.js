@@ -1,7 +1,7 @@
 /* =============================================================
    Burok Translation — Become a translator (translator.html)
    Application form: language pairs, hours, CV upload, validation.
-   Connect the submit handler to your server.
+   Submits as multipart AJAX to the form's action; server errors show in the same slots.
 ============================================================= */
 (function ($) {
   'use strict';
@@ -26,8 +26,9 @@
       var $row = $(tpl.content.cloneNode(true)).children('.pair-row');
       pairId++;
       $row.find('select').each(function () {
-        var id = (this.classList.contains('pair-from') ? 'pairFrom' : 'pairTo') + pairId;
-        $(this).attr('id', id).prev('label').attr('for', id);
+        var from = this.classList.contains('pair-from');
+        var id = (from ? 'pairFrom' : 'pairTo') + pairId;
+        $(this).attr({ id: id, name: 'pairs[' + pairId + '][' + (from ? 'source' : 'target') + '_language_id]' }).prev('label').attr('for', id);
       });
       $('#pairList').append($row);
       updatePairs();
@@ -51,7 +52,7 @@
       var ok = false, allValid = true;
       $('#pairList .pair-row').each(function () {
         var f = $(this).find('.pair-from').val(), t = $(this).find('.pair-to').val();
-        var rowOk = f && t && (f !== t || f === 'Other');
+        var rowOk = f && t && f !== t;
         $(this).find('select').toggleClass('is-invalid', !rowOk);
         if (rowOk) ok = true; else allValid = false;
       });
@@ -125,20 +126,54 @@
         return;
       }
 
-      var $btn = $('#applyBtn').prop('disabled', true)
-        .html('<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Submitting');
-      // Replace with a request to your server (send the form fields and cvFile).
-      setTimeout(function () {
-        $('#applyName').text($.trim($('#aName').val()).split(' ')[0]);
-        $('#applyEmail').text($.trim($('#aEmail').val()));
-        $('#applyRef').text('LN-' + Math.floor(10000 + Math.random() * 90000));
-        $form.prop('hidden', true);
-        $('#applyDone').prop('hidden', false);
-        $btn.prop('disabled', false);
-        var top = $('#applyDone').offset().top - ($('#mainNav').outerHeight() || 70) - 24;
-        window.scrollTo({ top: top, behavior: 'smooth' });
-      }, 1100);
+      var $btn = $('#applyBtn').prop('disabled', true);
+      var btnHtml = $btn.html();
+      $btn.html('<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Submitting');
+
+      var data = new FormData($form[0]);
+      data.set('cv', cvFile);
+
+      $.ajax({ url: $form.attr('action'), method: 'POST', data: data, processData: false, contentType: false, dataType: 'json' })
+        .done(function (res) {
+          $('#applyName').text(res.first_name);
+          $('#applyEmail').text(res.email);
+          $('#applyRef').text(res.reference);
+          $form.prop('hidden', true);
+          $('#applyDone').prop('hidden', false);
+          var top = $('#applyDone').offset().top - ($('#mainNav').outerHeight() || 70) - 24;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        })
+        .fail(function (xhr) {
+          showServerErrors(xhr);
+        })
+        .always(function () {
+          $btn.prop('disabled', false).html(btnHtml);
+        });
     });
+
+    /* ---------- Server-side errors (422) in the same places as the browser checks ---------- */
+    var FIELD = { full_name: '#aName', email: '#aEmail', phone: '#aPhone', country: '#aCountry', experience: '#aYears', portfolio_url: '#aLink', consent: '#aConsent' };
+    function showServerErrors(xhr) {
+      var errors = (xhr.responseJSON && xhr.responseJSON.errors) || {};
+      if (xhr.status !== 422) {
+        errors = { email: [xhr.status === 429 ? 'Too many applications from this connection. Please try again later.' : 'Something went wrong. Please try again in a moment.'] };
+      }
+      $.each(errors, function (key, messages) {
+        var msg = messages[0];
+        if (key.indexOf('pairs') === 0) {
+          $('#pairError').text(msg).closest('fieldset').addClass('has-error');
+        } else if (key === 'cv') {
+          $('#cvError').text(msg).closest('.field').addClass('has-error');
+        } else if (FIELD[key]) {
+          setError($(FIELD[key]), true);
+          $(FIELD[key]).closest('.field, .form-check').find('.field-error').first().text(msg);
+        }
+      });
+      var $first = $form.find('.has-error').first();
+      if ($first.length) {
+        window.scrollTo({ top: $first.offset().top - ($('#mainNav').outerHeight() || 70) - 24, behavior: 'smooth' });
+      }
+    }
 
     /* ---------- Mobile apply bar: shown between the hero and the form ---------- */
     var bar = document.getElementById('applyBar');

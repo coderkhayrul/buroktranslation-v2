@@ -25,6 +25,7 @@ enum AdminPermission: string
 
     case LinguistsView = 'linguists.view';
     case LinguistsManage = 'linguists.manage';
+    case LinguistPayoutsManage = 'linguists.payouts';
 
     case ContentManage = 'content.manage';
     case SettingsManage = 'settings.manage';
@@ -48,6 +49,7 @@ enum AdminPermission: string
             self::CustomersManage => 'Edit customers',
             self::LinguistsView => 'View linguists',
             self::LinguistsManage => 'Approve and suspend linguists',
+            self::LinguistPayoutsManage => 'Record linguist payouts',
             self::ContentManage => 'Edit pages, blog and FAQ',
             self::SettingsManage => 'Change site settings',
             self::AdminsView => 'View admins',
@@ -64,7 +66,7 @@ enum AdminPermission: string
             self::OrdersView, self::OrdersManage => 'Orders',
             self::PaymentsView, self::PaymentsRefund, self::PaymentsManage, self::PromoCodesManage => 'Finance',
             self::CustomersView, self::CustomersManage => 'Customers',
-            self::LinguistsView, self::LinguistsManage => 'Linguists',
+            self::LinguistsView, self::LinguistsManage, self::LinguistPayoutsManage => 'Linguists',
             self::ContentManage, self::SettingsManage => 'Content and settings',
             self::AdminsView, self::AdminsManage, self::RolesManage, self::ActivityLogsView => 'System',
         };

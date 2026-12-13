@@ -111,4 +111,16 @@ class Order extends Model
     {
         return in_array($this->payment_status, [OrderPaymentStatus::Paid, OrderPaymentStatus::PartiallyRefunded, OrderPaymentStatus::Refunded], true);
     }
+
+    /** @return HasMany<Assignment, $this> */
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
+    /** @return HasMany<OrderFile, $this> */
+    public function files(): HasMany
+    {
+        return $this->hasMany(OrderFile::class);
+    }
 }

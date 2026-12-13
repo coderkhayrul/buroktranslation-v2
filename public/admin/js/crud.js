@@ -77,6 +77,29 @@
       if (/^fa-[a-z0-9-]+$/.test(name)) $('[data-icon-preview]').attr('class', 'fa-solid ' + name);
     });
 
+    /* repeating rows (e.g. language pairs): <div data-repeater data-max="20"> rows ... <template data-repeater-template>
+       with __INDEX__ in names/ids, <button data-repeater-add>, and <button data-repeater-remove> in each row */
+    $('[data-repeater]').each(function () {
+      var $box = $(this), tpl = $box.find('template[data-repeater-template]')[0];
+      var max = parseInt($box.data('max'), 10) || 20, next = $box.find('[data-repeater-row]').length;
+      function sync() {
+        var n = $box.find('[data-repeater-row]').length;
+        $box.find('[data-repeater-remove]').prop('hidden', n <= 1);
+        $box.find('[data-repeater-add]').prop('hidden', n >= max);
+      }
+      $box.on('click', '[data-repeater-add]', function () {
+        var html = tpl.innerHTML.replace(/__INDEX__/g, String(next++));
+        var $row = $(html).insertBefore($(this));
+        $row.find('select, input').first().trigger('focus');
+        sync();
+      });
+      $box.on('click', '[data-repeater-remove]', function () {
+        $(this).closest('[data-repeater-row]').remove();
+        sync();
+      });
+      sync();
+    });
+
     /* image fields: preview the picked file */
     $('.img-field input[type="file"]').on('change', function () {
       var file = this.files && this.files[0], $preview = $('[data-preview-for="' + this.id + '"]');

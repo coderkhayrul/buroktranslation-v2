@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\LinguistStatus;
+use App\Enums\PayoutMethod;
 use App\Notifications\Auth\ResetPasswordNotification;
 use Database\Factories\LinguistFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -28,12 +30,17 @@ class Linguist extends Authenticatable
         'email',
         'phone',
         'password',
+        'country',
+        'specializations',
+        'weekly_capacity_pages',
+        'is_available',
     ];
 
     /** @var list<string> */
     protected $hidden = [
         'password',
         'remember_token',
+        'payout_details',
     ];
 
     /**
@@ -47,6 +54,14 @@ class Linguist extends Authenticatable
             'approved_at' => 'datetime',
             'suspended_at' => 'datetime',
             'last_login_at' => 'datetime',
+            'specializations' => 'array',
+            'weekly_capacity_pages' => 'integer',
+            'page_rate_micros' => 'integer',
+            'word_rate_micros' => 'integer',
+            'nda_signed_at' => 'datetime',
+            'is_available' => 'boolean',
+            'payout_method' => PayoutMethod::class,
+            'payout_details' => 'encrypted:array',
         ];
     }
 
@@ -54,6 +69,24 @@ class Linguist extends Authenticatable
     public function approver(): BelongsTo
     {
         return $this->belongsTo(Admin::class, 'approved_by');
+    }
+
+    /** @return HasMany<LinguistLanguagePair, $this> */
+    public function languagePairs(): HasMany
+    {
+        return $this->hasMany(LinguistLanguagePair::class);
+    }
+
+    /** @return HasMany<Assignment, $this> */
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
+    /** @return HasMany<LinguistPayout, $this> */
+    public function payouts(): HasMany
+    {
+        return $this->hasMany(LinguistPayout::class);
     }
 
     /** @param Builder<Linguist> $query */
@@ -65,6 +98,17 @@ class Linguist extends Authenticatable
     public function fullName(): string
     {
         return trim($this->first_name.' '.$this->last_name);
+    }
+
+    public function hasSignedNda(): bool
+    {
+        return $this->nda_signed_at !== null;
+    }
+
+    /** Pay per unit ("page" or "word") in micro-dollars, or null when not set. */
+    public function rateMicros(string $unit): ?int
+    {
+        return $unit === 'word' ? $this->word_rate_micros : $this->page_rate_micros;
     }
 
     public function isApproved(): bool

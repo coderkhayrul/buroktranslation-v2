@@ -74,6 +74,9 @@ class AppServiceProvider extends ServiceProvider
         // Payment webhooks: generous, but stops floods of fake (unsigned) events.
         RateLimiter::for('payment-webhooks', fn (Request $request): Limit => Limit::perMinute(120)->by('webhooks|'.$request->ip()));
 
+        // Linguist applications: a person applies once; this stops floods of uploads.
+        RateLimiter::for('linguist-applications', fn (Request $request): Limit => Limit::perHour(5)->by('apply|'.$request->ip()));
+
         // "Send test email / SMS" in System -> Settings.
         RateLimiter::for('settings-test', fn (Request $request): Limit => Limit::perMinute(5)->by('settings-test|'.($request->user('admin')?->getAuthIdentifier() ?? $request->ip())));
 
@@ -87,6 +90,9 @@ class AppServiceProvider extends ServiceProvider
             $admin = auth('admin')->user();
             $view->with('openRefunds', $admin?->can(\App\Enums\AdminPermission::PaymentsView->value)
                 ? app(\App\Services\Payments\PaymentListService::class)->openRefundRequests()
+                : 0);
+            $view->with('pendingApplications', $admin?->can(\App\Enums\AdminPermission::LinguistsView->value)
+                ? app(\App\Services\Linguist\LinguistApplicationService::class)->pendingCount()
                 : 0);
         });
     }
