@@ -10,7 +10,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#1C995E">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>@yield('title') | Burok Translation @yield('portal', 'Admin')</title>
+  <title>@yield('title') | {{ $site['site_name'] }} @yield('portal', 'Admin')</title>
   <link rel="icon" type="image/svg+xml" href="{{ asset('admin/img/favicon.svg') }}">
 
   <!-- apply the saved theme before first paint (no flash) -->

@@ -6,8 +6,12 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#1C995E">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>@yield('title', 'Dashboard') | Burok Translation Admin</title>
+  <title>@yield('title', 'Dashboard') | {{ $site['site_name'] }} Admin</title>
+  @if ($site['favicon_url'])
+  <link rel="icon" href="{{ $site['favicon_url'] }}">
+  @else
   <link rel="icon" type="image/svg+xml" href="{{ asset('admin/img/favicon.svg') }}">
+  @endif
 
   <!-- apply the saved theme and sidebar state before first paint (no flash) -->
   <script>

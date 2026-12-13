@@ -81,16 +81,19 @@
       @can('admins.view')
       <li><a href="{{ route('admin.admins.index') }}" class="sb-link @if (request()->routeIs('admin.admins.*', 'admin.roles.*')) active @endif" @if (request()->routeIs('admin.admins.*', 'admin.roles.*')) aria-current="page" @endif><i class="fa-solid fa-user-shield"></i><span>Admins and roles</span></a></li>
       @endcan
+      @can('settings.manage')
+      @php $inSettings = request()->routeIs('admin.settings.*'); @endphp
       <li>
-        <a href="#sbSettings" class="sb-link sb-toggle collapsed" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sbSettings"><i class="fa-solid fa-gear"></i><span>Settings</span><i class="fa-solid fa-chevron-down sb-caret"></i></a>
-        <ul class="sb-sub collapse list-unstyled" id="sbSettings">
-          <li><a href="#">General</a></li>
-          <li><a href="#">Pricing</a></li>
+        <a href="#sbSettings" class="sb-link sb-toggle @unless ($inSettings) collapsed @endunless @if ($inSettings) active @endif" data-bs-toggle="collapse" role="button" aria-expanded="{{ $inSettings ? 'true' : 'false' }}" aria-controls="sbSettings"><i class="fa-solid fa-gear"></i><span>Settings</span><i class="fa-solid fa-chevron-down sb-caret"></i></a>
+        <ul class="sb-sub collapse list-unstyled @if ($inSettings) show @endif" id="sbSettings">
+          <li><a href="{{ route('admin.settings.general.edit') }}" @if (request()->routeIs('admin.settings.general.*', 'admin.settings.mail.*', 'admin.settings.sms.*', 'admin.settings.tracking.*')) class="active" aria-current="page" @endif>General</a></li>
+          <li><a href="{{ route('admin.settings.pricing.edit') }}" @if (request()->routeIs('admin.settings.pricing.*')) class="active" aria-current="page" @endif>Pricing</a></li>
           <li><a href="#">Payment gateways</a></li>
-          <li><a href="#">Email templates</a></li>
-          <li><a href="#">Notifications</a></li>
+          <li><a href="{{ route('admin.settings.email-templates.index') }}" @if (request()->routeIs('admin.settings.email-templates.*')) class="active" aria-current="page" @endif>Email templates</a></li>
+          <li><a href="{{ route('admin.settings.notifications.edit') }}" @if (request()->routeIs('admin.settings.notifications.*')) class="active" aria-current="page" @endif>Notifications</a></li>
         </ul>
       </li>
+      @endcan
       @can('activity_logs.view')
       <li><a href="{{ route('admin.activity-logs.index') }}" class="sb-link @if (request()->routeIs('admin.activity-logs.*')) active @endif" @if (request()->routeIs('admin.activity-logs.*')) aria-current="page" @endif><i class="fa-solid fa-clock-rotate-left"></i><span>Activity log</span></a></li>
       @endcan

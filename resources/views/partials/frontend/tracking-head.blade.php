@@ -1,7 +1,9 @@
 @php
-    $gtmId = config('services.tracking.gtm_id');
-    $ga4Id = config('services.tracking.ga4_id');
-    $pixelId = config('services.tracking.meta_pixel_id');
+    // From Settings -> Tracking & SEO; an ID is null when its switch is off.
+    $gtmId = $tracking['gtm_id'];
+    $ga4Id = $tracking['ga4_id'];
+    $pixelId = $tracking['meta_pixel_id'];
+    $clarityId = $tracking['clarity_id'];
 @endphp
 @if (app()->isProduction())
   @if ($gtmId)
@@ -16,5 +18,9 @@
   @if ($pixelId)
   <!-- Meta Pixel -->
   <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',@json($pixelId));fbq('track','PageView');</script>
+  @endif
+  @if ($clarityId)
+  <!-- Microsoft Clarity -->
+  <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",@json($clarityId));</script>
   @endif
 @endif

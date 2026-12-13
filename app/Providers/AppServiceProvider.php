@@ -6,10 +6,15 @@ namespace App\Providers;
 
 use App\Enums\AdminPermission;
 use App\Models\Admin;
+use App\Services\Settings\RuntimeConfigLoader;
+use App\Services\Settings\SettingService;
+use App\Services\Sms\SmsManager;
+use App\View\Composers\SiteSettingsComposer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
@@ -18,13 +23,16 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // One instance per request/worker so settings are read from cache at most once.
+        $this->app->singleton(SettingService::class);
+        $this->app->singleton(SmsManager::class);
     }
 
     public function boot(): void
     {
         $this->configureRateLimiting();
         $this->configureAuthorization();
+        $this->configureSettings();
 
         // Customer password rules (match the hints on the register and reset forms).
         Password::defaults(fn (): Password => Password::min(8)->mixedCase()->numbers());
@@ -47,7 +55,21 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('register', fn (Request $request): Limit => Limit::perHour(10)->by('register|'.$request->ip()));
 
         // Resend verification email and confirm password.
+        // "Send test email / SMS" in System -> Settings.
+        RateLimiter::for('settings-test', fn (Request $request): Limit => Limit::perMinute(5)->by('settings-test|'.($request->user('admin')?->getAuthIdentifier() ?? $request->ip())));
+
         RateLimiter::for('auth-actions', fn (Request $request): Limit => Limit::perMinute(6)->by('auth-actions|'.($request->user()?->getAuthIdentifier() ?? $request->ip())));
+    }
+
+    private function configureSettings(): void
+    {
+        // Saved mail settings apply when mail is first used, not on every request.
+        $this->app->afterResolving('mail.manager', function (): void {
+            $this->app->make(RuntimeConfigLoader::class)->applyMail();
+        });
+
+        // Site name, contact details, SEO and tracking for the page layouts and their partials.
+        View::composer(['layouts.frontend', 'layouts.admin', 'layouts.panel-auth'], SiteSettingsComposer::class);
     }
 
     private function configureAuthorization(): void

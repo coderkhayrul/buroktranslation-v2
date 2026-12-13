@@ -1,0 +1,123 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+|--------------------------------------------------------------------------
+| System settings: defaults and credential keys
+|--------------------------------------------------------------------------
+| Admins edit these under System -> Settings. Values saved there override the
+| defaults below. Keys listed under `secrets` are stored encrypted, never shown
+| back in a form, and never written to the activity log.
+| Money is stored as a decimal string in USD (e.g. "22.00").
+*/
+
+return [
+
+    'cache_key' => 'settings.all.v1',
+
+    'defaults' => [
+
+        'general' => [
+            'site_name' => env('APP_NAME', 'Burok Translation'),
+            'tagline' => 'Certified Document Translation Services',
+            'logo' => null,
+            'logo_light' => null,
+            'favicon' => null,
+            'support_phone' => '+1 (800) 555-0199',
+            'support_email' => 'support@buroktranslation.com',
+            'support_hours' => 'Support open 24/7',
+            'office_address' => '350 Fifth Avenue, Suite 4100, New York, NY',
+            'social_facebook' => null,
+            'social_linkedin' => null,
+            'social_x' => null,
+            'social_instagram' => null,
+            'footer_copyright' => 'Burok Translation. All rights reserved.',
+        ],
+
+        'pricing' => [
+            'certified_page_rate' => '22.00',
+            'standard_word_rate' => '0.08',
+            'standard_minimum' => '25.00',
+            'rush_surcharge_percent' => 50,
+            'notarization_fee' => '19.95',
+            'apostille_fee' => '89.00',
+            'printed_copy_shipping_fee' => '14.95',
+        ],
+
+        'mail' => [
+            'mailer' => env('MAIL_MAILER', 'log'),
+            'host' => env('MAIL_HOST', '127.0.0.1'),
+            'port' => (int) env('MAIL_PORT', 2525),
+            'encryption' => 'tls',
+            'username' => env('MAIL_USERNAME'),
+            'password' => env('MAIL_PASSWORD'),
+            'from_address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
+            'from_name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Burok Translation')),
+            'ses_key' => env('AWS_ACCESS_KEY_ID'),
+            'ses_secret' => env('AWS_SECRET_ACCESS_KEY'),
+            'ses_region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
+            'mailgun_domain' => null,
+            'mailgun_secret' => null,
+            'mailgun_endpoint' => 'api.mailgun.net',
+            'postmark_token' => env('POSTMARK_API_KEY'),
+        ],
+
+        'sms' => [
+            'enabled' => false,
+            'driver' => 'twilio',
+            'api_key' => null,
+            'api_secret' => null,
+            'sender_id' => null,
+            'custom_url' => null,
+            'custom_method' => 'POST',
+            'custom_auth' => 'bearer',
+            'custom_to_param' => 'to',
+            'custom_message_param' => 'message',
+            'custom_sender_param' => 'from',
+            'event_order_placed' => true,
+            'event_order_delivered' => true,
+            'event_linguist_assigned' => true,
+        ],
+
+        'tracking' => [
+            'meta_pixel_enabled' => (bool) env('META_PIXEL_ID'),
+            'meta_pixel_id' => env('META_PIXEL_ID'),
+            'ga4_enabled' => (bool) env('GOOGLE_ANALYTICS_ID'),
+            'ga4_id' => env('GOOGLE_ANALYTICS_ID'),
+            'gtm_enabled' => (bool) env('GOOGLE_TAG_MANAGER_ID'),
+            'gtm_id' => env('GOOGLE_TAG_MANAGER_ID'),
+            'clarity_enabled' => false,
+            'clarity_id' => null,
+        ],
+
+        'seo' => [
+            'meta_title' => 'Burok Translation | Certified Document Translation Services',
+            'meta_description' => 'Burok Translation provides certified and professional document translation in 70+ languages. Accepted by USCIS, universities and courts. Delivered in as little as 24 hours.',
+            'og_image' => null,
+            'robots' => 'index, follow',
+        ],
+
+        'notifications' => [
+            'admin_recipients' => null,
+            'order_placed_customer_email' => true,
+            'order_placed_admin_email' => true,
+            'order_delivered_customer_email' => true,
+            'order_delivered_admin_email' => false,
+            'linguist_assigned_customer_email' => false,
+            'linguist_assigned_admin_email' => false,
+            'linguist_assigned_linguist_email' => true,
+        ],
+    ],
+
+    'secrets' => [
+        'mail' => ['password', 'ses_secret', 'mailgun_secret', 'postmark_token'],
+        'sms' => ['api_key', 'api_secret'],
+    ],
+
+    // Uploaded images (stored on the public disk under settings/).
+    'images' => [
+        'general' => ['logo', 'logo_light', 'favicon'],
+        'seo' => ['og_image'],
+    ],
+];

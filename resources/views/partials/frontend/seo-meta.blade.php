@@ -1,9 +1,10 @@
 @php
-    $seoTitle = trim($__env->yieldContent('title', 'Burok Translation | Certified Document Translation Services'));
-    $seoDescription = trim($__env->yieldContent('meta_description', 'Burok Translation provides certified and professional document translation in 70+ languages. Accepted by USCIS, universities and courts. Delivered in as little as 24 hours.'));
+    // Page sections win; otherwise the defaults from Settings -> Tracking & SEO.
+    $seoTitle = trim($__env->yieldContent('title', $seo['meta_title']));
+    $seoDescription = trim($__env->yieldContent('meta_description', $seo['meta_description']));
     $seoCanonical = trim($__env->yieldContent('canonical', url()->current()));
-    $seoRobots = trim($__env->yieldContent('meta_robots', 'index, follow'));
-    $seoImage = trim($__env->yieldContent('og_image', asset('frontend/img/icon-512.png')));
+    $seoRobots = trim($__env->yieldContent('meta_robots', $seo['robots']));
+    $seoImage = trim($__env->yieldContent('og_image', $seo['og_image_url']));
 @endphp
   <title>{{ $seoTitle }}</title>
   <meta name="description" content="{{ $seoDescription }}">
@@ -12,7 +13,7 @@
 
   <!-- Open Graph / social sharing -->
   <meta property="og:type" content="@yield('og_type', 'website')">
-  <meta property="og:site_name" content="Burok Translation">
+  <meta property="og:site_name" content="{{ $site['site_name'] }}">
   <meta property="og:title" content="{{ $seoTitle }}">
   <meta property="og:description" content="{{ $seoDescription }}">
   <meta property="og:url" content="{{ $seoCanonical }}">

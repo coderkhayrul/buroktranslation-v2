@@ -1,6 +1,6 @@
 @php
-    $gtmId = config('services.tracking.gtm_id');
-    $pixelId = config('services.tracking.meta_pixel_id');
+    $gtmId = $tracking['gtm_id'];
+    $pixelId = $tracking['meta_pixel_id'];
 @endphp
 @if (app()->isProduction())
   @if ($gtmId)

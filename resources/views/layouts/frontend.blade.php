@@ -14,7 +14,11 @@
   @include('partials.frontend.tracking-head')
 
   <!-- Favicon -->
+  @if ($site['favicon_url'])
+  <link rel="icon" href="{{ $site['favicon_url'] }}">
+  @else
   <link rel="icon" type="image/svg+xml" href="{{ asset('frontend/img/favicon.svg') }}">
+  @endif
   <link rel="apple-touch-icon" href="{{ asset('frontend/img/apple-touch-icon.png') }}">
   <link rel="manifest" href="{{ asset('frontend/manifest.json') }}">
 

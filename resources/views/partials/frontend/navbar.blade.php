@@ -3,19 +3,21 @@
   <div class="container">
     <a class="navbar-brand brand" href="{{ url('/') }}">
       <span class="brand-mark" aria-hidden="true">
+      @if ($site['logo_url'])<img src="{{ $site['logo_url'] }}" width="40" height="40" alt="">@else
         <svg viewBox="0 0 40 40" width="40" height="40">
           <rect width="40" height="40" rx="11" fill="#1C995E"/>
           <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
           <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
         </svg>
+      @endif
       </span>
       <span class="brand-text">Burok<span>Translation</span></span>
     </a>
 
     <!-- Mobile / tablet app-bar actions -->
     <div class="appbar-actions d-lg-none">
-      <a href="tel:+18005550199" class="appbar-btn" aria-label="Call support"><i class="fa-solid fa-phone"></i></a>
+      <a href="{{ $site['phone_href'] }}" class="appbar-btn" aria-label="Call support"><i class="fa-solid fa-phone"></i></a>
       <button class="appbar-btn navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Open menu">
         <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
       </button>
@@ -25,7 +27,7 @@
     <div class="offcanvas offcanvas-end nav-drawer" tabindex="-1" id="navMenu" aria-labelledby="navMenuLabel">
       <div class="offcanvas-header">
         <a class="brand" href="{{ url('/') }}" id="navMenuLabel">
-          <span class="brand-mark" aria-hidden="true"><img src="{{ asset('frontend/img/favicon.svg') }}" width="36" height="36" alt=""></span>
+          <span class="brand-mark" aria-hidden="true"><img src="{{ $site['logo_url'] ?? asset('frontend/img/favicon.svg') }}" width="36" height="36" alt=""></span>
           <span class="brand-text">Burok<span>Translation</span></span>
         </a>
         <button type="button" class="drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
@@ -105,14 +107,13 @@
         <div>
           <strong>Need help choosing?</strong>
           <span>Our team replies in about 10 minutes, any time.</span>
-          <a href="tel:+18005550199">+1 (800) 555-0199</a>
+          <a href="{{ $site['phone_href'] }}">{{ $site['support_phone'] }}</a>
         </div>
       </div>
       <div class="drawer-social d-lg-none">
-        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        @foreach ($site['socials'] as $label => $social)
+        <a href="{{ $social['url'] }}" aria-label="{{ $label }}" target="_blank" rel="noopener"><i class="fa-brands {{ $social['icon'] }}"></i></a>
+        @endforeach
       </div>
       </div>
     </div>

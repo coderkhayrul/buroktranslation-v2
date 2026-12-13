@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\Settings;
 use App\Models\Role;
 use Illuminate\Support\Facades\Route;
 
@@ -48,5 +49,38 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('activity-logs', [ActivityLogController::class, 'index'])
             ->middleware('admin.permission:'.P::ActivityLogsView->value)
             ->name('activity-logs.index');
+
+        // System -> Settings
+        Route::prefix('settings')
+            ->name('settings.')
+            ->middleware('admin.permission:'.P::SettingsManage->value)
+            ->group(function (): void {
+                Route::redirect('/', '/admin/settings/general')->name('index');
+
+                foreach ([
+                    'general' => Settings\GeneralSettingsController::class,
+                    'pricing' => Settings\PricingSettingsController::class,
+                    'mail' => Settings\MailSettingsController::class,
+                    'sms' => Settings\SmsSettingsController::class,
+                    'tracking' => Settings\TrackingSettingsController::class,
+                    'notifications' => Settings\NotificationSettingsController::class,
+                ] as $section => $controller) {
+                    Route::get($section, [$controller, 'edit'])->name("$section.edit");
+                    Route::put($section, [$controller, 'update'])->name("$section.update");
+                }
+
+                Route::post('mail/test', [Settings\MailSettingsController::class, 'test'])
+                    ->middleware('throttle:settings-test')
+                    ->name('mail.test');
+                Route::post('sms/test', [Settings\SmsSettingsController::class, 'test'])
+                    ->middleware('throttle:settings-test')
+                    ->name('sms.test');
+
+                Route::resource('email-templates', Settings\EmailTemplateController::class)
+                    ->only(['index', 'edit', 'update'])
+                    ->scoped(['email_template' => 'key']);
+                Route::post('email-templates/{email_template:key}/restore', [Settings\EmailTemplateController::class, 'restore'])
+                    ->name('email-templates.restore');
+            });
     });
 });

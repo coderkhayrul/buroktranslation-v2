@@ -8,20 +8,22 @@
         <div class="col-lg-4 col-md-12">
           <a class="brand brand-light" href="{{ url('/') }}">
             <span class="brand-mark" aria-hidden="true">
+              @if ($site['logo_light_url'])<img src="{{ $site['logo_light_url'] }}" width="40" height="40" alt="">@else
               <svg viewBox="0 0 40 40" width="40" height="40">
                 <rect width="40" height="40" rx="11" fill="#1C995E"/>
                 <path d="M9 12.5c0-1.9 1.6-3.5 3.5-3.5h9c1.9 0 3.5 1.6 3.5 3.5v6c0 1.9-1.6 3.5-3.5 3.5H16l-4.2 3.4c-.5.4-1.3 0-1.3-.6V22A3.5 3.5 0 0 1 9 18.5v-6Z" fill="#fff"/>
                 <path d="M27.5 16H28c1.7 0 3 1.3 3 3v5.5c0 1.5-1 2.7-2.4 3v2.4c0 .6-.7.9-1.1.5L24 27.5h-4.5c-1.4 0-2.6-.9-2.9-2.2" fill="none" stroke="#BFF0D5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M13 13.8h8M13 17.4h5.5" stroke="#1C995E" stroke-width="2" stroke-linecap="round"/>
               </svg>
+              @endif
             </span>
             <span class="brand-text">Burok<span>Translation</span></span>
           </a>
           <p class="footer-about">Certified human translation for immigration, education, legal and business documents in 70+ languages.</p>
           <ul class="footer-contact list-unstyled">
-            <li><i class="fa-solid fa-phone"></i><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
-            <li><i class="fa-solid fa-envelope"></i><a href="mailto:support@buroktranslation.com">support@buroktranslation.com</a></li>
-            <li><i class="fa-solid fa-location-dot"></i>350 Fifth Avenue, Suite 4100, New York, NY</li>
+            @if ($site['support_phone'])<li><i class="fa-solid fa-phone"></i><a href="{{ $site['phone_href'] }}">{{ $site['support_phone'] }}</a></li>@endif
+            @if ($site['support_email'])<li><i class="fa-solid fa-envelope"></i><a href="mailto:{{ $site['support_email'] }}">{{ $site['support_email'] }}</a></li>@endif
+            @if ($site['office_address'])<li><i class="fa-solid fa-location-dot"></i>{{ $site['office_address'] }}</li>@endif
           </ul>
         </div>
 
@@ -90,16 +92,15 @@
     <div class="footer-bottom">
       <div class="row align-items-center g-3">
         <div class="col-md-6">
-          <p class="mb-0">&copy; <span id="year">{{ now()->year }}</span> Burok Translation. All rights reserved.</p>
+          <p class="mb-0">&copy; <span id="year">{{ now()->year }}</span> {{ $site['footer_copyright'] ?: $site['site_name'] }}</p>
         </div>
         <div class="col-md-6">
           <div class="footer-bottom-right">
             <a href="#">Terms</a><a href="{{ url('/privacy-policy') }}">Privacy</a><a href="#">Security</a><a href="{{ url('/sitemap') }}">Sitemap</a>
             <div class="footer-social">
-              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              @foreach ($site['socials'] as $label => $social)
+              <a href="{{ $social['url'] }}" aria-label="{{ $label }}" target="_blank" rel="noopener"><i class="fa-brands {{ $social['icon'] }}"></i></a>
+              @endforeach
             </div>
           </div>
         </div>
