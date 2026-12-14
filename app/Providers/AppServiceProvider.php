@@ -105,7 +105,15 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Site name, contact details, SEO and tracking for the page layouts and their partials.
-        View::composer(['layouts.frontend', 'layouts.admin', 'layouts.panel-auth'], SiteSettingsComposer::class);
+        View::composer(['layouts.frontend', 'layouts.admin', 'layouts.panel-auth', 'layouts.linguist'], SiteSettingsComposer::class);
+
+        // Linguist portal sidebar: number of offers waiting for an answer.
+        View::composer('partials.linguist.sidebar', function (\Illuminate\View\View $view): void {
+            $linguist = auth('linguist')->user();
+            $view->with('offeredCount', $linguist
+                ? \App\Models\Assignment::query()->where('linguist_id', $linguist->id)->where('status', \App\Enums\AssignmentStatus::Offered->value)->count()
+                : 0);
+        });
     }
 
     private function configureAuthorization(): void

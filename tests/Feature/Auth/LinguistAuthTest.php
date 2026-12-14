@@ -36,7 +36,8 @@ class LinguistAuthTest extends TestCase
         $linguist = Linguist::factory()->status(LinguistStatus::Approved)->create();
 
         $this->login($linguist);
-        $this->get('/linguist')->assertOk()->assertSee('Welcome, '.$linguist->first_name);
+        $this->get('/linguist')->assertRedirect('/linguist/dashboard');
+        $this->get('/linguist/dashboard')->assertOk()->assertSee(', '.$linguist->first_name);
         $this->get('/linguist/application-status')->assertRedirect(route('linguist.dashboard'));
     }
 
@@ -55,7 +56,7 @@ class LinguistAuthTest extends TestCase
         $admin = Admin::factory()->create();
 
         $this->login($linguist);
-        $this->get('/linguist')->assertOk();
+        $this->get('/linguist/dashboard')->assertOk();
 
         app(LinguistAccountService::class)->suspend($linguist, $admin, 'Quality review');
         $this->app['auth']->forgetGuards(); // next request reloads the linguist, as a real request would

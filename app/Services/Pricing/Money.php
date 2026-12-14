@@ -65,17 +65,17 @@ final class Money
         return ($cents < 0 ? '-$' : '$').$formatted;
     }
 
-    /** A unit rate in micro-dollars: 45000 -> "$0.045", 12000000 -> "$12" (up to 4 decimals, no trailing zeros). */
+    /** A unit rate in micros: 450 -> "$0.045", 120000 -> "$12" (up to 4 decimals, no trailing zeros). */
     public static function displayRate(int $micros): string
     {
-        $value = rtrim(rtrim(number_format($micros / 1_000_000, 4, '.', ','), '0'), '.');
+        $value = rtrim(rtrim(number_format($micros / 10_000, 4, '.', ','), '0'), '.');
 
         return '$'.$value;
     }
 
-    /** A unit rate in micro-dollars for a form field: 45000 -> "0.045". */
+    /** A unit rate in micros for a form field: 450 -> "0.045". */
     public static function formatRate(int $micros): string
     {
-        return rtrim(rtrim(number_format($micros / 1_000_000, 4, '.', ''), '0'), '.');
+        return rtrim(rtrim(number_format($micros / 10_000, 4, '.', ''), '0'), '.');
     }
 }

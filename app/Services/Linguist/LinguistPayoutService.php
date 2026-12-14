@@ -82,6 +82,19 @@ class LinguistPayoutService
             ->get();
     }
 
+    /** A linguist's own payouts, newest first (linguist portal). */
+    public function forLinguist(Linguist $linguist, int $perPage = 10): LengthAwarePaginator
+    {
+        return LinguistPayout::query()
+            ->where('linguist_id', $linguist->id)
+            ->where('status', '!=', PayoutStatus::Cancelled->value)
+            ->withCount('assignments')
+            ->latest()
+            ->latest('id')
+            ->paginate($perPage, pageName: 'payouts')
+            ->withQueryString();
+    }
+
     /**
      * The linguist's completed jobs with their payout state (pending / paid).
      *

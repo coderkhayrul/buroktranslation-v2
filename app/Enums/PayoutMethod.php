@@ -27,4 +27,25 @@ enum PayoutMethod: string
             self::Payoneer => 'fa-solid fa-wallet',
         };
     }
+
+    /**
+     * The details a linguist enters for this method: key => [label, max length, input type].
+     *
+     * @return array<string, array{0: string, 1: int, 2: string}>
+     */
+    public function fields(): array
+    {
+        return match ($this) {
+            self::Bank => [
+                'account_name' => ['Account holder name', 120, 'text'],
+                'bank_name' => ['Bank name', 120, 'text'],
+                'account_number' => ['Account number or IBAN', 40, 'text'],
+                'swift' => ['SWIFT / BIC or routing number', 20, 'text'],
+                'bank_country' => ['Bank country', 60, 'text'],
+            ],
+            self::PayPal, self::Payoneer => [
+                'email' => [$this->label().' email', 255, 'email'],
+            ],
+        };
+    }
 }

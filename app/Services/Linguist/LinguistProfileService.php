@@ -136,7 +136,8 @@ class LinguistProfileService
         $add = $wanted->diff($current->keys());
 
         if ($remove->isNotEmpty()) {
-            $linguist->languagePairs()->whereKey($current->only($remove->all())->modelKeys())->delete();
+            // Eloquent's only() matches model ids, not these "source-target" keys, so map the keys to ids.
+            $linguist->languagePairs()->whereKey($remove->map(fn (string $key): int => $current[$key]->getKey())->all())->delete();
         }
 
         foreach ($add as $key) {

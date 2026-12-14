@@ -6,15 +6,25 @@ namespace App\Http\Controllers\Linguist;
 
 use App\Enums\LinguistStatus;
 use App\Http\Controllers\Controller;
+use App\Services\Linguist\AssignmentService;
+use App\Services\Linguist\LinguistProfileService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, AssignmentService $assignments, LinguistProfileService $profiles): View
     {
-        return view('linguist.dashboard', ['linguist' => $request->user('linguist')]);
+        $linguist = $request->user('linguist');
+
+        return view('linguist.dashboard', [
+            'linguist' => $linguist,
+            'active' => $assignments->activeFor($linguist, 8),
+            'counts' => $assignments->counts($linguist),
+            'load' => $profiles->weeklyLoad($linguist),
+            'earnings' => $assignments->earnings($linguist),
+        ]);
     }
 
     /** Status page for applications still under review. */
