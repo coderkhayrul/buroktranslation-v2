@@ -65,7 +65,8 @@ class PricingService
         }
 
         if ($input->printedCopy) {
-            $lines[] = new QuoteLine('printed_copy', 'Printed copy and shipping', Money::toCents($rates['printed_copy_shipping_fee']));
+            $method = $input->shippingMethod;
+            $lines[] = new QuoteLine('printed_copy', 'Printed copy and shipping ('.$method->label().')', Money::toCents((string) $rates[$method->settingKey()]));
         }
 
         $subtotal = array_sum(array_map(fn (QuoteLine $line): int => $line->amountCents, $lines));

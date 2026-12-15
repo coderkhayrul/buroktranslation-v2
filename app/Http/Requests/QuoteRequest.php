@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use App\Enums\ServiceType;
+use App\Enums\ShippingMethod;
 use App\Services\Pricing\PricingService;
 use App\Services\Pricing\QuoteInput;
 use Illuminate\Foundation\Http\FormRequest;
@@ -35,6 +36,7 @@ class QuoteRequest extends FormRequest
             'notarization' => ['nullable', 'boolean'],
             'apostille' => ['nullable', 'boolean'],
             'printed_copy' => ['nullable', 'boolean'],
+            'shipping_method' => ['nullable', Rule::enum(ShippingMethod::class)],
             'promo_code' => ['nullable', 'string', 'max:40', 'regex:/^[A-Z0-9_-]+$/'],
         ];
     }

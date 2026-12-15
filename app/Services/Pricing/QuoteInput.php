@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\Pricing;
 
 use App\Enums\ServiceType;
+use App\Enums\ShippingMethod;
 
 /** What a customer asks a price for. Built from validated input (see QuoteRequest). */
 final readonly class QuoteInput
@@ -18,6 +19,7 @@ final readonly class QuoteInput
         public bool $apostille = false,
         public bool $printedCopy = false,
         public ?string $promoCode = null,
+        public ShippingMethod $shippingMethod = ShippingMethod::Priority,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -32,6 +34,7 @@ final readonly class QuoteInput
             apostille: (bool) ($data['apostille'] ?? false),
             printedCopy: (bool) ($data['printed_copy'] ?? false),
             promoCode: filled($data['promo_code'] ?? null) ? (string) $data['promo_code'] : null,
+            shippingMethod: ShippingMethod::tryFrom((string) ($data['shipping_method'] ?? '')) ?? ShippingMethod::Priority,
         );
     }
 }

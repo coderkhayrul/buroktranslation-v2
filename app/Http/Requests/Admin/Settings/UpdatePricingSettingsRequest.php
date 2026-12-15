@@ -23,6 +23,8 @@ class UpdatePricingSettingsRequest extends SettingsRequest
             'notarization_fee' => ['required', self::MONEY],
             'apostille_fee' => ['required', self::MONEY],
             'printed_copy_shipping_fee' => ['required', self::MONEY],
+            'shipping_overnight_fee' => ['required', self::MONEY],
+            'shipping_international_fee' => ['required', self::MONEY],
         ];
     }
 

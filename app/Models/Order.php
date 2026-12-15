@@ -4,16 +4,23 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\AssignmentStatus;
+use App\Enums\OrderFileKind;
 use App\Enums\OrderPaymentStatus;
+use App\Enums\OrderPurpose;
+use App\Enums\OrderStatus;
+use App\Enums\PaymentGateway;
 use App\Enums\ServiceType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
- * Minimal order (Phase 6): customer and price. Amounts are integer cents.
- * paid_cents / refunded_cents are kept by PaymentService only.
+ * A customer order: what to translate, the price (integer cents) and the workflow status.
+ * paid_cents / refunded_cents are kept by PaymentService only; status and its timestamps by OrderWorkflowService.
  */
 class Order extends Model
 {
@@ -23,8 +30,20 @@ class Order extends Model
         'user_id',
         'customer_name',
         'customer_email',
+        'customer_phone',
         'service_type',
         'quantity',
+        'source_language_id',
+        'target_language_id',
+        'purpose',
+        'rush',
+        'notarization',
+        'apostille',
+        'printed_copy',
+        'name_spelling',
+        'customer_notes',
+        'notify_email',
+        'notify_sms',
         'details',
         'promo_code_id',
         'promo_code',
@@ -37,6 +56,7 @@ class Order extends Model
     protected $attributes = [
         'currency' => 'USD',
         'payment_status' => 'unpaid',
+        'status' => 'pending_payment',
     ];
 
     protected static function booted(): void
@@ -69,6 +89,22 @@ class Order extends Model
             'paid_cents' => 'integer',
             'refunded_cents' => 'integer',
             'paid_at' => 'datetime',
+            'status' => OrderStatus::class,
+            'purpose' => OrderPurpose::class,
+            'rush' => 'boolean',
+            'notarization' => 'boolean',
+            'apostille' => 'boolean',
+            'printed_copy' => 'boolean',
+            'notify_email' => 'boolean',
+            'notify_sms' => 'boolean',
+            'payment_gateway' => PaymentGateway::class,
+            'placed_at' => 'datetime',
+            'due_at' => 'datetime',
+            'files_checked_at' => 'datetime',
+            'translating_at' => 'datetime',
+            'review_at' => 'datetime',
+            'delivered_at' => 'datetime',
+            'cancelled_at' => 'datetime',
         ];
     }
 
@@ -122,5 +158,72 @@ class Order extends Model
     public function files(): HasMany
     {
         return $this->hasMany(OrderFile::class);
+    }
+
+    /** @return BelongsTo<Language, $this> */
+    public function source(): BelongsTo
+    {
+        return $this->belongsTo(Language::class, 'source_language_id');
+    }
+
+    /** @return BelongsTo<Language, $this> */
+    public function target(): BelongsTo
+    {
+        return $this->belongsTo(Language::class, 'target_language_id');
+    }
+
+    /** @return BelongsTo<Quote, $this> */
+    public function quote(): BelongsTo
+    {
+        return $this->belongsTo(Quote::class);
+    }
+
+    /** @return HasMany<OrderNote, $this> */
+    public function notes(): HasMany
+    {
+        return $this->hasMany(OrderNote::class);
+    }
+
+    /** @return HasOne<Shipment, $this> */
+    public function shipment(): HasOne
+    {
+        return $this->hasOne(Shipment::class);
+    }
+
+    /** @return HasMany<OrderFile, $this> */
+    public function sourceFiles(): HasMany
+    {
+        return $this->files()->where('kind', OrderFileKind::Source->value);
+    }
+
+    /** Translations and certificates released to the customer. @return HasMany<OrderFile, $this> */
+    public function releasedFiles(): HasMany
+    {
+        return $this->files()->whereNotNull('released_at')->where('kind', '!=', OrderFileKind::Source->value);
+    }
+
+    /** Paid, open and no linguist working on it (no offered or active assignment). */
+    public function scopeUnassigned(Builder $query): void
+    {
+        $query->whereIn('status', OrderStatus::openValues())
+            ->whereDoesntHave('assignments', fn (Builder $a) => $a->whereIn('status', AssignmentStatus::activeValues()));
+    }
+
+    public function pairLabel(): string
+    {
+        return ($this->source?->name_en ?? '?').' → '.($this->target?->name_en ?? '?');
+    }
+
+    public function isOverdue(): bool
+    {
+        return $this->status->isOpen() && $this->due_at !== null && $this->due_at->isPast();
+    }
+
+    /** "1 page" / "1,200 words". */
+    public function quantityLabel(): string
+    {
+        $unit = $this->service_type->unit();
+
+        return number_format($this->quantity).' '.($this->quantity === 1 ? $unit : $unit.'s');
     }
 }

@@ -19,7 +19,14 @@ class OrderFile extends Model
 
     protected function casts(): array
     {
-        return ['kind' => OrderFileKind::class, 'size' => 'integer'];
+        return [
+            'kind' => OrderFileKind::class,
+            'size' => 'integer',
+            'pages' => 'integer',
+            'analyzed_pages' => 'integer',
+            'words' => 'integer',
+            'released_at' => 'datetime',
+        ];
     }
 
     /** @return list<string> */
@@ -43,6 +50,18 @@ class OrderFile extends Model
     public function assignment(): BelongsTo
     {
         return $this->belongsTo(Assignment::class);
+    }
+
+    /** Uploaded by the customer (with the order or from the tracking page). */
+    public function isFromCustomer(): bool
+    {
+        return $this->uploaded_by_admin_id === null && $this->uploaded_by_linguist_id === null;
+    }
+
+    /** Images and PDFs open in the browser; everything else downloads. */
+    public function canPreview(): bool
+    {
+        return str_starts_with((string) $this->mime, 'image/') || $this->mime === 'application/pdf';
     }
 
     public function sizeLabel(): string

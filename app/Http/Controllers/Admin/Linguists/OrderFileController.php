@@ -19,4 +19,12 @@ class OrderFileController extends Controller
 
         return $files->download($file);
     }
+
+    /** Images and PDFs open in a new tab (admins only). */
+    public function preview(Request $request, OrderFile $file, OrderFileService $files): StreamedResponse
+    {
+        Gate::forUser($request->user('admin'))->authorize('download', $file);
+
+        return $files->preview($file);
+    }
 }

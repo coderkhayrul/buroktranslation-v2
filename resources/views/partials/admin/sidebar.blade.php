@@ -14,22 +14,26 @@
       <li><a href="#" class="sb-link"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a></li>
     </ul>
 
+    @can('orders.view')
+    @php
+        $ordOpen = request()->routeIs('admin.orders.*');
+        $ordTab = request()->routeIs('admin.orders.index') ? (string) request('tab', 'all') : null;
+        $ordLinks = ['all' => 'All orders', 'unassigned' => 'Unassigned', 'in-progress' => 'In progress', 'due-today' => 'Due today', 'completed' => 'Completed', 'cancelled' => 'Cancelled'];
+    @endphp
     <p class="sb-label">Orders</p>
     <ul class="sb-menu list-unstyled">
       <li>
-        <a href="#sbOrders" class="sb-link sb-toggle" data-bs-toggle="collapse" role="button" aria-expanded="true" aria-controls="sbOrders"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span><span class="sb-badge">128</span><i class="fa-solid fa-chevron-down sb-caret"></i></a>
+        <a href="#sbOrders" class="sb-link sb-toggle" data-bs-toggle="collapse" role="button" aria-expanded="true" aria-controls="sbOrders"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span>@if ($orderCounts['open'] > 0)<span class="sb-badge">{{ $orderCounts['open'] }}</span>@endif<i class="fa-solid fa-chevron-down sb-caret"></i></a>
         <ul class="sb-sub collapse show list-unstyled" id="sbOrders">
-          <li><a href="#">All orders</a></li>
-          <li><a href="#">Unassigned <span class="sb-pill warn">9</span></a></li>
-          <li><a href="#">In progress</a></li>
-          <li><a href="#">Due today <span class="sb-pill">14</span></a></li>
-          <li><a href="#">Completed</a></li>
-          <li><a href="#">Cancelled</a></li>
+          @foreach ($ordLinks as $key => $label)
+            <li><a href="{{ route('admin.orders.index', $key === 'all' ? [] : ['tab' => $key]) }}" @if ($ordTab === $key) class="active" aria-current="page" @endif>{{ $label }}@if ($key === 'unassigned' && $orderCounts['unassigned'] > 0) <span class="sb-pill warn">{{ $orderCounts['unassigned'] }}</span>@elseif ($key === 'due-today' && $orderCounts['due_today'] > 0) <span class="sb-pill">{{ $orderCounts['due_today'] }}</span>@endif</a></li>
+          @endforeach
         </ul>
       </li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-file-invoice"></i><span>Quotes</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-truck-fast"></i><span>Shipping</span></a></li>
+      <li><a href="{{ route('admin.quotes.index') }}" class="sb-link @if (request()->routeIs('admin.quotes.*')) active @endif" @if (request()->routeIs('admin.quotes.*')) aria-current="page" @endif><i class="fa-solid fa-file-invoice"></i><span>Quotes</span></a></li>
+      <li><a href="{{ route('admin.shipping.index') }}" class="sb-link @if (request()->routeIs('admin.shipping.*')) active @endif" @if (request()->routeIs('admin.shipping.*')) aria-current="page" @endif><i class="fa-solid fa-truck-fast"></i><span>Shipping</span>@if ($orderCounts['to_ship'] > 0)<span class="sb-badge">{{ $orderCounts['to_ship'] }}</span>@endif</a></li>
     </ul>
+    @endcan
 
     <p class="sb-label">Translation</p>
     <ul class="sb-menu list-unstyled">

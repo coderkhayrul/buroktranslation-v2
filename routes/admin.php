@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Admin\Catalog;
 use App\Http\Controllers\Admin\Finance;
 use App\Http\Controllers\Admin\Linguists;
+use App\Http\Controllers\Admin\Orders;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\Settings;
@@ -60,6 +61,35 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         });
 
         // Linguists. Each action checks its own policy (linguists.view / .manage / .payouts, orders.view / .manage).
+        // Orders, quotes and shipping (each controller checks the policy)
+        Route::get('orders', [Orders\OrderController::class, 'index'])->name('orders.index');
+        Route::get('orders/{order}', [Orders\OrderController::class, 'show'])->name('orders.show');
+        Route::post('orders/{order}/advance', [Orders\OrderController::class, 'advance'])->name('orders.advance');
+        Route::post('orders/{order}/deliver', [Orders\OrderController::class, 'deliver'])->name('orders.deliver');
+        Route::post('orders/{order}/revision', [Orders\OrderController::class, 'revision'])->name('orders.revision');
+        Route::post('orders/{order}/cancel', [Orders\OrderController::class, 'cancel'])->name('orders.cancel');
+        Route::post('orders/{order}/notes', [Orders\OrderController::class, 'note'])->name('orders.notes');
+        Route::post('orders/{order}/files', [Orders\OrderController::class, 'upload'])->name('orders.files');
+        Route::post('orders/{order}/assign', [Orders\OrderController::class, 'assign'])->name('orders.assign');
+        Route::post('orders/{order}/reschedule', [Orders\OrderController::class, 'reschedule'])->name('orders.reschedule');
+        Route::get('order-files/{file}/preview', [Linguists\OrderFileController::class, 'preview'])->middleware('throttle:120,1')->name('order-files.preview');
+
+        Route::get('quotes', [Orders\QuoteController::class, 'index'])->name('quotes.index');
+        Route::get('quotes/create', [Orders\QuoteController::class, 'create'])->name('quotes.create');
+        Route::post('quotes', [Orders\QuoteController::class, 'store'])->name('quotes.store');
+        Route::get('quotes/{quote}', [Orders\QuoteController::class, 'show'])->name('quotes.show');
+        Route::get('quotes/{quote}/edit', [Orders\QuoteController::class, 'edit'])->name('quotes.edit');
+        Route::put('quotes/{quote}', [Orders\QuoteController::class, 'update'])->name('quotes.update');
+        Route::post('quotes/{quote}/send', [Orders\QuoteController::class, 'send'])->middleware('throttle:20,1')->name('quotes.send');
+        Route::post('quotes/{quote}/cancel', [Orders\QuoteController::class, 'cancel'])->name('quotes.cancel');
+        Route::post('quotes/{quote}/convert', [Orders\QuoteController::class, 'convert'])->name('quotes.convert');
+        Route::get('quote-files/{file}', [Orders\QuoteController::class, 'download'])->whereNumber('file')->middleware('throttle:120,1')->name('quote-files.download');
+        Route::delete('quote-files/{file}', [Orders\QuoteController::class, 'removeFile'])->whereNumber('file')->name('quote-files.destroy');
+
+        Route::get('shipping', [Orders\ShipmentController::class, 'index'])->name('shipping.index');
+        Route::get('shipping/{shipment}', [Orders\ShipmentController::class, 'edit'])->whereNumber('shipment')->name('shipping.edit');
+        Route::put('shipping/{shipment}', [Orders\ShipmentController::class, 'update'])->whereNumber('shipment')->name('shipping.update');
+
         Route::get('linguists', [Linguists\LinguistController::class, 'index'])->name('linguists.index');
         Route::get('linguists/{linguist}', [Linguists\LinguistController::class, 'show'])->whereNumber('linguist')->name('linguists.show');
         Route::get('linguists/{linguist}/edit', [Linguists\LinguistController::class, 'edit'])->whereNumber('linguist')->name('linguists.edit');

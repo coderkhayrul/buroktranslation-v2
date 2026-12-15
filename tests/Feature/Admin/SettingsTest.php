@@ -70,7 +70,7 @@ class SettingsTest extends AdminTestCase
 
         $this->actingAs($this->admin(), 'admin')->put('/admin/settings/pricing', [
             'certified_page_rate' => '24.5', 'standard_word_rate' => '0.0850', 'standard_minimum' => '25',
-            'rush_surcharge_percent' => '60', 'notarization_fee' => '19.95', 'apostille_fee' => '89', 'printed_copy_shipping_fee' => '14.95',
+            'rush_surcharge_percent' => '60', 'notarization_fee' => '19.95', 'apostille_fee' => '89', 'printed_copy_shipping_fee' => '14.95', 'shipping_overnight_fee' => '39.95', 'shipping_international_fee' => '59.95',
         ])->assertRedirect('/admin/settings/pricing')->assertSessionHasNoErrors();
 
         $this->assertSame('24.50', $this->settings()->get('pricing.certified_page_rate'));
@@ -316,7 +316,7 @@ class SettingsTest extends AdminTestCase
 
         $this->actingAs($this->admin(), 'admin')->put('/admin/settings/pricing', [
             'certified_page_rate' => '22', 'standard_word_rate' => '0.08', 'standard_minimum' => '25', 'rush_surcharge_percent' => '50',
-            'notarization_fee' => '21', 'apostille_fee' => '89', 'printed_copy_shipping_fee' => '14.95',
+            'notarization_fee' => '21', 'apostille_fee' => '89', 'printed_copy_shipping_fee' => '14.95', 'shipping_overnight_fee' => '39.95', 'shipping_international_fee' => '59.95',
         ]);
 
         app()->forgetInstance(SettingService::class);

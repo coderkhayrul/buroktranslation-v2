@@ -18,6 +18,7 @@ use App\Models\Refund;
 use App\Models\User;
 use App\Services\ActivityLog\ActivityLogService;
 use App\Services\Invoices\InvoiceService;
+use App\Services\Orders\OrderStatusService;
 use App\Services\Pricing\Money;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
@@ -39,6 +40,7 @@ class PaymentService
         private readonly PaymentGatewayManager $gateways,
         private readonly InvoiceService $invoices,
         private readonly ActivityLogService $activity,
+        private readonly OrderStatusService $orderStatus,
     ) {}
 
     /**
@@ -415,6 +417,7 @@ class PaymentService
 
             $this->activity->log(ActivityCategory::Payment, 'payment.succeeded', "Received {$this->money($payment)} for {$order->number} ({$payment->gateway->label()})", $payment, [], $by);
             $this->invoices->paymentReceived($order);
+            $this->orderStatus->markPaid($order);
 
             return $payment;
         });

@@ -94,6 +94,9 @@ class AppServiceProvider extends ServiceProvider
             $view->with('pendingApplications', $admin?->can(\App\Enums\AdminPermission::LinguistsView->value)
                 ? app(\App\Services\Linguist\LinguistApplicationService::class)->pendingCount()
                 : 0);
+            $view->with('orderCounts', $admin?->can(\App\Enums\AdminPermission::OrdersView->value)
+                ? app(\App\Services\Orders\OrderService::class)->sidebarCounts()
+                : ['open' => 0, 'unassigned' => 0, 'due_today' => 0, 'to_ship' => 0]);
         });
     }
 

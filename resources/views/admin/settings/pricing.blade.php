@@ -25,7 +25,16 @@
     <div class="row g-3">
       @include('admin.settings.partials.field', ['name' => 'notarization_fee', 'label' => 'Notarization', 'value' => $values['notarization_fee'], 'prefix' => '$', 'attrs' => ['inputmode' => 'decimal', 'required' => 'required']])
       @include('admin.settings.partials.field', ['name' => 'apostille_fee', 'label' => 'Apostille', 'value' => $values['apostille_fee'], 'prefix' => '$', 'attrs' => ['inputmode' => 'decimal', 'required' => 'required']])
-      @include('admin.settings.partials.field', ['name' => 'printed_copy_shipping_fee', 'label' => 'Printed copy shipping', 'value' => $values['printed_copy_shipping_fee'], 'prefix' => '$', 'attrs' => ['inputmode' => 'decimal', 'required' => 'required']])
+    </div>
+  </div>
+
+  <div class="ad-form-section">
+    <h3>Printed copy shipping</h3>
+    <p>What the customer pays to receive a signed paper copy, by shipping method.</p>
+    <div class="row g-3">
+      @include('admin.settings.partials.field', ['name' => 'printed_copy_shipping_fee', 'label' => 'Priority mail (2 to 3 days)', 'value' => $values['printed_copy_shipping_fee'], 'prefix' => '$', 'col' => 'col-md-4', 'attrs' => ['inputmode' => 'decimal', 'required' => 'required']])
+      @include('admin.settings.partials.field', ['name' => 'shipping_overnight_fee', 'label' => 'Overnight courier', 'value' => $values['shipping_overnight_fee'], 'prefix' => '$', 'col' => 'col-md-4', 'attrs' => ['inputmode' => 'decimal', 'required' => 'required']])
+      @include('admin.settings.partials.field', ['name' => 'shipping_international_fee', 'label' => 'International express', 'value' => $values['shipping_international_fee'], 'prefix' => '$', 'col' => 'col-md-4', 'attrs' => ['inputmode' => 'decimal', 'required' => 'required']])
     </div>
   </div>
 

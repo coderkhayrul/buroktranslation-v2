@@ -42,7 +42,9 @@ return [
             'rush_surcharge_percent' => 50,
             'notarization_fee' => '19.95',
             'apostille_fee' => '89.00',
-            'printed_copy_shipping_fee' => '14.95',
+            'printed_copy_shipping_fee' => '14.95', // priority mail
+            'shipping_overnight_fee' => '39.95',
+            'shipping_international_fee' => '59.95',
         ],
 
         'mail' => [

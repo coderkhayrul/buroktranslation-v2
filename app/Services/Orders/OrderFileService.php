@@ -22,7 +22,11 @@ class OrderFileService
 {
     private const DISK = 'local';
 
-    public function store(Order $order, UploadedFile $file, OrderFileKind $kind, Admin|Linguist $uploader, ?Assignment $assignment = null): OrderFile
+    /**
+     * @param  Admin|Linguist|null  $uploader  null when the customer uploaded it
+     * @param  array{pages?: ?int, analyzed_pages?: ?int, words?: ?int}  $counts  page / word counts for customer documents
+     */
+    public function store(Order $order, UploadedFile $file, OrderFileKind $kind, Admin|Linguist|null $uploader, ?Assignment $assignment = null, array $counts = []): OrderFile
     {
         $path = $file->store('order-files/'.$order->id, self::DISK);
 
@@ -37,6 +41,9 @@ class OrderFileService
             'size' => (int) $file->getSize(),
             'uploaded_by_admin_id' => $uploader instanceof Admin ? $uploader->id : null,
             'uploaded_by_linguist_id' => $uploader instanceof Linguist ? $uploader->id : null,
+            'pages' => $counts['pages'] ?? null,
+            'analyzed_pages' => $counts['analyzed_pages'] ?? null,
+            'words' => $counts['words'] ?? null,
         ]);
 
         try {
@@ -58,6 +65,33 @@ class OrderFileService
             'Content-Type' => 'application/octet-stream',
             'X-Content-Type-Options' => 'nosniff',
         ]);
+    }
+
+    /** Images and PDFs shown in the browser (admin preview). Anything else is downloaded. */
+    public function preview(OrderFile $file): StreamedResponse
+    {
+        abort_unless($file->canPreview() && Storage::disk(self::DISK)->exists($file->path), 404);
+
+        return Storage::disk(self::DISK)->response($file->path, $file->name, [
+            'Content-Type' => $file->mime,
+            'X-Content-Type-Options' => 'nosniff',
+            'Content-Security-Policy' => "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox",
+        ], 'inline');
+    }
+
+    /** Copy a file stored elsewhere on the private disk (a quote's document) into an order. */
+    public function adopt(Order $order, string $path, string $name, string $mime, int $size): OrderFile
+    {
+        $newPath = 'order-files/'.$order->id.'/'.basename($path);
+        Storage::disk(self::DISK)->copy($path, $newPath);
+
+        $record = new OrderFile;
+        $record->forceFill([
+            'order_id' => $order->id, 'kind' => OrderFileKind::Source, 'path' => $newPath,
+            'name' => $name, 'mime' => $mime, 'size' => $size,
+        ])->save();
+
+        return $record;
     }
 
     public function delete(OrderFile $file): void

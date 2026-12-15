@@ -15,7 +15,10 @@ use App\Models\AssignmentNote;
 use App\Models\Linguist;
 use App\Models\Order;
 use App\Models\OrderFile;
+use App\Enums\OrderStatus;
 use App\Notifications\Linguist\AssignmentOffered;
+use App\Services\Orders\OrderNotifier;
+use App\Services\Orders\OrderStatusService;
 use App\Services\ActivityLog\ActivityLogService;
 use App\Services\Orders\OrderFileService;
 use App\Services\Pricing\Money;
@@ -39,6 +42,8 @@ class AssignmentService
         private readonly ActivityLogService $activity,
         private readonly OrderFileService $files,
         private readonly SettingService $settings,
+        private readonly OrderStatusService $orderStatus,
+        private readonly OrderNotifier $notifier,
     ) {}
 
     // ------------------------------------------------------------------ lists
@@ -223,6 +228,7 @@ class AssignmentService
             $a->forceFill(['status' => AssignmentStatus::RevisionRequested])->save();
             $this->note($a, $by, $note, true, $fromCustomer);
             $this->activity->order('assignment.revision_requested', "{$by->name} asked for a revision on {$a->order->number}", $a, ['from_customer' => $fromCustomer], $by);
+            $this->orderStatus->move($a->order, OrderStatus::Translating, [OrderStatus::InReview, OrderStatus::Delivered], $by);
         });
     }
 
@@ -248,10 +254,15 @@ class AssignmentService
     /** @throws ValidationException */
     public function accept(Assignment $assignment, Linguist $linguist): Assignment
     {
-        return $this->transition($assignment, [AssignmentStatus::Offered], function (Assignment $a) use ($linguist): void {
+        $accepted = $this->transition($assignment, [AssignmentStatus::Offered], function (Assignment $a) use ($linguist): void {
             $a->forceFill(['status' => AssignmentStatus::Accepted, 'accepted_at' => now()])->save();
             $this->activity->order('assignment.accepted', "{$linguist->fullName()} accepted {$a->order->number}", $a, [], $linguist);
         });
+
+        // The customer hears about the linguist once one has said yes, not on every offer.
+        $this->notifier->linguistAssigned($accepted->loadMissing('order', 'linguist'));
+
+        return $accepted;
     }
 
     /** @throws ValidationException */
@@ -269,6 +280,7 @@ class AssignmentService
         return $this->transition($assignment, [AssignmentStatus::Accepted], function (Assignment $a) use ($linguist): void {
             $a->forceFill(['status' => AssignmentStatus::InProgress, 'started_at' => now()])->save();
             $this->activity->order('assignment.started', "{$linguist->fullName()} started {$a->order->number}", $a, [], $linguist);
+            $this->orderStatus->move($a->order, OrderStatus::Translating, [OrderStatus::Received, OrderStatus::FilesChecked], $linguist);
         });
     }
 
@@ -308,6 +320,7 @@ class AssignmentService
 
             $a->forceFill(['status' => AssignmentStatus::Delivered, 'delivered_at' => now()])->save();
             $this->activity->order('assignment.delivered', "{$linguist->fullName()} delivered {$a->order->number}", $a, [], $linguist);
+            $this->orderStatus->move($a->order, OrderStatus::InReview, [OrderStatus::Translating], $linguist);
         });
     }
 
