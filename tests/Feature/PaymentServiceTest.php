@@ -138,7 +138,7 @@ class PaymentServiceTest extends AdminTestCase
         [$order, $payment] = $this->stripePayment(2200);
         Http::fake(['api.stripe.com/v1/checkout/sessions/*' => Http::response(['id' => 'cs_test_1', 'payment_status' => 'paid', 'amount_total' => 2200, 'currency' => 'usd', 'payment_intent' => 'pi_9'])]);
 
-        $this->get(route('payments.return', $payment))->assertRedirect(route('home'));
+        $this->get(route('payments.return', $payment))->assertRedirect(route('track', ['order' => $payment->order->number]));
 
         $this->assertSame(PaymentStatus::Succeeded, $payment->fresh()->status);
         $this->assertSame(OrderPaymentStatus::Paid, $order->fresh()->payment_status);

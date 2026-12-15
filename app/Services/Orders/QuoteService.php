@@ -14,7 +14,6 @@ use App\Models\Quote;
 use App\Models\QuoteFile;
 use App\Notifications\Orders\QuoteSent;
 use App\Services\ActivityLog\ActivityLogService;
-use App\Services\Payments\PaymentService;
 use App\Services\Pricing\Money;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -39,7 +38,6 @@ class QuoteService
     public function __construct(
         private readonly OrderFileService $orderFiles,
         private readonly OrderService $orders,
-        private readonly PaymentService $payments,
         private readonly ActivityLogService $activity,
     ) {}
 
@@ -210,16 +208,10 @@ class QuoteService
         });
     }
 
-    /** @throws \App\Services\Payments\PaymentException */
+    /** @throws ValidationException|\App\Services\Payments\PaymentException */
     public function pay(Order $order, PaymentGateway $gateway): Payment
     {
-        if ($order->status !== OrderStatus::PendingPayment || $order->isPaid()) {
-            throw ValidationException::withMessages(['payment' => 'This order is already paid.']);
-        }
-
-        $order->forceFill(['payment_gateway' => $gateway])->save();
-
-        return $this->payments->start($order, $gateway); // an open payment for this method is reused
+        return $this->orders->retryPayment($order, $gateway);
     }
 
     public function download(QuoteFile $file): StreamedResponse

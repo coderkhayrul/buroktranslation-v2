@@ -1,10 +1,9 @@
 /* =============================================================
-   Burok Translation — Track an order (track.html)
+   Burok Translation — Track an order
    -------------------------------------------------------------
-   DEMO DATA: lookUp() below invents an order from its number so
-   the page can be seen working. Replace lookUp() with a request to
-   your server, e.g. GET /api/orders/{number}?email=..., and return
-   an object with the same fields.
+   The order is looked up on the server by its number and email
+   (POST /track). After that, this browser session may download
+   the delivered files, add documents and change notifications.
 ============================================================= */
 (function ($) {
   'use strict';
@@ -16,7 +15,7 @@
     { key: 'checked', title: 'Files checked', text: 'We confirmed every page is readable and counted correctly.', icon: 'fa-list-check' },
     { key: 'translating', title: 'Translating', text: 'Your certified linguist is translating your document.', icon: 'fa-language' },
     { key: 'review', title: 'Second-linguist review', text: 'A second linguist is checking every name, date and number.', icon: 'fa-user-check' },
-    { key: 'delivered', title: 'Certified and delivered', text: 'Your signed PDF has been emailed to you.', icon: 'fa-file-circle-check' }
+    { key: 'delivered', title: 'Certified and delivered', text: 'Your translation is ready to download below.', icon: 'fa-file-circle-check' }
   ];
   var HOUR = 3600000;
 
@@ -24,42 +23,20 @@
     return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' +
       d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   }
+  function date(iso) { return iso ? new Date(iso) : null; }
   function storage(key, val) {
     try {
       if (val === undefined) return localStorage.getItem(key);
       localStorage.setItem(key, val);
     } catch (e) { return null; }
   }
-
-  /* ---------- demo look-up (replace with your API) ---------- */
-  function lookUp(number, email, fresh) {
-    var digits = number.replace(/\D/g, '');
-    if (/^000/.test(digits)) return null;                        // shows the "not found" state
-    var sum = digits.split('').reduce(function (s, d) { return s + +d; }, 0);
-    var stage = fresh ? 0 : (digits === '482913' ? 3 : sum % 5);
-    var placed = new Date(Date.now() - (fresh ? 0.05 : [0.4, 2, 7, 15, 30][stage]) * HOUR);
-    var pages = 1 + (sum % 3);
-    var langs = [['Spanish', 'English'], ['Bengali', 'English'], ['Arabic', 'English'], ['Chinese (Simplified)', 'English'], ['Portuguese', 'English']][sum % 5];
-    var stepTimes = [0, 0.3, 1.2, 14, 22].map(function (h) { return new Date(placed.getTime() + h * HOUR); });
-    return {
-      number: 'BT-' + digits,
-      email: email,
-      service: 'Certified translation',
-      from: langs[0], to: langs[1],
-      pages: pages,
-      speed: 'Standard, 24 hours',
-      placed: placed,
-      eta: new Date(placed.getTime() + 24 * HOUR),
-      stage: stage,
-      stepTimes: stepTimes,
-      linguist: ['Elena M.', 'Imran K.', 'Leila A.', 'Wei C.', 'Ana P.'][sum % 5],
-      files: [{ name: langs[0].split(' ')[0].toLowerCase() + '-birth-certificate.pdf', pages: pages }]
-    };
-  }
+  function escapeHtml(t) { return $('<div>').text(t == null ? '' : String(t)).html(); }
 
   $(function () {
     var $form = $('#trackForm');
     if (!$form.length) return;
+    var CFG = window.BUROK_TRACK || {};
+    var CSRF = $('meta[name="csrf-token"]').attr('content');
     var current = null, timer = null;
     var navH = function () { return ($('#mainNav').outerHeight() || 70); };
 
@@ -68,10 +45,17 @@
       $('#copyToast span').text(m); $('#copyToast').addClass('show');
       clearTimeout(toast.t); toast.t = setTimeout(function () { $('#copyToast').removeClass('show'); }, 2400);
     }
+    function alertBox(kind, html) {
+      $('#trackAlert').attr('class', 'auth-alert show ' + kind).html('<i class="fa-solid ' + (kind === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check') + '"></i><span>' + html + '</span>');
+    }
+    function post(url, data, opts) {
+      return $.ajax($.extend({ url: url, method: 'POST', data: data, dataType: 'json', headers: { 'X-CSRF-TOKEN': CSRF, Accept: 'application/json' } }, opts || {}));
+    }
 
     function countdown() {
-      if (!current || current.stage >= 4) { $('#rCountdown').text(''); return; }
-      var ms = current.eta - Date.now();
+      var eta = current && date(current.eta);
+      if (!current || current.stage === null || current.stage >= 4 || !eta) { $('#rCountdown').text(''); return; }
+      var ms = eta - Date.now();
       if (ms <= 0) { $('#rCountdown').text('Any minute now'); return; }
       var h = Math.floor(ms / HOUR), m = Math.floor((ms % HOUR) / 60000);
       $('#rCountdown').html('<strong>' + h + 'h ' + m + 'm</strong><small>left</small>');
@@ -79,56 +63,91 @@
 
     function render(o) {
       current = o;
-      var done = o.stage >= 4;
+      var stage = o.stage === null ? -1 : o.stage;
+      var done = o.stage === 4;
+      var times = o.step_times.map(date);
+
       $('#rNumber').text(o.number);
-      $('#rBadge').text(done ? 'Delivered' : (o.stage === 0 ? 'Received' : 'In progress')).toggleClass('is-done', done);
-      $('#rEtaLabel').text(done ? 'Delivered' : 'Estimated delivery');
-      $('#rEta').text(fmt(done ? o.stepTimes[4] : o.eta));
+      $('#rBadge').text(done ? 'Delivered' : (o.cancelled ? 'Cancelled' : (o.awaiting_payment || o.awaiting_transfer ? 'Awaiting payment' : (stage === 0 ? 'Received' : 'In progress')))).toggleClass('is-done', done);
+
+      if (o.cancelled) {
+        $('#rEtaLabel').text('Cancelled'); $('#rEta').text('Contact us if this is a mistake.');
+      } else if (o.awaiting_transfer) {
+        $('#rEtaLabel').text('Waiting for your bank transfer'); $('#rEta').text('Work starts when it arrives');
+      } else if (o.awaiting_payment) {
+        $('#rEtaLabel').text('Payment not finished'); $('#rEta').text('Complete the payment to start');
+      } else {
+        $('#rEtaLabel').text(done ? 'Delivered' : 'Estimated delivery');
+        var shown = done ? times[4] : date(o.eta);
+        $('#rEta').text(shown ? fmt(shown) : '');
+      }
       $('#rEtaBox').toggleClass('is-done', done);
-      $('#rBar').css('width', ((o.stage + (done ? 1 : 0.5)) / STEPS.length * 100) + '%');
+      $('#rBar').css('width', (stage < 0 ? 0 : (stage + (done ? 1 : 0.5)) / STEPS.length * 100) + '%');
 
       $('#rSteps').html(STEPS.map(function (s, i) {
-        var state = i < o.stage || done ? 'done' : (i === o.stage ? 'now' : 'next');
-        var when = state === 'done' ? fmt(o.stepTimes[i]) : (state === 'now' ? 'In progress' : '');
-        var extra = (s.key === 'translating' && state !== 'next') ? '<span class="step-extra"><i class="fa-regular fa-user"></i>Linguist: ' + o.linguist + '</span>' : '';
+        var state = stage < 0 ? 'next' : (i < stage || done ? 'done' : (i === stage ? 'now' : 'next'));
+        var when = state === 'done' && times[i] ? fmt(times[i]) : (state === 'now' ? 'In progress' : '');
+        var extra = (s.key === 'translating' && state !== 'next' && o.linguist) ? '<span class="step-extra"><i class="fa-regular fa-user"></i>Linguist: ' + escapeHtml(o.linguist) + '</span>' : '';
         return '<li class="tstep is-' + state + '"><span class="tstep-dot"><i class="fa-solid ' + (state === 'done' ? 'fa-check' : s.icon) + '"></i></span>' +
           '<div class="tstep-body"><div class="tstep-head"><strong>' + s.title + '</strong><time>' + when + '</time></div><p>' + s.text + '</p>' + extra + '</div></li>';
       }).join(''));
 
       var files = o.files.map(function (f) {
-        return '<li class="tfile"><span class="file-icon"><i class="fa-regular fa-file-pdf"></i></span><span class="file-meta"><strong></strong><small>Your original, ' + f.pages + (f.pages === 1 ? ' page' : ' pages') + '</small></span><span class="tfile-ok"><i class="fa-solid fa-check"></i>Uploaded</span></li>';
+        var pages = f.pages ? ', ' + f.pages + (f.pages === 1 ? ' page' : ' pages') : '';
+        return '<li class="tfile"><span class="file-icon"><i class="fa-regular fa-file-pdf"></i></span><span class="file-meta"><strong>' + escapeHtml(f.name) + '</strong><small>Your original' + pages + '</small></span><span class="tfile-ok"><i class="fa-solid fa-check"></i>Uploaded</span></li>';
       });
-      files.push('<li class="tfile' + (done ? '' : ' is-locked') + '"><span class="file-icon"><i class="fa-solid ' + (done ? 'fa-file-circle-check' : 'fa-lock') + '"></i></span><span class="file-meta"><strong>Certified translation (' + o.to + ')</strong><small>' + (done ? 'Signed PDF, ready to download' : 'Available when your order is delivered') + '</small></span></li>');
+      if (done && o.deliverables.length) {
+        o.deliverables.forEach(function (f) {
+          files.push('<li class="tfile"><span class="file-icon"><i class="fa-solid fa-file-circle-check"></i></span><span class="file-meta"><strong>' + escapeHtml(f.name) + '</strong><small>' + escapeHtml(f.kind) + ', ' + escapeHtml(f.size) + '</small></span>' +
+            '<a class="tfile-ok" href="' + escapeHtml(f.url) + '"><i class="fa-solid fa-download"></i>Download</a></li>');
+        });
+      } else {
+        files.push('<li class="tfile is-locked"><span class="file-icon"><i class="fa-solid fa-lock"></i></span><span class="file-meta"><strong>' + escapeHtml((o.service || 'Translation') + (o.to ? ' (' + o.to + ')' : '')) + '</strong><small>Available when your order is delivered</small></span></li>');
+      }
       $('#rFiles').html(files.join(''));
-      $('#rFiles .tfile').each(function (i) { if (o.files[i]) $(this).find('strong').text(o.files[i].name); });
-      $('#rDownload').prop('disabled', !done);
-      $('#rAddFiles').prop('hidden', o.stage > 1);
+      $('#rDownload').prop('disabled', !(done && o.deliverables.length));
+      $('#rAddFiles').prop('hidden', !o.can_add_files);
+      $('#rPay').prop('hidden', !(o.awaiting_payment && o.pay_gateway));
 
-      var rows = [['Service', o.service], ['Languages', o.from + ' to ' + o.to], ['Pages', o.pages], ['Delivery', o.speed], ['Placed', fmt(o.placed)], ['Email', o.email]];
+      var rows = [['Service', o.service], ['Languages', (o.from || '') + ' to ' + (o.to || '')], [o.service === 'Standard translation' ? 'Words' : 'Pages', o.quantity], ['Delivery', o.speed], ['Placed', o.placed ? fmt(date(o.placed)) : ''], ['Email', o.email]];
+      if (o.shipment) {
+        rows.push(['Printed copy', o.shipment.method + ', ' + o.shipment.status.toLowerCase() + (o.shipment.tracking_number ? ' (' + (o.shipment.courier ? o.shipment.courier + ' ' : '') + o.shipment.tracking_number + ')' : '')]);
+      }
       $('#rDetails').html(rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd></dd></div>'; }).join(''));
       $('#rDetails dd').each(function (i) { $(this).text(rows[i][1]); });
+      if (o.shipment && o.shipment.tracking_url && /^https:\/\//.test(o.shipment.tracking_url)) {
+        $('#rDetails dd').last().append(' ', $('<a>', { href: o.shipment.tracking_url, target: '_blank', rel: 'noopener', text: 'Track parcel' }));
+      }
+
+      $('#nEmail').prop('checked', !!o.notify_email);
+      $('#nSms').prop('checked', !!o.notify_sms);
+      $('#nMsg').removeClass('ok err').text('');
 
       countdown();
       clearInterval(timer); timer = setInterval(countdown, 30000);
       $('#trackResult').prop('hidden', false);
     }
 
-    function track(number, email, fresh, scroll) {
+    function show(o, scroll) {
+      storage('burokLastOrder', o.number);
+      render(o);
+      if (scroll) window.scrollTo({ top: $('#trackResult').offset().top - navH() - 12, behavior: 'smooth' });
+    }
+
+    function track(number, email) {
       $('#trackAlert').attr('class', 'auth-alert');
       var $btn = $('#trackBtn').prop('disabled', true).html('<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Looking up your order');
-      setTimeout(function () {
+      post($form.attr('action'), { order: number, email: email }).done(function (res) {
+        show(res.data || res, true);
+      }).fail(function (xhr) {
+        $('#trackResult').prop('hidden', true);
+        var msg = xhr.status === 429
+          ? 'Too many tries. Please wait a few minutes and try again.'
+          : 'We couldn\'t find an order with that number and email. Check both against your confirmation email, or <a href="/contact?topic=order">contact support</a>.';
+        alertBox('error', msg);
+      }).always(function () {
         $btn.prop('disabled', false).html('<i class="fa-solid fa-magnifying-glass"></i>Track order');
-        var o = lookUp(number, email, fresh);
-        if (!o) {
-          $('#trackResult').prop('hidden', true);
-          $('#trackAlert').attr('class', 'auth-alert show error')
-            .html('<i class="fa-solid fa-circle-exclamation"></i><span>We couldn\'t find an order with that number and email. Check both against your confirmation email, or <a href="contact.html?topic=order">contact support</a>.</span>');
-          return;
-        }
-        storage('burokLastOrder', o.number);
-        render(o);
-        if (scroll) window.scrollTo({ top: $('#trackResult').offset().top - navH() - 12, behavior: 'smooth' });
-      }, 700);
+      });
     }
 
     /* normalise "bt482913" to "BT-482913" as people type */
@@ -146,40 +165,71 @@
       var ok = setError($('#tOrder'), !ORDER_RE.test(n));
       ok = setError($('#tEmail'), !EMAIL_RE.test(m)) && ok;
       if (!ok) return;
-      track(n, m, false, true);
-    });
-
-    $('#trackDemo').on('click', function () {
-      $('#tOrder').val('BT-482913');
-      if (!$('#tEmail').val()) $('#tEmail').val('maria@example.com');
-      $form.trigger('submit');
+      track(n, m);
     });
 
     /* add files (only while the order hasn't started translation) */
     $('#rAddFiles').on('click', function () { $('#addFilesInput').trigger('click'); });
     $('#addFilesInput').on('change', function () {
       if (!this.files.length || !current) return;
-      $.each(this.files, function (_, f) { current.files.push({ name: f.name, pages: 1 }); });
-      render(current);
-      toast(this.files.length + (this.files.length === 1 ? ' file added. We\'ll confirm any price change by email.' : ' files added. We\'ll confirm any price change by email.'));
-      this.value = '';
+      var data = new FormData(), input = this;
+      $.each(this.files, function (_, f) { data.append('files[]', f); });
+      var $btn = $('#rAddFiles').prop('disabled', true);
+      post(current.urls.files, data, { processData: false, contentType: false }).done(function (res) {
+        render(res.order);
+        toast(res.message);
+      }).fail(function (xhr) {
+        var errors = (xhr.responseJSON && xhr.responseJSON.errors) || {};
+        var first = Object.keys(errors)[0];
+        toast(first ? errors[first][0] : 'The files could not be added. Please try again.');
+      }).always(function () {
+        $btn.prop('disabled', false);
+        input.value = '';
+      });
     });
 
     $('#rDownload').on('click', function () {
-      // Replace with the signed download URL from your server.
+      if (!current || !current.deliverables.length) return;
+      var file = current.deliverables[0];
       toast('Your download is starting');
+      window.location.assign(file.url);
+    });
+
+    $('#rPay').on('click', function () {
+      if (!current) return;
+      var $btn = $(this).prop('disabled', true);
+      post(current.urls.pay, {}).done(function (res) {
+        if (res.redirect_url) { window.location.assign(res.redirect_url); return; }
+        render(res.order);
+        var b = res.bank || {}, rows = ['Send <strong>' + escapeHtml(b.amount || '') + '</strong> by bank transfer with the reference <strong>' + escapeHtml(b.reference || current.number) + '</strong>.'];
+        [['account_name', 'Account name'], ['bank_name', 'Bank'], ['account_number', 'Account number'], ['routing_number', 'Routing number'], ['iban', 'IBAN'], ['swift', 'SWIFT / BIC'], ['notes', '']].forEach(function (k) {
+          if (b[k[0]]) rows.push((k[1] ? k[1] + ': ' : '') + escapeHtml(b[k[0]]));
+        });
+        rows.push('Work starts when the transfer arrives.');
+        alertBox('success', rows.join('<br>'));
+        window.scrollTo({ top: $('#trackAlert').offset().top - navH() - 12, behavior: 'smooth' });
+      }).fail(function (xhr) {
+        toast((xhr.responseJSON && xhr.responseJSON.message) || 'The payment could not start. Please try again.');
+      }).always(function () { $btn.prop('disabled', false); });
     });
 
     $('#nEmail, #nSms').on('change', function () {
-      $('#nMsg').addClass('ok').text('Update settings saved.');
+      if (!current) return;
+      post(current.urls.notifications, { email: $('#nEmail').is(':checked') ? 1 : 0, sms: $('#nSms').is(':checked') ? 1 : 0 }).done(function (res) {
+        current.notify_email = res.notify_email; current.notify_sms = res.notify_sms;
+        $('#nSms').prop('checked', !!res.notify_sms);
+        $('#nMsg').removeClass('err').addClass('ok').text(res.message);
+      }).fail(function () {
+        $('#nMsg').removeClass('ok').addClass('err').text('Could not save. Please try again.');
+      });
     });
 
-    /* from the order confirmation: track.html?order=BT-123456&email=...&new=1 */
-    var p = new URLSearchParams(window.location.search);
-    if (p.get('order')) {
-      $('#tOrder').val(p.get('order')); $('#tEmail').val(p.get('email') || '');
-      if (ORDER_RE.test(p.get('order')) && EMAIL_RE.test(p.get('email') || '')) track(p.get('order'), p.get('email'), p.get('new') === '1', true);
-    } else if (storage('burokLastOrder')) {
+    /* opened from the confirmation or the payment page */
+    if (CFG.flash) alertBox('success', escapeHtml(CFG.flash));
+    if (CFG.flashError) alertBox('error', escapeHtml(CFG.flashError));
+    if (CFG.initial) {
+      show(CFG.initial, true);
+    } else if (!$('#tOrder').val() && storage('burokLastOrder')) {
       $('#tOrder').val(storage('burokLastOrder'));
     }
   });

@@ -131,15 +131,14 @@ class OrderService
     // ------------------------------------------------------------------ placing an order (public form)
 
     /**
-     * Price the order on the server, save it with its documents, and start the payment.
+     * Price the order on the server and save it with its documents (awaiting payment).
      *
      * @param  array<string, mixed>  $data  validated PlaceOrderRequest data
-     * @param  list<array{file: UploadedFile, pages: int}>  $documents
-     * @return array{order: Order, payment: \App\Models\Payment}
+     * @param  list<array{file: UploadedFile, pages: ?int}>  $documents
      *
-     * @throws ValidationException|\App\Services\Payments\PaymentException
+     * @throws ValidationException
      */
-    public function place(array $data, array $documents, PaymentGateway $gateway, ?User $user): array
+    public function place(array $data, array $documents, PaymentGateway $gateway, ?User $user): Order
     {
         $service = ServiceType::from($data['service']);
         $pages = array_sum(array_column($documents, 'pages'));
@@ -163,7 +162,7 @@ class OrderService
         // Read each document before saving anything: the analyzer's count is kept for the team to check.
         $counts = array_map(fn (array $doc): array => $this->count($doc['file']) + ['pages' => $doc['pages']], $documents);
 
-        $order = DB::transaction(function () use ($data, $documents, $counts, $service, $input, $price, $gateway, $user): Order {
+        return DB::transaction(function () use ($data, $documents, $counts, $service, $input, $price, $gateway, $user): Order {
             $order = new Order([
                 'user_id' => $user?->id,
                 'customer_name' => $data['full_name'],
@@ -209,9 +208,23 @@ class OrderService
 
             return $order;
         });
+    }
 
-        // Outside the transaction: the gateway call can be slow, and a failure keeps the order for a retry.
-        return ['order' => $order, 'payment' => $this->payments->start($order, $gateway)];
+    /**
+     * Start paying a new order (outside any transaction: the gateway call can be slow).
+     * If the gateway refuses, nothing was charged: the order is closed so the customer can simply try again.
+     *
+     * @throws \App\Services\Payments\PaymentException
+     */
+    public function startPayment(Order $order, PaymentGateway $gateway): \App\Models\Payment
+    {
+        try {
+            return $this->payments->start($order, $gateway);
+        } catch (\App\Services\Payments\PaymentException $e) {
+            $this->status->move($order, OrderStatus::Cancelled, [OrderStatus::PendingPayment], null, ['cancel_reason' => 'Payment could not start: '.mb_substr($e->getMessage(), 0, 400)]);
+
+            throw $e;
+        }
     }
 
     /** @return array{analyzed_pages: ?int, words: ?int} */
@@ -250,6 +263,23 @@ class OrderService
         ])->save();
 
         return $shipment;
+    }
+
+    /**
+     * Pay an order still awaiting payment (a cancelled or failed checkout, or a quote). An open payment
+     * for the same method is reused.
+     *
+     * @throws ValidationException|\App\Services\Payments\PaymentException
+     */
+    public function retryPayment(Order $order, PaymentGateway $gateway): \App\Models\Payment
+    {
+        if ($order->status !== OrderStatus::PendingPayment || $order->isPaid()) {
+            throw ValidationException::withMessages(['payment' => 'This order is already paid.']);
+        }
+
+        $order->forceFill(['payment_gateway' => $gateway])->save();
+
+        return $this->payments->start($order, $gateway);
     }
 
     // ------------------------------------------------------------------ admin actions

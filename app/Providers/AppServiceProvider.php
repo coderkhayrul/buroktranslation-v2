@@ -77,6 +77,18 @@ class AppServiceProvider extends ServiceProvider
         // Linguist applications: a person applies once; this stops floods of uploads.
         RateLimiter::for('linguist-applications', fn (Request $request): Limit => Limit::perHour(5)->by('apply|'.$request->ip()));
 
+        // Placing orders and accepting quotes: uploads and a payment start each time.
+        RateLimiter::for('orders', fn (Request $request): Limit => Limit::perHour(15)->by('orders|'.$request->ip()));
+
+        // Order lookup on the tracking page: an order number + email pair can't be guessed in bulk.
+        RateLimiter::for('order-tracking', fn (Request $request): array => [
+            Limit::perMinute(10)->by('track|'.$request->ip()),
+            Limit::perHour(60)->by('track-hour|'.$request->ip()),
+        ]);
+
+        // Changes from the tracking page (add files, notification choices).
+        RateLimiter::for('order-tracking-actions', fn (Request $request): Limit => Limit::perMinute(20)->by('track-act|'.$request->ip()));
+
         // "Send test email / SMS" in System -> Settings.
         RateLimiter::for('settings-test', fn (Request $request): Limit => Limit::perMinute(5)->by('settings-test|'.($request->user('admin')?->getAuthIdentifier() ?? $request->ip())));
 

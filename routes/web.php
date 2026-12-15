@@ -10,6 +10,9 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\DocumentAnalyzerController;
+use App\Http\Controllers\Frontend\OrderController;
+use App\Http\Controllers\Frontend\QuoteViewController;
+use App\Http\Controllers\Frontend\TrackController;
 use App\Http\Controllers\Frontend\TranslatorController;
 use App\Http\Controllers\PaymentReturnController;
 use App\Http\Controllers\PaymentWebhookController;
@@ -23,6 +26,20 @@ Route::get('/', function () {
 // Become a translator: the page and its application form (multipart AJAX; send the X-CSRF-TOKEN header).
 Route::get('/translator', [TranslatorController::class, 'show'])->name('translator');
 Route::post('/translator/apply', [TranslatorController::class, 'apply'])->middleware('throttle:linguist-applications')->name('translator.apply');
+
+// Order form, private quote links and the tracking page.
+Route::get('/order', [OrderController::class, 'show'])->name('order');
+Route::post('/order', [OrderController::class, 'store'])->middleware('throttle:orders')->name('order.store');
+Route::get('/quotes/{token}', [QuoteViewController::class, 'show'])->where('token', '[A-Za-z0-9]{48}')->middleware('throttle:60,1')->name('quotes.view');
+Route::post('/quotes/{token}', [QuoteViewController::class, 'accept'])->where('token', '[A-Za-z0-9]{48}')->middleware('throttle:orders')->name('quotes.accept');
+Route::get('/track', [TrackController::class, 'show'])->name('track');
+Route::post('/track', [TrackController::class, 'lookup'])->middleware('throttle:order-tracking')->name('track.lookup');
+Route::middleware('throttle:order-tracking-actions')->group(function (): void {
+    Route::post('/track/{order}/files', [TrackController::class, 'addFiles'])->name('track.files');
+    Route::post('/track/{order}/notifications', [TrackController::class, 'notifications'])->name('track.notifications');
+    Route::post('/track/{order}/pay', [TrackController::class, 'pay'])->name('track.pay');
+    Route::get('/track/{order}/files/{file}', [TrackController::class, 'download'])->name('track.download');
+});
 
 // Live price check for the quote calculator and order form (JSON; send the X-CSRF-TOKEN header).
 Route::post('/quote', QuoteController::class)->middleware('throttle:quote')->name('quote.calculate');
