@@ -98,6 +98,8 @@ return [
             'meta_description' => 'Burok Translation provides certified and professional document translation in 70+ languages. Accepted by USCIS, universities and courts. Delivered in as little as 24 hours.',
             'og_image' => null,
             'robots' => 'index, follow',
+            // robots.txt body (empty: block /admin, /account, /linguist). A Sitemap line is added when missing.
+            'robots_txt' => null,
         ],
 
         // Payment gateways: each has its own on/off switch, a sandbox/live mode and

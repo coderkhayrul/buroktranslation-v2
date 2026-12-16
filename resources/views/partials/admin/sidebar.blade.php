@@ -86,19 +86,24 @@
     </ul>
     @endcanany
 
+    @can('content.manage')
     <p class="sb-label">Content</p>
     <ul class="sb-menu list-unstyled">
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-file"></i><span>Pages</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-newspaper"></i><span>Blog</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-circle-question"></i><span>FAQ</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-photo-film"></i><span>Media library</span></a></li>
+      <li><a href="{{ route('admin.pages.index') }}" class="sb-link @if (request()->routeIs('admin.pages.*')) active @endif" @if (request()->routeIs('admin.pages.*')) aria-current="page" @endif><i class="fa-solid fa-file"></i><span>Pages</span></a></li>
+      <li><a href="{{ route('admin.blog.index') }}" class="sb-link @if (request()->routeIs('admin.blog.*', 'admin.blog-categories.*')) active @endif" @if (request()->routeIs('admin.blog.*', 'admin.blog-categories.*')) aria-current="page" @endif><i class="fa-solid fa-newspaper"></i><span>Blog</span></a></li>
+      <li><a href="{{ route('admin.faqs.index') }}" class="sb-link @if (request()->routeIs('admin.faqs.*', 'admin.faq-categories.*')) active @endif" @if (request()->routeIs('admin.faqs.*', 'admin.faq-categories.*')) aria-current="page" @endif><i class="fa-solid fa-circle-question"></i><span>FAQ</span></a></li>
+      <li><a href="{{ route('admin.media.index') }}" class="sb-link @if (request()->routeIs('admin.media.*')) active @endif" @if (request()->routeIs('admin.media.*')) aria-current="page" @endif><i class="fa-solid fa-photo-film"></i><span>Media library</span></a></li>
+      <li><a href="{{ route('admin.seo.edit') }}" class="sb-link @if (request()->routeIs('admin.seo.*')) active @endif" @if (request()->routeIs('admin.seo.*')) aria-current="page" @endif><i class="fa-solid fa-sitemap"></i><span>SEO</span></a></li>
     </ul>
+    @endcan
 
+    @can('support.view')
     <p class="sb-label">Support</p>
     <ul class="sb-menu list-unstyled">
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-headset"></i><span>Tickets</span><span class="sb-badge">6</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-envelope"></i><span>Messages</span></a></li>
+      <li><a href="{{ route('admin.tickets.index') }}" class="sb-link @if (request()->routeIs('admin.tickets.*')) active @endif" @if (request()->routeIs('admin.tickets.*')) aria-current="page" @endif><i class="fa-solid fa-headset"></i><span>Tickets</span>@if ($openTickets > 0)<span class="sb-badge" title="Open tickets">{{ $openTickets }}</span>@endif</a></li>
+      <li><a href="{{ route('admin.messages.index') }}" class="sb-link @if (request()->routeIs('admin.messages.*')) active @endif" @if (request()->routeIs('admin.messages.*')) aria-current="page" @endif><i class="fa-solid fa-envelope"></i><span>Messages</span>@if ($newMessages > 0)<span class="sb-badge warn" title="New messages">{{ $newMessages }}</span>@endif</a></li>
     </ul>
+    @endcan
 
     <p class="sb-label">System</p>
     <ul class="sb-menu list-unstyled">

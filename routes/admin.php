@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\Auth\ForgotPasswordController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Admin\Catalog;
+use App\Http\Controllers\Admin\Content;
 use App\Http\Controllers\Admin\Finance;
 use App\Http\Controllers\Admin\Linguists;
 use App\Http\Controllers\Admin\Customers;
@@ -17,6 +18,7 @@ use App\Http\Controllers\Admin\Reviews;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\Settings;
+use App\Http\Controllers\Admin\Support;
 use App\Models\Role;
 use Illuminate\Support\Facades\Route;
 
@@ -61,6 +63,33 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             Route::resource('languages', Catalog\LanguageController::class)->except('show');
             Route::resource('document-types', Catalog\DocumentTypeController::class)->except('show');
         });
+
+        // CMS: media library, pages / use cases / industries, blog, FAQ and SEO (content.manage; policies check it too).
+        Route::middleware('admin.permission:'.P::ContentManage->value)->group(function (): void {
+            Route::resource('media', Content\MediaController::class)->except(['create', 'show']);
+            Route::resource('pages', Content\CmsPageController::class)->except('show');
+            Route::resource('blog', Content\BlogPostController::class)->except('show')->parameters(['blog' => 'post']);
+            Route::resource('blog-categories', Content\BlogCategoryController::class)->except(['create', 'show'])->parameters(['blog-categories' => 'category']);
+            Route::resource('faqs', Content\FaqController::class)->except('show');
+            Route::resource('faq-categories', Content\FaqCategoryController::class)->except(['create', 'show'])->parameters(['faq-categories' => 'faqCategory']);
+            Route::get('seo', [Content\SeoController::class, 'edit'])->name('seo.edit');
+            Route::put('seo', [Content\SeoController::class, 'update'])->name('seo.update');
+        });
+
+        // Support: tickets and contact-form messages (policies check support.view / support.manage).
+        Route::get('tickets', [Support\TicketController::class, 'index'])->name('tickets.index');
+        Route::get('tickets/create', [Support\TicketController::class, 'create'])->name('tickets.create');
+        Route::post('tickets', [Support\TicketController::class, 'store'])->middleware('throttle:30,1')->name('tickets.store');
+        Route::get('tickets/{ticket}', [Support\TicketController::class, 'show'])->name('tickets.show');
+        Route::post('tickets/{ticket}/reply', [Support\TicketController::class, 'reply'])->middleware('throttle:60,1')->name('tickets.reply');
+        Route::patch('tickets/{ticket}', [Support\TicketController::class, 'update'])->name('tickets.update');
+
+        Route::get('messages', [Support\ContactMessageController::class, 'index'])->name('messages.index');
+        Route::get('messages/{message}', [Support\ContactMessageController::class, 'show'])->whereNumber('message')->name('messages.show');
+        Route::post('messages/{message}/reply', [Support\ContactMessageController::class, 'reply'])->whereNumber('message')->middleware('throttle:60,1')->name('messages.reply');
+        Route::post('messages/{message}/archive', [Support\ContactMessageController::class, 'archive'])->whereNumber('message')->name('messages.archive');
+        Route::post('messages/{message}/convert', [Support\ContactMessageController::class, 'convert'])->whereNumber('message')->name('messages.convert');
+        Route::delete('messages/{message}', [Support\ContactMessageController::class, 'destroy'])->whereNumber('message')->name('messages.destroy');
 
         // Linguists. Each action checks its own policy (linguists.view / .manage / .payouts, orders.view / .manage).
         // Orders, quotes and shipping (each controller checks the policy)

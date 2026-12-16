@@ -36,7 +36,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'permissions' => [
                     P::DashboardView, P::OrdersView, P::OrdersManage, P::PaymentsView, P::PaymentsRefund, P::PaymentsManage, P::PromoCodesManage,
                     P::CustomersView, P::CustomersManage, P::LinguistsView, P::LinguistsManage, P::LinguistPayoutsManage,
-                    P::ContentManage, P::AdminsView, P::ActivityLogsView,
+                    P::ContentManage, P::SupportView, P::SupportManage, P::AdminsView, P::ActivityLogsView,
                 ],
             ],
             Role::SUPPORT_REVIEWER => [
@@ -44,7 +44,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'description' => 'Answers customers and reviews orders. Read-only for finance.',
                 'permissions' => [
                     P::DashboardView, P::OrdersView, P::OrdersManage, P::PaymentsView,
-                    P::CustomersView, P::LinguistsView,
+                    P::CustomersView, P::LinguistsView, P::SupportView, P::SupportManage,
                 ],
             ],
         ];

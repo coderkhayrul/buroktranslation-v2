@@ -30,6 +30,9 @@ enum AdminPermission: string
     case ContentManage = 'content.manage';
     case SettingsManage = 'settings.manage';
 
+    case SupportView = 'support.view';
+    case SupportManage = 'support.manage';
+
     case AdminsView = 'admins.view';
     case AdminsManage = 'admins.manage';
     case RolesManage = 'roles.manage';
@@ -52,6 +55,8 @@ enum AdminPermission: string
             self::LinguistPayoutsManage => 'Record linguist payouts',
             self::ContentManage => 'Edit pages, blog and FAQ',
             self::SettingsManage => 'Change site settings',
+            self::SupportView => 'View tickets and messages',
+            self::SupportManage => 'Reply to tickets and messages',
             self::AdminsView => 'View admins',
             self::AdminsManage => 'Create, edit and remove admins',
             self::RolesManage => 'Manage roles and permissions',
@@ -68,6 +73,7 @@ enum AdminPermission: string
             self::CustomersView, self::CustomersManage => 'Customers',
             self::LinguistsView, self::LinguistsManage, self::LinguistPayoutsManage => 'Linguists',
             self::ContentManage, self::SettingsManage => 'Content and settings',
+            self::SupportView, self::SupportManage => 'Support',
             self::AdminsView, self::AdminsManage, self::RolesManage, self::ActivityLogsView => 'System',
         };
     }

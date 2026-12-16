@@ -11,8 +11,10 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\DocumentAnalyzerController;
+use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\OrderController;
 use App\Http\Controllers\Frontend\QuoteViewController;
+use App\Http\Controllers\Frontend\SeoController;
 use App\Http\Controllers\Frontend\TrackController;
 use App\Http\Controllers\Frontend\TranslatorController;
 use App\Http\Controllers\PaymentReturnController;
@@ -23,6 +25,13 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
+
+// SEO: generated sitemap and admin-controlled robots.txt (Content -> SEO).
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+
+// Contact form (JSON for AJAX; send the X-CSRF-TOKEN header).
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact')->name('contact.store');
 
 // Become a translator: the page and its application form (multipart AJAX; send the X-CSRF-TOKEN header).
 Route::get('/translator', [TranslatorController::class, 'show'])->name('translator');

@@ -92,6 +92,12 @@ class AppServiceProvider extends ServiceProvider
         // "Send test email / SMS" in System -> Settings.
         RateLimiter::for('settings-test', fn (Request $request): Limit => Limit::perMinute(5)->by('settings-test|'.($request->user('admin')?->getAuthIdentifier() ?? $request->ip())));
 
+        // Website contact form: a few messages an hour per visitor.
+        RateLimiter::for('contact', fn (Request $request): array => [
+            Limit::perMinute(3)->by('contact|'.$request->ip()),
+            Limit::perHour(10)->by('contact-hour|'.$request->ip()),
+        ]);
+
         RateLimiter::for('auth-actions', fn (Request $request): Limit => Limit::perMinute(6)->by('auth-actions|'.($request->user()?->getAuthIdentifier() ?? $request->ip())));
     }
 
@@ -108,6 +114,12 @@ class AppServiceProvider extends ServiceProvider
                 : 0);
             $view->with('pendingApplications', $admin?->can(\App\Enums\AdminPermission::LinguistsView->value)
                 ? app(\App\Services\Linguist\LinguistApplicationService::class)->pendingCount()
+                : 0);
+            $view->with('openTickets', $admin?->can(\App\Enums\AdminPermission::SupportView->value)
+                ? app(\App\Services\Support\TicketService::class)->openCount()
+                : 0);
+            $view->with('newMessages', $admin?->can(\App\Enums\AdminPermission::SupportView->value)
+                ? app(\App\Services\Support\ContactMessageService::class)->newCount()
                 : 0);
             $view->with('orderCounts', $admin?->can(\App\Enums\AdminPermission::OrdersView->value)
                 ? app(\App\Services\Orders\OrderService::class)->sidebarCounts()
