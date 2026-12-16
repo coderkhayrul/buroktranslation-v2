@@ -117,6 +117,8 @@ class AppServiceProvider extends ServiceProvider
             $feed = $admin ? app(\App\Services\Admin\AdminNotificationService::class)->feed($admin) : ['unread' => 0, 'items' => collect()];
             $view->with('notifUnread', $feed['unread']);
             $view->with('notifItems', \App\Http\Resources\AdminNotificationResource::collection($feed['items'])->resolve(request()));
+            // Topbar "Create" menu: only the create pages this admin may open.
+            $view->with('createGroups', app(\App\Services\Admin\AdminCreateMenuService::class)->groupsFor($admin));
         });
 
         View::composer('partials.admin.sidebar', function (\Illuminate\View\View $view): void {

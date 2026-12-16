@@ -10,17 +10,20 @@
   <div class="tb-actions">
     <button type="button" class="tb-btn d-md-none" data-bs-toggle="modal" data-bs-target="#cmdPalette" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
 
+    {{-- Create menu: App\Services\Admin\AdminCreateMenuService (only pages this admin may open; hidden when there are none). --}}
+    @if ($createGroups !== [])
     <div class="dropdown">
-      <button type="button" class="btn btn-brand btn-sm tb-create" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline">Create</span></button>
-      <ul class="dropdown-menu dropdown-menu-end ad-menu">
-        <li><a class="dropdown-item" href="#"><i class="fa-solid fa-cart-plus"></i>New order</a></li>
-        <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user-plus"></i>New customer</a></li>
-        <li><a class="dropdown-item" href="#"><i class="fa-solid fa-file-invoice-dollar"></i>New invoice</a></li>
-        <li><a class="dropdown-item" href="#"><i class="fa-solid fa-ticket"></i>New promo code</a></li>
-        <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item" href="#"><i class="fa-solid fa-pen-nib"></i>Write a blog post</a></li>
+      <button type="button" class="btn btn-brand btn-sm tb-create" id="createToggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Create"><i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline">Create</span></button>
+      <ul class="dropdown-menu dropdown-menu-end ad-menu" aria-labelledby="createToggle">
+        @foreach ($createGroups as $group => $items)
+          @unless ($loop->first)<li><hr class="dropdown-divider"></li>@endunless
+          @foreach ($items as $item)
+          <li><a class="dropdown-item" href="{{ $item['url'] }}" data-create="{{ $item['route'] }}"><i class="fa-solid {{ $item['icon'] }}"></i>{{ $item['label'] }}</a></li>
+          @endforeach
+        @endforeach
       </ul>
     </div>
+    @endif
 
     <button type="button" class="tb-btn" id="themeToggle" aria-label="Switch to dark mode" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Dark mode"><i class="fa-solid fa-moon"></i></button>
     <button type="button" class="tb-btn d-none d-lg-inline-grid" id="fullscreenToggle" aria-label="Full screen" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Full screen"><i class="fa-solid fa-expand"></i></button>
