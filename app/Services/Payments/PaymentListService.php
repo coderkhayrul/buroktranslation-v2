@@ -21,7 +21,7 @@ class PaymentListService
     public function payments(array $filters, int $perPage = 25): LengthAwarePaginator
     {
         return Payment::query()
-            ->with('order:id,number,customer_name,customer_email')
+            ->with(['order:id,number,customer_name,customer_email', 'invoice:id,number,billed_to'])
             ->when($filters['q'], fn (Builder $query, string $q) => $this->search($query, $q))
             ->when(PaymentStatus::tryFrom((string) $filters['status']), fn (Builder $query, PaymentStatus $status) => $query->where('status', $status->value))
             ->when($filters['gateway'], fn (Builder $query, string $gateway) => $query->where('gateway', $gateway))
@@ -77,7 +77,8 @@ class PaymentListService
             ->where('uuid', $q)
             ->orWhere('gateway_reference', 'like', $like)
             ->orWhere('gateway_payment_id', $q)
-            ->orWhereHas('order', fn (Builder $order) => $this->searchOrder($order, $q)));
+            ->orWhereHas('order', fn (Builder $order) => $this->searchOrder($order, $q))
+            ->orWhereHas('invoice', fn (Builder $invoice) => $invoice->where('number', 'like', $like)));
     }
 
     private function searchOrder(Builder $order, string $q): void

@@ -24,7 +24,8 @@ class LoginController extends Controller
 
     public function store(LoginRequest $request): RedirectResponse
     {
-        $this->auth->attempt('web', $request->credentials(), $request->remember(), $request);
+        $this->auth->attempt('web', $request->credentials(), $request->remember(), $request,
+            fn (\App\Models\User $user): ?string => $user->isSuspended() ? __(\App\Http\Middleware\EnsureCustomerIsActive::MESSAGE) : null);
 
         return redirect()->intended(route('account.dashboard'));
     }

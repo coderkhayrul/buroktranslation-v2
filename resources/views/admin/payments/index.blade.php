@@ -62,8 +62,9 @@
         <tbody>
           @foreach ($payments as $payment)
           <tr>
-            <td class="cell-main"><a href="{{ route('admin.payments.show', $payment) }}" class="o-id">{{ $payment->order->number }}</a></td>
-            <td><span class="o-cust"><span class="o-av" aria-hidden="true">{{ \Illuminate\Support\Str::of($payment->order->customer_name)->explode(' ')->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode('') }}</span><span><strong>{{ $payment->order->customer_name }}</strong><small>{{ $payment->order->customer_email }}</small></span></span></td>
+            @php $payer = $payment->order ? [$payment->order->customer_name, $payment->order->customer_email] : [$payment->invoice?->billed_to['company'] ?? $payment->invoice?->billed_to['name'], $payment->invoice?->billed_to['email']]; @endphp
+            <td class="cell-main"><a href="{{ route('admin.payments.show', $payment) }}" class="o-id">{{ $payment->reference() }}</a></td>
+            <td><span class="o-cust"><span class="o-av" aria-hidden="true">{{ \Illuminate\Support\Str::of((string) $payer[0])->explode(' ')->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode('') }}</span><span><strong>{{ $payer[0] }}</strong><small>{{ $payer[1] }}</small></span></span></td>
             <td class="cell-inline"><span class="muted"><i class="{{ str_starts_with($payment->gateway->icon(), 'fa-brands') ? $payment->gateway->icon() : 'fa-solid '.$payment->gateway->icon() }} me-1"></i>{{ $payment->gateway->label() }}@if ($payment->mode === \App\Enums\GatewayMode::Sandbox)<span class="system-chip ms-1">Test</span>@endif</span></td>
             <td class="num">
               <strong>{{ $money($payment->amount_cents) }}</strong>
@@ -71,7 +72,7 @@
             </td>
             <td class="cell-inline"><span class="status {{ $payment->status->badge() }}"><i class="fa-solid {{ $payment->status->icon() }}"></i>{{ $payment->status->label() }}</span></td>
             <td class="cell-inline"><span class="muted" title="{{ $payment->created_at->timezone($tz)->format('M j, Y g:i A') }}">{{ $payment->created_at->timezone($tz)->format('M j, Y') }}</span></td>
-            <td class="col-act"><a href="{{ route('admin.payments.show', $payment) }}" class="row-menu" aria-label="Open payment for {{ $payment->order->number }}"><i class="fa-solid fa-chevron-right"></i></a></td>
+            <td class="col-act"><a href="{{ route('admin.payments.show', $payment) }}" class="row-menu" aria-label="Open payment for {{ $payment->reference() }}"><i class="fa-solid fa-chevron-right"></i></a></td>
           </tr>
           @endforeach
         </tbody>

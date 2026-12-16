@@ -11,7 +11,9 @@ use App\Http\Controllers\Admin\Auth\ResetPasswordController;
 use App\Http\Controllers\Admin\Catalog;
 use App\Http\Controllers\Admin\Finance;
 use App\Http\Controllers\Admin\Linguists;
+use App\Http\Controllers\Admin\Customers;
 use App\Http\Controllers\Admin\Orders;
+use App\Http\Controllers\Admin\Reviews;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\Settings;
@@ -89,6 +91,24 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('shipping', [Orders\ShipmentController::class, 'index'])->name('shipping.index');
         Route::get('shipping/{shipment}', [Orders\ShipmentController::class, 'edit'])->whereNumber('shipment')->name('shipping.edit');
         Route::put('shipping/{shipment}', [Orders\ShipmentController::class, 'update'])->whereNumber('shipment')->name('shipping.update');
+
+        // Customers, business accounts and reviews (policies check customers.view / customers.manage).
+        Route::get('customers', [Customers\CustomerController::class, 'index'])->name('customers.index');
+        Route::get('customers/{customer}', [Customers\CustomerController::class, 'show'])->whereNumber('customer')->name('customers.show');
+        Route::patch('customers/{customer}/status', [Customers\CustomerController::class, 'status'])->whereNumber('customer')->name('customers.status');
+
+        Route::get('business-accounts', [Customers\BusinessAccountController::class, 'index'])->name('business-accounts.index');
+        Route::get('business-accounts/create', [Customers\BusinessAccountController::class, 'create'])->name('business-accounts.create');
+        Route::post('business-accounts', [Customers\BusinessAccountController::class, 'store'])->name('business-accounts.store');
+        Route::get('business-accounts/{businessAccount}', [Customers\BusinessAccountController::class, 'show'])->whereNumber('businessAccount')->name('business-accounts.show');
+        Route::get('business-accounts/{businessAccount}/edit', [Customers\BusinessAccountController::class, 'edit'])->whereNumber('businessAccount')->name('business-accounts.edit');
+        Route::put('business-accounts/{businessAccount}', [Customers\BusinessAccountController::class, 'update'])->whereNumber('businessAccount')->name('business-accounts.update');
+        Route::delete('business-accounts/{businessAccount}/members/{member}', [Customers\BusinessAccountController::class, 'removeMember'])->whereNumber(['businessAccount', 'member'])->name('business-accounts.members.destroy');
+
+        Route::get('reviews', [Reviews\ReviewController::class, 'index'])->name('reviews.index');
+        Route::get('reviews/{review}', [Reviews\ReviewController::class, 'show'])->whereNumber('review')->name('reviews.show');
+        Route::post('reviews/{review}/moderate', [Reviews\ReviewController::class, 'moderate'])->whereNumber('review')->name('reviews.moderate');
+        Route::post('reviews/{review}/reply', [Reviews\ReviewController::class, 'reply'])->whereNumber('review')->name('reviews.reply');
 
         Route::get('linguists', [Linguists\LinguistController::class, 'index'])->name('linguists.index');
         Route::get('linguists/{linguist}', [Linguists\LinguistController::class, 'show'])->whereNumber('linguist')->name('linguists.show');

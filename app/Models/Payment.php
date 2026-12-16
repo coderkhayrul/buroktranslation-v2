@@ -21,6 +21,7 @@ class Payment extends Model
 
     protected $fillable = [
         'order_id',
+        'invoice_id',
         'gateway',
         'mode',
         'status',
@@ -65,6 +66,18 @@ class Payment extends Model
         return $this->belongsTo(Order::class);
     }
 
+    /** @return BelongsTo<Invoice, $this> a monthly invoice paid online (then order_id is empty) */
+    public function invoice(): BelongsTo
+    {
+        return $this->belongsTo(Invoice::class);
+    }
+
+    /** What was paid for: the order number, or the invoice number. */
+    public function reference(): string
+    {
+        return $this->order?->number ?? (string) $this->invoice?->number;
+    }
+
     /** @return HasMany<Refund, $this> */
     public function refunds(): HasMany
     {
@@ -79,6 +92,7 @@ class Payment extends Model
 
     public function isRefundable(): bool
     {
-        return $this->status === PaymentStatus::Succeeded && $this->amount_cents > $this->refunded_cents;
+        // Invoice payments cover several orders: refund those by bank, outside the per-order refund flow.
+        return $this->order_id !== null && $this->status === PaymentStatus::Succeeded && $this->amount_cents > $this->refunded_cents;
     }
 }

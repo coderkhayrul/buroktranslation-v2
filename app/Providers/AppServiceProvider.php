@@ -100,6 +100,9 @@ class AppServiceProvider extends ServiceProvider
     {
         View::composer('partials.admin.sidebar', function (\Illuminate\View\View $view): void {
             $admin = auth('admin')->user();
+            $view->with('pendingReviews', $admin?->can(\App\Enums\AdminPermission::CustomersView->value)
+                ? \App\Models\Review::query()->where('status', \App\Enums\ReviewStatus::Pending->value)->count()
+                : 0);
             $view->with('openRefunds', $admin?->can(\App\Enums\AdminPermission::PaymentsView->value)
                 ? app(\App\Services\Payments\PaymentListService::class)->openRefundRequests()
                 : 0);

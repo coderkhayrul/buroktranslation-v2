@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Payment for '.$payment->order->number)
+@section('title', 'Payment for '.$payment->reference())
 
 @php
     $money = fn (int $cents): string => \App\Services\Pricing\Money::display($cents);
@@ -11,9 +11,9 @@
 
 @section('content')
   @include('admin.partials.page-head', [
-      'title' => 'Payment for '.$order->number,
+      'title' => 'Payment for '.$payment->reference(),
       'sub' => $payment->gateway->label().' · '.$money($payment->amount_cents),
-      'crumbs' => ['Payments' => route('admin.payments.index'), $order->number => null],
+      'crumbs' => ['Payments' => route('admin.payments.index'), $payment->reference() => null],
   ])
 
   <div class="row g-3">
@@ -64,6 +64,20 @@
     </div>
 
     <div class="col-lg-5">
+      @if ($order === null && $payment->invoice)
+      @php $invoice = $payment->invoice; @endphp
+      <section class="ad-card h-auto" aria-labelledby="payInvoice">
+        <div class="ad-card-head p-0 mb-3"><h2 id="payInvoice">Invoice {{ $invoice->number }}</h2></div>
+        <ul class="sys-list list-unstyled">
+          <li><span>Billed to</span><span class="text-end">{{ $invoice->billed_to['company'] ?? $invoice->billed_to['name'] }}<small class="d-block muted">{{ $invoice->billed_to['email'] }}</small></span></li>
+          <li><span>Invoice total</span><span class="text-end"><strong>{{ $money($invoice->total_cents) }}</strong></span></li>
+          <li><span>Invoice status</span><span class="text-end"><span class="status {{ $invoice->status->badge() }}">{{ $invoice->status->label() }}</span></span></li>
+          <li><span>Orders</span><span class="text-end">@foreach ($invoice->orders as $billed)<a href="{{ route('admin.orders.show', $billed) }}" class="d-block">{{ $billed->number }}</a>@endforeach</span></li>
+          <li><span>Invoice</span><span class="text-end"><a href="{{ route('admin.invoices.show', $invoice) }}">Open invoice</a></span></li>
+        </ul>
+        <p class="ad-card-sub mt-3 mb-0">Invoice payments cover several orders, so they are refunded by bank transfer outside the refund flow.</p>
+      </section>
+      @else
       <section class="ad-card h-auto" aria-labelledby="payOrder">
         <div class="ad-card-head p-0 mb-3"><h2 id="payOrder">Order {{ $order->number }}</h2></div>
         <ul class="sys-list list-unstyled">
@@ -75,6 +89,7 @@
           @if ($order->invoice)<li><span>Invoice</span><span class="text-end"><a href="{{ route('admin.invoices.show', $order->invoice) }}">{{ $order->invoice->number }}</a></span></li>@endif
         </ul>
       </section>
+      @endif
 
       @can('verify', $payment)
       <section class="ad-card h-auto mt-3" aria-labelledby="payVerify">

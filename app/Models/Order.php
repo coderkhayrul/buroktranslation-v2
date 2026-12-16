@@ -105,6 +105,8 @@ class Order extends Model
             'review_at' => 'datetime',
             'delivered_at' => 'datetime',
             'cancelled_at' => 'datetime',
+            'revision_requested_at' => 'datetime',
+            'files_deleted_at' => 'datetime',
         ];
     }
 
@@ -135,6 +137,39 @@ class Order extends Model
     public function refunds(): HasMany
     {
         return $this->hasMany(Refund::class);
+    }
+
+    /** @return BelongsTo<BusinessAccount, $this> */
+    public function businessAccount(): BelongsTo
+    {
+        return $this->belongsTo(BusinessAccount::class);
+    }
+
+    /** @return HasOne<Review, $this> */
+    public function review(): HasOne
+    {
+        return $this->hasOne(Review::class);
+    }
+
+    /**
+     * Orders a signed-in customer may open: their own, and every order of their company
+     * when they are its owner or an admin.
+     */
+    public function scopeVisibleTo(Builder $query, User $user): void
+    {
+        $query->where(function (Builder $q) use ($user): void {
+            $q->where('user_id', $user->id);
+
+            if ($user->managesTeam()) {
+                $q->orWhere('business_account_id', $user->business_account_id);
+            }
+        });
+    }
+
+    public function isVisibleTo(User $user): bool
+    {
+        return $this->user_id === $user->id
+            || ($user->managesTeam() && $this->business_account_id !== null && $this->business_account_id === $user->business_account_id);
     }
 
     /** @return BelongsTo<Invoice, $this> */

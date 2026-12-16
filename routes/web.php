@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Account;
 use App\Http\Controllers\Account\DashboardController as AccountDashboardController;
 use App\Http\Controllers\Auth\ConfirmPasswordController;
 use App\Http\Controllers\Auth\EmailVerificationController;
@@ -92,6 +93,37 @@ Route::middleware('auth:web')->group(function (): void {
 | Customer portal
 |--------------------------------------------------------------------------
 */
-Route::prefix('account')->name('account.')->middleware(['auth:web', 'verified'])->group(function (): void {
-    Route::get('/', AccountDashboardController::class)->name('dashboard');
+Route::prefix('account')->name('account.')->middleware(['auth:web', 'customer.active', 'verified'])->group(function (): void {
+    Route::redirect('/', '/account/dashboard');
+    Route::get('dashboard', AccountDashboardController::class)->name('dashboard');
+
+    // My orders (route key: order number; the controller allows the owner, or the company's team owners and admins)
+    Route::get('orders', [Account\OrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/{order}', [Account\OrderController::class, 'show'])->name('orders.show');
+    Route::get('orders/{order}/files/{file}', [Account\OrderController::class, 'download'])->whereUuid('file')->name('orders.files.download');
+    Route::post('orders/{order}/revision', [Account\OrderController::class, 'revision'])->middleware('throttle:6,1')->name('orders.revision');
+    Route::post('orders/{order}/review', [Account\OrderController::class, 'review'])->middleware('throttle:6,1')->name('orders.review');
+    Route::delete('orders/{order}/files', [Account\OrderController::class, 'deleteFiles'])->name('orders.files.destroy');
+    Route::post('orders/{order}/pay', [Account\OrderController::class, 'pay'])->middleware('throttle:10,1')->name('orders.pay');
+
+    // Payments and invoices
+    Route::get('billing', [Account\BillingController::class, 'index'])->name('billing');
+    Route::get('invoices/{invoice}/pdf', [Account\BillingController::class, 'pdf'])->name('invoices.pdf');
+    Route::post('invoices/{invoice}/pay', [Account\BillingController::class, 'payInvoice'])->middleware('throttle:10,1')->name('invoices.pay');
+    Route::get('quotes/{quote}', [Account\QuoteController::class, 'show'])->name('quotes.show');
+    Route::post('quotes/{quote}/accept', [Account\QuoteController::class, 'accept'])->middleware('throttle:10,1')->name('quotes.accept');
+
+    // Profile, security and business team
+    Route::get('profile', [Account\ProfileController::class, 'show'])->name('profile');
+    Route::put('profile', [Account\ProfileController::class, 'update'])->name('profile.update');
+    Route::put('profile/shipping', [Account\ProfileController::class, 'shipping'])->name('profile.shipping');
+    Route::put('profile/password', [Account\ProfileController::class, 'password'])->middleware('throttle:6,1')->name('profile.password');
+    Route::put('team/company', [Account\TeamController::class, 'company'])->name('team.company');
+    Route::post('team/invitations', [Account\TeamController::class, 'invite'])->middleware('throttle:10,1')->name('team.invite');
+    Route::delete('team/invitations/{invitation}', [Account\TeamController::class, 'cancelInvitation'])->whereNumber('invitation')->name('team.invitations.destroy');
+    Route::patch('team/members/{member}', [Account\TeamController::class, 'role'])->whereNumber('member')->name('team.role');
+    Route::delete('team/members/{member}', [Account\TeamController::class, 'remove'])->whereNumber('member')->name('team.remove');
+    Route::post('team/leave', [Account\TeamController::class, 'leave'])->name('team.leave');
+    Route::get('team/join/{token}', [Account\TeamController::class, 'join'])->where('token', '[A-Za-z0-9]{40,80}')->name('team.join');
+    Route::post('team/join/{token}', [Account\TeamController::class, 'accept'])->where('token', '[A-Za-z0-9]{40,80}')->name('team.join.accept');
 });

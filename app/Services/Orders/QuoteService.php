@@ -12,6 +12,7 @@ use App\Models\Order;
 use App\Models\Payment;
 use App\Models\Quote;
 use App\Models\QuoteFile;
+use App\Models\User;
 use App\Notifications\Orders\QuoteSent;
 use App\Services\ActivityLog\ActivityLogService;
 use App\Services\Pricing\Money;
@@ -145,9 +146,12 @@ class QuoteService
      *
      * @throws ValidationException
      */
-    public function convert(Quote $quote, array $address, ?Admin $by = null): Order
+    public function convert(Quote $quote, array $address, ?Admin $by = null, ?User $customer = null): Order
     {
-        return DB::transaction(function () use ($quote, $address, $by): Order {
+        // The order shows in the customer's account: the one signed in, or a confirmed account with the quote's email.
+        $customer ??= User::query()->where('email', mb_strtolower($quote->customer_email))->whereNotNull('email_verified_at')->first();
+
+        return DB::transaction(function () use ($quote, $address, $by, $customer): Order {
             $quote = Quote::query()->lockForUpdate()->findOrFail($quote->id);
 
             if ($existing = $quote->order()->first()) {
@@ -185,7 +189,7 @@ class QuoteService
                 'discount_cents' => 0,
                 'total_cents' => $quote->total_cents,
             ]);
-            $order->forceFill(['quote_id' => $quote->id, 'status' => OrderStatus::PendingPayment])->save();
+            $order->forceFill(['quote_id' => $quote->id, 'status' => OrderStatus::PendingPayment, 'user_id' => $customer?->id, 'business_account_id' => $customer?->business_account_id])->save();
 
             foreach ($quote->files as $file) {
                 $this->orderFiles->adopt($order, $file->path, $file->name, $file->mime, $file->size);

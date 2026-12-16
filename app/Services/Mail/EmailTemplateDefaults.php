@@ -80,6 +80,17 @@ final class EmailTemplateDefaults
                 'outro' => 'Questions? Reply to this email.',
                 'placeholders' => ['site_name', 'name', 'reference', 'quote_total', 'valid_until'],
             ],
+            'business.invitation' => [
+                'name' => 'Team invitation',
+                'audience' => 'customer',
+                'description' => 'Invites someone to join a business account. The link works for 7 days.',
+                'subject' => '{inviter_name} invited you to {company} on {site_name}',
+                'greeting' => 'Hi,',
+                'body' => "{inviter_name} invited you to join {company} on {site_name} as {role}.\n\nOrders you place as a team member use your company's rates and billing.\n\nSign in (or create an account with this email address), then open the link to join. The invitation expires on {expires_at}.",
+                'action_text' => 'Join the team',
+                'outro' => "Not expecting this? You can ignore this email.",
+                'placeholders' => ['site_name', 'inviter_name', 'company', 'role', 'expires_at'],
+            ],
             'linguist.application_approved' => [
                 'name' => 'Linguist application approved',
                 'audience' => 'linguist',

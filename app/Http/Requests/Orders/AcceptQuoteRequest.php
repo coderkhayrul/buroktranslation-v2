@@ -11,7 +11,7 @@ use App\Services\Payments\PaymentGatewayManager;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/** The customer accepts a quote from its private link and chooses how to pay. */
+/** The customer accepts a quote (from its private link or their account) and chooses how to pay. */
 class AcceptQuoteRequest extends FormRequest
 {
     public function authorize(): bool
@@ -22,7 +22,7 @@ class AcceptQuoteRequest extends FormRequest
     public function rules(): array
     {
         $available = array_map(fn (PaymentGateway $g): string => $g->value, app(PaymentGatewayManager::class)->available());
-        $quote = app(QuoteService::class)->findByToken((string) $this->route('token'));
+        $quote = $this->quote();
         $shipping = $quote instanceof Quote && $quote->shipping_method !== null && $quote->order === null;
 
         return [
@@ -46,6 +46,14 @@ class AcceptQuoteRequest extends FormRequest
             'postal_code.required' => 'Enter the postal code.',
             'country.required' => 'Enter the country.',
         ];
+    }
+
+    /** The quote: from its private link, or (in the customer's account) from its reference. */
+    public function quote(): ?Quote
+    {
+        $bound = $this->route('quote');
+
+        return $bound instanceof Quote ? $bound : app(QuoteService::class)->findByToken((string) $this->route('token'));
     }
 
     public function gateway(): PaymentGateway

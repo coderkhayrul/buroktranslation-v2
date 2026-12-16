@@ -79,7 +79,8 @@ class CustomerAuthTest extends TestCase
 
         $this->actingAs($user, 'web')->get($url)->assertRedirect(route('account.dashboard', ['verified' => 1]));
         $this->assertTrue($user->fresh()->hasVerifiedEmail());
-        $this->get('/account')->assertOk()->assertSee($user->first_name);
+        $this->get('/account')->assertRedirect('/account/dashboard');
+        $this->get('/account/dashboard')->assertOk()->assertSee($user->first_name);
     }
 
     public function test_customer_can_log_in_and_out(): void

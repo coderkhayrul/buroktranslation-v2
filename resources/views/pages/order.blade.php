@@ -246,22 +246,22 @@
                 </div>
                 <div class="col-12">
                   <label class="form-label" for="shipAddress">Street address</label>
-                  <input type="text" class="form-control" id="shipAddress" name="ship_address" autocomplete="street-address" data-ship-required>
+                  <input type="text" class="form-control" id="shipAddress" name="ship_address" value="{{ $customer?->ship_address_line }}" autocomplete="street-address" data-ship-required>
                   <div class="invalid-feedback">Enter the street address.</div>
                 </div>
                 <div class="col-md-5">
                   <label class="form-label" for="shipCity">City</label>
-                  <input type="text" class="form-control" id="shipCity" name="ship_city" autocomplete="address-level2" data-ship-required>
+                  <input type="text" class="form-control" id="shipCity" name="ship_city" value="{{ $customer?->ship_city }}" autocomplete="address-level2" data-ship-required>
                   <div class="invalid-feedback">Enter the city.</div>
                 </div>
                 <div class="col-md-3 col-6">
                   <label class="form-label" for="shipZip">Postal code</label>
-                  <input type="text" class="form-control" id="shipZip" name="ship_zip" autocomplete="postal-code" data-ship-required>
+                  <input type="text" class="form-control" id="shipZip" name="ship_zip" value="{{ $customer?->ship_postal_code }}" autocomplete="postal-code" data-ship-required>
                   <div class="invalid-feedback">Enter the postal code.</div>
                 </div>
                 <div class="col-md-4 col-6">
                   <label class="form-label" for="shipCountry">Country</label>
-                  <input type="text" class="form-control" id="shipCountry" name="ship_country" value="United States" autocomplete="country-name" data-ship-required>
+                  <input type="text" class="form-control" id="shipCountry" name="ship_country" value="{{ $customer?->ship_country ?: 'United States' }}" autocomplete="country-name" data-ship-required>
                   <div class="invalid-feedback">Enter the country.</div>
                 </div>
               </div>
@@ -307,8 +307,12 @@
               <input type="radio" class="btn-check" name="payment" id="{{ $payId }}" value="{{ $gateway->value }}" data-kind="{{ $payKind }}" @checked($loop->first)>
               <label class="pay-option" for="{{ $payId }}"><i class="{{ $payIcon }}"></i><span>{{ $payLabel }}</span></label>
               @endforeach
+              @if ($onAccountDays)
+              <input type="radio" class="btn-check" name="payment" id="payInvoice" value="{{ \App\Http\Requests\Orders\PlaceOrderRequest::ON_ACCOUNT }}" data-kind="invoice" @checked($gateways === [])>
+              <label class="pay-option" for="payInvoice"><i class="fa-solid fa-file-invoice"></i><span>Monthly invoice</span></label>
+              @endif
             </div>
-            @if ($gateways === [])
+            @if ($gateways === [] && ! $onAccountDays)
             <p class="pay-note" id="payNote"><i class="fa-solid fa-circle-info"></i>Online payment is not available right now. Please call us at {{ $supportPhone }} to place your order.</p>
             @else
             <p class="pay-note" id="payNote"><i class="fa-solid fa-lock"></i>You'll enter card details on our secure payment page after you place the order.</p>
@@ -489,6 +493,6 @@
 @endpush
 
 @push('scripts')
-<script>window.BUROK_ORDER = {!! json_encode(['minPagesNote' => true, 'rushPercent' => (int) $rates['rush_surcharge_percent'], 'maxFiles' => \App\Http\Requests\Orders\PlaceOrderRequest::MAX_FILES, 'maxBytes' => (int) config('documents.max_upload_kb') * 1024], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!};</script>
+<script>window.BUROK_ORDER = {!! json_encode(['minPagesNote' => true, 'rushPercent' => (int) $rates['rush_surcharge_percent'], 'maxFiles' => \App\Http\Requests\Orders\PlaceOrderRequest::MAX_FILES, 'maxBytes' => (int) config('documents.max_upload_kb') * 1024, 'netDays' => $onAccountDays], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!};</script>
 <script src="{{ asset('frontend/js/order.js') }}"></script>
 @endpush

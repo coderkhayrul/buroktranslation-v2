@@ -90,6 +90,16 @@ class OrderNotifier
     }
 
     /** @return list<string> */
+    /** A customer asked for changes from their account: the team decides whether to start a revision. */
+    public function revisionRequested(Order $order, string $request): void
+    {
+        $recipients = $this->adminRecipients();
+
+        if ($recipients !== []) {
+            Notification::route('mail', $recipients)->notify(new \App\Notifications\Orders\CustomerRevisionRequested($order, $request));
+        }
+    }
+
     private function adminRecipients(): array
     {
         return array_values(array_filter(preg_split('/[\s,;]+/', (string) $this->settings->get('notifications.admin_recipients')) ?: []));

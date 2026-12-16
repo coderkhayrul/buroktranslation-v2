@@ -7,6 +7,7 @@ namespace App\Services\Orders;
 use App\Enums\AssignmentStatus;
 use App\Enums\DocumentFileKind;
 use App\Enums\OrderFileKind;
+use App\Enums\OrderPaymentStatus;
 use App\Enums\OrderPurpose;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentGateway;
@@ -19,6 +20,7 @@ use App\Models\Linguist;
 use App\Models\Order;
 use App\Models\OrderFile;
 use App\Models\OrderNote;
+use App\Models\PromoCode;
 use App\Models\Shipment;
 use App\Models\User;
 use App\Services\ActivityLog\ActivityLogService;
@@ -138,8 +140,15 @@ class OrderService
      *
      * @throws ValidationException
      */
-    public function place(array $data, array $documents, PaymentGateway $gateway, ?User $user): Order
+    public function place(array $data, array $documents, ?PaymentGateway $gateway, ?User $user): Order
     {
+        // No gateway: a Net-30 business order, billed on the company's monthly invoice.
+        $onAccount = $gateway === null;
+
+        if ($onAccount && $user?->businessAccount?->canOrderOnAccount() !== true) {
+            throw ValidationException::withMessages(['payment' => 'Choose a payment method.']);
+        }
+
         $service = ServiceType::from($data['service']);
         $pages = array_sum(array_column($documents, 'pages'));
         $input = QuoteInput::fromArray([
@@ -152,7 +161,7 @@ class OrderService
             'printed_copy' => (bool) ($data['printed_copy'] ?? false),
             'shipping_method' => $data['shipping_method'] ?? null,
             'promo_code' => $data['promo_code'] ?? null,
-        ]);
+        ])->withBusinessRates($user?->businessAccount);
         $price = $this->pricing->quote($input);
 
         if ($input->promoCode !== null && ! $price->promo?->applied) {
@@ -162,7 +171,7 @@ class OrderService
         // Read each document before saving anything: the analyzer's count is kept for the team to check.
         $counts = array_map(fn (array $doc): array => $this->count($doc['file']) + ['pages' => $doc['pages']], $documents);
 
-        return DB::transaction(function () use ($data, $documents, $counts, $service, $input, $price, $gateway, $user): Order {
+        return DB::transaction(function () use ($data, $documents, $counts, $service, $input, $price, $gateway, $user, $onAccount): Order {
             $order = new Order([
                 'user_id' => $user?->id,
                 'customer_name' => $data['full_name'],
@@ -188,7 +197,11 @@ class OrderService
                 'discount_cents' => $price->discountCents,
                 'total_cents' => $price->totalCents,
             ]);
-            $order->forceFill(['payment_gateway' => $gateway])->save();
+            $order->forceFill([
+                'payment_gateway' => $gateway,
+                'business_account_id' => $user?->business_account_id,
+                'payment_status' => $onAccount ? OrderPaymentStatus::OnAccount : OrderPaymentStatus::Unpaid,
+            ])->save();
 
             foreach ($documents as $i => $doc) {
                 $this->files->store($order, $doc['file'], OrderFileKind::Source, null, null, $counts[$i]);
@@ -204,7 +217,15 @@ class OrderService
                 ]);
             }
 
-            $this->activity->order('order.created', "{$order->customer_name} placed {$order->number}", $order, ['total_cents' => $order->total_cents]);
+            $this->activity->order('order.created', "{$order->customer_name} placed {$order->number}", $order, ['total_cents' => $order->total_cents, 'on_account' => $onAccount]);
+
+            if ($onAccount) {
+                if ($order->promo_code_id !== null) {
+                    PromoCode::query()->whereKey($order->promo_code_id)->increment('redemptions_count'); // paid later, used now
+                }
+
+                $this->status->markPaid($order); // work starts now; the money comes with the monthly invoice
+            }
 
             return $order;
         });
@@ -388,6 +409,7 @@ class OrderService
         }
 
         $this->addNote($order, $by, ($fromCustomer ? 'Customer revision: ' : 'Revision: ').$note);
+        $order->forceFill(['revision_requested_at' => null])->save(); // the customer's request is being handled
 
         return $order->refresh();
     }

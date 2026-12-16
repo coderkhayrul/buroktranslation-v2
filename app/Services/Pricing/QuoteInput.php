@@ -6,6 +6,7 @@ namespace App\Services\Pricing;
 
 use App\Enums\ServiceType;
 use App\Enums\ShippingMethod;
+use App\Models\BusinessAccount;
 
 /** What a customer asks a price for. Built from validated input (see QuoteRequest). */
 final readonly class QuoteInput
@@ -20,7 +21,22 @@ final readonly class QuoteInput
         public bool $printedCopy = false,
         public ?string $promoCode = null,
         public ShippingMethod $shippingMethod = ShippingMethod::Priority,
+        public ?int $pageRateCents = null,   // business account rates (set by the server, never from input)
+        public ?int $wordRateMicros = null,
     ) {}
+
+    /** The same request priced at a business account's own rates (when it has any and is active). */
+    public function withBusinessRates(?BusinessAccount $account): self
+    {
+        if ($account === null || ! $account->isActive() || ! $account->hasCustomRates()) {
+            return $this;
+        }
+
+        return new self(
+            $this->service, $this->pages, $this->words, $this->rush, $this->notarization, $this->apostille,
+            $this->printedCopy, $this->promoCode, $this->shippingMethod, $account->page_rate_cents, $account->word_rate_micros,
+        );
+    }
 
     /** @param array<string, mixed> $data */
     public static function fromArray(array $data): self

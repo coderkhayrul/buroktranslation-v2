@@ -39,6 +39,10 @@ class PlaceOrderRequest extends FormRequest
     {
         $types = (array) config('documents.types');
         $available = array_map(fn (PaymentGateway $g): string => $g->value, app(PaymentGatewayManager::class)->available());
+
+        if ($this->user('web')?->businessAccount?->canOrderOnAccount() === true) {
+            $available[] = self::ON_ACCOUNT;
+        }
         $certified = $this->input('service') === ServiceType::Certified->value;
         $shipping = $this->boolean('printed_copy');
 
@@ -136,8 +140,12 @@ class PlaceOrderRequest extends FormRequest
         ));
     }
 
-    public function gateway(): PaymentGateway
+    /** Value of the "pay on monthly invoice" option (Net-30 business accounts). */
+    public const ON_ACCOUNT = 'invoice';
+
+    /** The chosen gateway, or null for a Net-30 order billed on the monthly invoice. */
+    public function gateway(): ?PaymentGateway
     {
-        return PaymentGateway::from($this->validated('payment'));
+        return $this->validated('payment') === self::ON_ACCOUNT ? null : PaymentGateway::from($this->validated('payment'));
     }
 }

@@ -81,7 +81,7 @@
               <a href="{{ url('/contact') }}" class="btn btn-brand">Contact us</a>
             </div>
           @else
-            <form method="POST" action="{{ route('quotes.accept', $token) }}" novalidate>
+            <form method="POST" action="{{ $formAction ?? route('quotes.accept', $token) }}" novalidate>
               @csrf
               <div class="step-head">
                 <h2>{{ $order ? 'Complete your payment' : 'Accept and pay' }}</h2>

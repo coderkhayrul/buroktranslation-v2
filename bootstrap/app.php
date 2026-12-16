@@ -29,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin.role' => EnsureAdminHasRole::class,
             'admin.permission' => EnsureAdminHasPermission::class,
             'linguist.approved' => EnsureLinguistIsApproved::class,
+            'customer.active' => \App\Http\Middleware\EnsureCustomerIsActive::class,
         ]);
 
         // Payment gateways post webhooks without a CSRF token; each driver verifies its signature instead.

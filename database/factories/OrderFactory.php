@@ -32,6 +32,7 @@ class OrderFactory extends Factory
     {
         return $this->state(fn (): array => [
             'user_id' => $user->id,
+            'business_account_id' => $user->business_account_id,
             'customer_name' => trim($user->first_name.' '.$user->last_name),
             'customer_email' => $user->email,
         ]);

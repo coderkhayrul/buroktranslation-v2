@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Enums\AccountType;
+use App\Enums\TeamRole;
+use App\Models\BusinessAccount;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -49,6 +51,12 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes): array => [
             'account_type' => AccountType::Business,
             'company_name' => fake()->company(),
-        ]);
+        ])->afterCreating(function (User $user): void {
+            // A business customer owns a business account named after the company.
+            if ($user->business_account_id === null) {
+                $account = BusinessAccount::query()->create(['name' => $user->company_name, 'billing_email' => $user->email]);
+                $user->forceFill(['business_account_id' => $account->id, 'team_role' => TeamRole::Owner])->save();
+            }
+        });
     }
 }

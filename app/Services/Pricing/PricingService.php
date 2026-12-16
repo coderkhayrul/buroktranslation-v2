@@ -17,6 +17,7 @@ use App\Services\Settings\SettingService;
  *   Notarized:  notarization fee (when no apostille)
  *   Printed:    one shipping fee for the printed copy
  *   Promo code: discount on the whole subtotal
+ *   Business:   a business account's own page / word rate replaces the standard one
  *
  * All maths is in integer cents (micros for the per-word rate), rounded half up per line.
  */
@@ -38,19 +39,20 @@ class PricingService
 
         if ($input->service === ServiceType::Certified) {
             $quantity = max(1, min($input->pages, self::MAX_PAGES));
-            $rate = Money::toCents($rates['certified_page_rate']);
+            $rate = $input->pageRateCents ?? Money::toCents($rates['certified_page_rate']);
             $translation = $quantity * $rate;
             $label = sprintf('Translation, %d %s × %s', $quantity, $quantity === 1 ? 'page' : 'pages', Money::display($rate));
         } else {
             $quantity = max(1, min($input->words, self::MAX_WORDS));
-            $byWords = Money::microsToCents($quantity * Money::toMicros($rates['standard_word_rate']));
+            $byWords = Money::microsToCents($quantity * ($input->wordRateMicros ?? Money::toMicros($rates['standard_word_rate'])));
             $minimum = Money::toCents($rates['standard_minimum']);
             $minimumApplied = $byWords < $minimum;
             $translation = max($byWords, $minimum);
             $label = sprintf('Translation, %s %s', number_format($quantity), $quantity === 1 ? 'word' : 'words');
         }
 
-        $lines[] = new QuoteLine('translation', $label, $translation, $minimumApplied ? 'Minimum order' : null);
+        $businessRate = $input->service === ServiceType::Certified ? $input->pageRateCents !== null : $input->wordRateMicros !== null;
+        $lines[] = new QuoteLine('translation', $label, $translation, $minimumApplied ? 'Minimum order' : ($businessRate ? 'Business rate' : null));
 
         if ($input->rush) {
             $percent = (int) $rates['rush_surcharge_percent'];

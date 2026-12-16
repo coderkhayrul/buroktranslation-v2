@@ -56,6 +56,8 @@
         @if (! empty($invoice->billed_to['company']))<strong>{{ $invoice->billed_to['company'] }}</strong><br>@endif
         {{ $invoice->billed_to['name'] }}<br>
         <span class="muted">{{ $invoice->billed_to['email'] }}</span>
+        @if (! empty($invoice->billed_to['address']))<br><span class="muted">{{ $invoice->billed_to['address'] }}</span>@endif
+        @if (! empty($invoice->billed_to['tax_id']))<br><span class="muted">Tax ID: {{ $invoice->billed_to['tax_id'] }}</span>@endif
       </td>
       <td style="vertical-align: top;">
         <table class="meta">

@@ -1,7 +1,8 @@
 @php
     // Page sections win; otherwise the defaults from Settings -> Tracking & SEO.
-    $seoTitle = trim($__env->yieldContent('title', $seo['meta_title']));
-    $seoDescription = trim($__env->yieldContent('meta_description', $seo['meta_description']));
+    // @section('x', 'value') escapes its value already; decode once so {{ }} below escapes it exactly once.
+    $seoTitle = html_entity_decode(trim($__env->yieldContent('title', $seo['meta_title'])), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $seoDescription = html_entity_decode(trim($__env->yieldContent('meta_description', $seo['meta_description'])), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $seoCanonical = trim($__env->yieldContent('canonical', url()->current()));
     $seoRobots = trim($__env->yieldContent('meta_robots', $seo['robots']));
     $seoImage = trim($__env->yieldContent('og_image', $seo['og_image_url']));

@@ -18,6 +18,7 @@ class Invoice extends Model
         'type',
         'status',
         'user_id',
+        'business_account_id',
         'order_id',
         'period_start',
         'period_end',
@@ -65,6 +66,36 @@ class Invoice extends Model
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
+    }
+
+    /** @return BelongsTo<BusinessAccount, $this> */
+    public function businessAccount(): BelongsTo
+    {
+        return $this->belongsTo(BusinessAccount::class);
+    }
+
+    /** @return HasMany<Payment, $this> online payments of a monthly (Net-30) invoice */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    /** A customer may open their own invoices, and their company's when they manage its team. */
+    public function isVisibleTo(User $user): bool
+    {
+        return $this->user_id === $user->id
+            || ($user->managesTeam() && $this->business_account_id !== null && $this->business_account_id === $user->business_account_id);
+    }
+
+    public function scopeVisibleTo(\Illuminate\Database\Eloquent\Builder $query, User $user): void
+    {
+        $query->where(function (\Illuminate\Database\Eloquent\Builder $q) use ($user): void {
+            $q->where('user_id', $user->id);
+
+            if ($user->managesTeam()) {
+                $q->orWhere('business_account_id', $user->business_account_id);
+            }
+        });
     }
 
     /** @return HasMany<Order, $this> every order billed on this invoice */

@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Services\Invoices;
 
-use App\Enums\AccountType;
+use App\Enums\OrderStatus;
 use App\Enums\ActivityCategory;
 use App\Enums\InvoiceStatus;
 use App\Enums\InvoiceType;
 use App\Enums\OrderPaymentStatus;
 use App\Models\Admin;
+use App\Models\BusinessAccount;
 use App\Models\Invoice;
 use App\Models\Order;
 use App\Models\User;
@@ -72,10 +73,10 @@ class InvoiceService
             return;
         }
 
-        if ($order->user?->account_type !== AccountType::Business) {
+        if ($order->business_account_id === null) {
             $this->issueForOrder($order);
         }
-        // Business orders are billed on next month's invoice.
+        // Business orders are billed on the month's invoice.
     }
 
     /** One invoice for one order (personal accounts). Returns the existing one when already issued. */
@@ -119,18 +120,38 @@ class InvoiceService
         $end = $month->endOfMonth();
         $issued = 0;
 
-        $userIds = $this->unbilledPaidOrders($start, $end)
-            ->whereHas('user', fn ($query) => $query->where('account_type', AccountType::Business->value))
-            ->distinct()
-            ->pluck('user_id');
+        $accountIds = $this->unbilledOrders($start, $end)->distinct()->pluck('business_account_id');
 
-        foreach (User::query()->whereKey($userIds)->get() as $user) {
-            $issued += $this->issueMonthly($user, $start, $end) === null ? 0 : 1;
+        foreach (BusinessAccount::query()->whereKey($accountIds)->get() as $account) {
+            $issued += $this->issueMonthly($account, $start, $end) === null ? 0 : 1;
         }
 
         $this->activity->log(ActivityCategory::Payment, 'invoices.monthly_generated', "Issued {$issued} monthly invoice(s) for ".$start->format('F Y'), null, ['month' => $start->format('Y-m'), 'count' => $issued], $by);
 
         return $issued;
+    }
+
+    /** What is still to pay on an invoice: its Net-30 orders (orders paid up front are already settled). */
+    public function outstandingCents(Invoice $invoice): int
+    {
+        if ($invoice->status !== InvoiceStatus::Open) {
+            return 0;
+        }
+
+        return (int) $invoice->orders()->where('payment_status', OrderPaymentStatus::OnAccount->value)->sum('total_cents');
+    }
+
+    /** An invoice payment arrived: its Net-30 orders are paid and the invoice is settled. Runs in the caller's transaction. */
+    public function settleOnAccount(Invoice $invoice): void
+    {
+        $invoice->orders()->where('payment_status', OrderPaymentStatus::OnAccount->value)->lockForUpdate()->get()
+            ->each(fn (Order $order) => $order->forceFill([
+                'payment_status' => OrderPaymentStatus::Paid,
+                'paid_cents' => $order->paid_cents + $order->total_cents,
+                'paid_at' => now(),
+            ])->save());
+
+        $invoice->forceFill(['status' => InvoiceStatus::Paid, 'paid_at' => now()])->save();
     }
 
     public function pdf(Invoice $invoice, bool $download = true): Response
@@ -143,16 +164,16 @@ class InvoiceService
         return $download ? $pdf->download($invoice->number.'.pdf') : $pdf->stream($invoice->number.'.pdf');
     }
 
-    private function issueMonthly(User $user, CarbonImmutable $start, CarbonImmutable $end): ?Invoice
+    private function issueMonthly(BusinessAccount $account, CarbonImmutable $start, CarbonImmutable $end): ?Invoice
     {
-        return DB::transaction(function () use ($user, $start, $end): ?Invoice {
-            $orders = $this->unbilledPaidOrders($start, $end)
-                ->where('user_id', $user->id)
-                ->orderBy('paid_at')
+        return DB::transaction(function () use ($account, $start, $end): ?Invoice {
+            $orders = $this->unbilledOrders($start, $end)
+                ->where('business_account_id', $account->id)
+                ->orderByRaw('coalesce(paid_at, placed_at)')
                 ->lockForUpdate()
                 ->get();
 
-            $exists = Invoice::query()->where('user_id', $user->id)->where('type', InvoiceType::Monthly->value)->whereDate('period_start', $start)->exists();
+            $exists = Invoice::query()->where('business_account_id', $account->id)->where('type', InvoiceType::Monthly->value)->whereDate('period_start', $start)->exists();
 
             if ($orders->isEmpty() || $exists) {
                 return null;
@@ -163,19 +184,25 @@ class InvoiceService
                 $this->orderLines($order),
             ))->values()->all();
 
+            // Net-30 orders are paid with the invoice; orders paid up front are listed as paid.
+            $open = $orders->contains(fn (Order $order): bool => $order->payment_status === OrderPaymentStatus::OnAccount);
+            $owner = $account->owner()->first();
+
             $invoice = $this->create([
                 'type' => InvoiceType::Monthly,
-                'status' => InvoiceStatus::Paid,
-                'user_id' => $user->id,
+                'status' => $open ? InvoiceStatus::Open : InvoiceStatus::Paid,
+                'user_id' => $owner?->id,
+                'business_account_id' => $account->id,
                 'period_start' => $start->toDateString(),
                 'period_end' => $end->toDateString(),
-                'billed_to' => $this->billedTo($user, null),
+                'billed_to' => $this->billedToAccount($account, $owner),
                 'lines' => $lines,
                 'subtotal_cents' => (int) $orders->sum('subtotal_cents'),
                 'discount_cents' => (int) $orders->sum('discount_cents'),
                 'total_cents' => (int) $orders->sum('total_cents'),
                 'currency' => $orders->first()->currency,
-                'paid_at' => $orders->max('paid_at'),
+                'due_at' => $open ? now()->addDays($account->net_terms_days)->endOfDay() : null,
+                'paid_at' => $open ? null : $orders->max('paid_at'),
             ]);
 
             Order::query()->whereKey($orders->modelKeys())->update(['invoice_id' => $invoice->id]);
@@ -187,7 +214,7 @@ class InvoiceService
     /** A monthly invoice becomes paid once every order on it is paid. */
     private function settleIfPaid(Invoice $invoice): void
     {
-        $unpaid = $invoice->orders()->whereIn('payment_status', [OrderPaymentStatus::Unpaid->value, OrderPaymentStatus::AwaitingTransfer->value])->exists();
+        $unpaid = $invoice->orders()->whereIn('payment_status', [OrderPaymentStatus::Unpaid->value, OrderPaymentStatus::AwaitingTransfer->value, OrderPaymentStatus::OnAccount->value])->exists();
 
         if ($invoice->status === InvoiceStatus::Open && ! $unpaid) {
             $invoice->forceFill(['status' => InvoiceStatus::Paid, 'paid_at' => now()])->save();
@@ -205,19 +232,38 @@ class InvoiceService
         return $invoice;
     }
 
-    /** @return array{name: string, email: string, company: ?string} */
     /**
-     * Orders paid in the period and not yet on an invoice. Every payment method takes the money up front,
-     * so a monthly invoice lists what was paid; unpaid (abandoned) checkouts are never billed.
+     * A business account's orders of the period not yet on an invoice: those paid up front in it,
+     * and Net-30 orders placed in it (they are paid with the invoice). Unpaid checkouts are never billed.
      */
-    private function unbilledPaidOrders(CarbonImmutable $start, CarbonImmutable $end): Builder
+    private function unbilledOrders(CarbonImmutable $start, CarbonImmutable $end): Builder
     {
         return Order::query()
             ->whereNull('invoice_id')
-            ->whereIn('payment_status', [OrderPaymentStatus::Paid->value, OrderPaymentStatus::PartiallyRefunded->value, OrderPaymentStatus::Refunded->value])
-            ->whereBetween('paid_at', [$start, $end]);
+            ->whereNotNull('business_account_id')
+            ->where(fn (Builder $q) => $q
+                ->where(fn (Builder $paid) => $paid
+                    ->whereIn('payment_status', [OrderPaymentStatus::Paid->value, OrderPaymentStatus::PartiallyRefunded->value, OrderPaymentStatus::Refunded->value])
+                    ->whereBetween('paid_at', [$start, $end]))
+                ->orWhere(fn (Builder $net) => $net
+                    ->where('payment_status', OrderPaymentStatus::OnAccount->value)
+                    ->where('status', '!=', OrderStatus::Cancelled->value)
+                    ->whereBetween('placed_at', [$start, $end])));
     }
 
+    /** @return array{name: string, email: string, company: ?string, address?: ?string, tax_id?: ?string} */
+    private function billedToAccount(BusinessAccount $account, ?User $owner): array
+    {
+        return [
+            'name' => $owner?->fullName() ?? $account->name,
+            'email' => $account->billing_email,
+            'company' => $account->name,
+            'address' => collect([$account->address_line, trim($account->postal_code.' '.$account->city), $account->country])->filter()->implode(', ') ?: null,
+            'tax_id' => $account->tax_id,
+        ];
+    }
+
+    /** @return array{name: string, email: string, company: ?string} */
     private function billedTo(?User $user, ?Order $order): array
     {
         return [

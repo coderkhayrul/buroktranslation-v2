@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\Services\Payments;
 
 use App\Enums\ActivityCategory;
+use App\Enums\InvoiceStatus;
 use App\Enums\OrderPaymentStatus;
 use App\Enums\PaymentGateway;
 use App\Enums\PaymentStatus;
 use App\Enums\RefundStatus;
 use App\Models\Admin;
+use App\Models\Invoice;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\PaymentWebhookEvent;
@@ -56,23 +58,44 @@ class PaymentService
             throw new PaymentException('This payment method is not available right now.');
         }
 
-        $payment = $this->findOrCreatePayment($order, $gateway, $idempotencyKey);
+        return $this->begin($this->findOrCreatePayment($order, $gateway, $idempotencyKey));
+    }
 
+    /**
+     * Pay a business account's open monthly (Net-30) invoice online: one payment for every order on it.
+     *
+     * @throws PaymentException
+     */
+    public function startForInvoice(Invoice $invoice, PaymentGateway $gateway, ?string $idempotencyKey = null): Payment
+    {
+        if (! $this->gateways->isAvailable($gateway)) {
+            throw new PaymentException('This payment method is not available right now.');
+        }
+
+        return $this->begin($this->findOrCreateInvoicePayment($invoice, $gateway, $idempotencyKey));
+    }
+
+    /** Open the gateway's checkout for a new payment (an order's or an invoice's). */
+    private function begin(Payment $payment): Payment
+    {
         if ($payment->status !== PaymentStatus::Pending || $payment->gateway_reference !== null) {
             return $payment; // already started (or finished): never start it twice
         }
 
+        $gateway = $payment->gateway;
         $driver = $this->gateways->driver($gateway);
         $order = $payment->order;
+        $invoice = $payment->invoice;
+        $reference = $payment->reference();
 
         try {
             $checkout = $driver->startCheckout(new CheckoutRequest(
                 paymentUuid: $payment->uuid,
-                orderNumber: $order->number,
+                orderNumber: $reference,
                 amountCents: $payment->amount_cents,
                 currency: $payment->currency,
-                description: 'Order '.$order->number,
-                customerEmail: $order->customer_email,
+                description: ($order !== null ? 'Order ' : 'Invoice ').$reference,
+                customerEmail: $order?->customer_email ?? (string) ($invoice?->billed_to['email'] ?? ''),
                 returnUrl: route('payments.return', $payment),
                 cancelUrl: route('payments.cancel', $payment),
                 idempotencyKey: $payment->uuid, // the gateway's own duplicate protection
@@ -90,11 +113,11 @@ class PaymentService
             'instructions' => $checkout->instructions,
         ])->save();
 
-        if ($checkout->status === PaymentStatus::AwaitingTransfer) {
+        if ($checkout->status === PaymentStatus::AwaitingTransfer && $order !== null) {
             $order->forceFill(['payment_status' => OrderPaymentStatus::AwaitingTransfer])->save();
         }
 
-        $this->activity->log(ActivityCategory::Payment, 'payment.started', "Payment of {$this->money($payment)} started for {$order->number} ({$gateway->label()})", $payment, ['gateway' => $gateway->value]);
+        $this->activity->log(ActivityCategory::Payment, 'payment.started', "Payment of {$this->money($payment)} started for {$reference} ({$gateway->label()})", $payment, ['gateway' => $gateway->value]);
 
         return $payment;
     }
@@ -180,7 +203,7 @@ class PaymentService
         $payment->forceFill(['verified_by_admin_id' => $by->id, 'verified_at' => now(), 'verification_note' => $note])->save();
         $payment = $this->applyCharge($payment, new GatewayCharge(true, mb_substr($bankReference, 0, 191), $receivedCents, $payment->currency), $by);
 
-        $this->activity->log(ActivityCategory::Payment, 'payment.transfer_verified', "Verified the bank transfer of {$this->money($payment)} for {$payment->order->number}", $payment, ['bank_reference' => $bankReference], $by);
+        $this->activity->log(ActivityCategory::Payment, 'payment.transfer_verified', "Verified the bank transfer of {$this->money($payment)} for {$payment->reference()}", $payment, ['bank_reference' => $bankReference], $by);
 
         return $payment;
     }
@@ -316,6 +339,10 @@ class PaymentService
                 throw new PaymentException('This order has already been paid.');
             }
 
+            if ($order->payment_status === OrderPaymentStatus::OnAccount) {
+                throw new PaymentException('This order is billed on the monthly invoice.');
+            }
+
             if ($order->total_cents < 1) {
                 throw new PaymentException('This order has nothing to pay.');
             }
@@ -351,6 +378,44 @@ class PaymentService
         });
     }
 
+    private function findOrCreateInvoicePayment(Invoice $invoice, PaymentGateway $gateway, ?string $key): Payment
+    {
+        return DB::transaction(function () use ($invoice, $gateway, $key): Payment {
+            $invoice = Invoice::query()->lockForUpdate()->findOrFail($invoice->id); // one start at a time per invoice
+            $due = $this->invoices->outstandingCents($invoice);
+
+            if ($invoice->status !== InvoiceStatus::Open || $due < 1) {
+                throw new PaymentException('This invoice has nothing left to pay.');
+            }
+
+            $attempt = $invoice->payments()->where('gateway', $gateway->value)->whereIn('status', [PaymentStatus::Failed->value, PaymentStatus::Cancelled->value])->count();
+            $key ??= hash('sha256', implode('|', ['invoice', $invoice->id, $gateway->value, $due, $invoice->currency, $attempt]));
+            $existing = Payment::query()->where('idempotency_key', $key)->first();
+
+            if ($existing !== null) {
+                if ($existing->invoice_id !== $invoice->id) {
+                    throw new PaymentException('This payment request was already used for another invoice.');
+                }
+
+                return $existing;
+            }
+
+            try {
+                return Payment::query()->create([
+                    'invoice_id' => $invoice->id,
+                    'gateway' => $gateway,
+                    'mode' => $this->gateways->config($gateway)->mode,
+                    'status' => PaymentStatus::Pending,
+                    'amount_cents' => $due,                   // from the invoice, never from the request
+                    'currency' => $invoice->currency,
+                    'idempotency_key' => $key,
+                ]);
+            } catch (UniqueConstraintViolationException) {
+                return Payment::query()->where('idempotency_key', $key)->firstOrFail();
+            }
+        });
+    }
+
     /**
      * Record what the gateway reported. Safe to call more than once for the same result.
      * A success is recorded even on a payment marked failed or cancelled here: the money was taken.
@@ -359,6 +424,11 @@ class PaymentService
     {
         return DB::transaction(function () use ($payment, $charge, $by): Payment {
             $payment = Payment::query()->lockForUpdate()->findOrFail($payment->id);
+
+            if ($payment->invoice_id !== null) {
+                return $this->applyInvoiceCharge($payment, $charge, $by);
+            }
+
             $order = Order::query()->lockForUpdate()->findOrFail($payment->order_id);
 
             if (in_array($payment->status, [PaymentStatus::Succeeded, PaymentStatus::NeedsReview], true)) {
@@ -421,6 +491,55 @@ class PaymentService
 
             return $payment;
         });
+    }
+
+    /** An invoice payment: on success, every Net-30 order on the invoice is paid and the invoice is settled. */
+    private function applyInvoiceCharge(Payment $payment, GatewayCharge $charge, ?Admin $by): Payment
+    {
+        $invoice = Invoice::query()->lockForUpdate()->findOrFail($payment->invoice_id);
+
+        if (in_array($payment->status, [PaymentStatus::Succeeded, PaymentStatus::NeedsReview], true)) {
+            return $payment;
+        }
+
+        if (! $charge->succeeded) {
+            if ($payment->status->isOpen()) {
+                $payment->forceFill(['status' => PaymentStatus::Failed, 'failure_reason' => mb_substr($charge->failureReason ?? 'The payment failed.', 0, 255)])->save();
+                $this->activity->log(ActivityCategory::Payment, 'payment.failed', "Payment for {$invoice->number} failed", $payment, ['reason' => $payment->failure_reason]);
+            }
+
+            return $payment;
+        }
+
+        $problem = match (true) {
+            $charge->amountCents !== $payment->amount_cents || strtoupper((string) $charge->currency) !== $payment->currency => sprintf(
+                'The gateway reported %s %s, but %s was due.',
+                $charge->amountCents === null ? 'no amount' : Money::display($charge->amountCents),
+                strtoupper((string) $charge->currency),
+                $this->money($payment),
+            ),
+            $invoice->status !== InvoiceStatus::Open => 'The invoice was already paid. Refund this payment.',
+            $this->invoices->outstandingCents($invoice) !== $payment->amount_cents => 'The invoice changed after this payment started. Check it and refund the difference.',
+            default => null,
+        };
+
+        $payment->forceFill([
+            'status' => $problem === null ? PaymentStatus::Succeeded : PaymentStatus::NeedsReview,
+            'gateway_payment_id' => $charge->paymentId ?? $payment->gateway_payment_id,
+            'failure_reason' => $problem,
+            'paid_at' => now(),
+        ])->save();
+
+        if ($problem !== null) {
+            $this->activity->log(ActivityCategory::Payment, 'payment.needs_review', "Payment for {$invoice->number} needs review: {$problem}", $payment, [], $by);
+
+            return $payment;
+        }
+
+        $this->invoices->settleOnAccount($invoice);
+        $this->activity->log(ActivityCategory::Payment, 'payment.succeeded', "Received {$this->money($payment)} for {$invoice->number} ({$payment->gateway->label()})", $payment, [], $by);
+
+        return $payment;
     }
 
     /** Send an approved refund to the gateway (or record a manual one). */

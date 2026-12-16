@@ -298,7 +298,8 @@
     var PAY_NOTES = {
       card: "You'll enter card details on our secure payment page after you place the order.",
       paypal: "You'll finish paying in PayPal after you place the order.",
-      bank: "We'll show the bank details after you place the order. Work starts when the transfer arrives, usually in 1 to 2 business days."
+      bank: "We'll show the bank details after you place the order. Work starts when the transfer arrives, usually in 1 to 2 business days.",
+      invoice: 'Work starts right away. This order goes on your company\'s monthly invoice, due ' + ((window.BUROK_ORDER || {}).netDays || 30) + ' days after it is issued.'
     };
     function payNote() {
       var kind = $('input[name="payment"]:checked').data('kind');
@@ -470,6 +471,12 @@
           rows.push('Work starts when the transfer arrives.');
           $('#bankDetails').html(rows.join('<br>'));
           $('#bankBox').removeClass('d-none');
+        }
+        if (res.on_account) {
+          $('#bankBox i').attr('class', 'fa-solid fa-file-invoice');
+          $('#bankDetails').text("We've started on it. It will be on your company's next monthly invoice.");
+          $('#bankBox').removeClass('d-none');
+          $('#trackLink').text('View your order');
         }
         bootstrap.Modal.getOrCreateInstance(document.getElementById('successModal')).show();
       }).fail(function (xhr) {

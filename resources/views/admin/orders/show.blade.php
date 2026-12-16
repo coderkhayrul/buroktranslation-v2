@@ -30,6 +30,13 @@
 
   @include('admin.partials.flash', ['keys' => ['status', 'files', 'revision', 'linguist_id', 'reassign_reason', 'source_language_id', 'target_language_id', 'units', 'rate', 'due_at', 'file', 'kind', 'body']])
 
+  @if ($order->revision_requested_at && $order->status === \App\Enums\OrderStatus::Delivered)
+  <div class="ad-alert mb-3" role="status">
+    <span class="ad-alert-icon"><i class="fa-solid fa-rotate-left"></i></span>
+    <p><strong>The customer asked for changes</strong> on {{ $order->revision_requested_at->timezone($tz)->format('M j, g:i A') }}. Their message is in the internal notes. Start the revision below when it is ready to go back to the linguist.</p>
+  </div>
+  @endif
+
   <div class="row g-3">
     <div class="col-lg-7">
       {{-- Pipeline --}}
@@ -126,7 +133,7 @@
             <label class="form-label" for="rev_body">What needs to change?</label>
             <textarea class="form-control" id="rev_body" name="body" rows="3" maxlength="2000" required>{{ old('body') }}</textarea>
             <div class="form-check mt-2">
-              <input class="form-check-input" type="checkbox" name="from_customer" value="1" id="rev_customer">
+              <input class="form-check-input" type="checkbox" name="from_customer" value="1" id="rev_customer" @checked(old('from_customer', $order->revision_requested_at !== null))>
               <label class="form-check-label" for="rev_customer">The customer asked for this</label>
             </div>
             <div class="ad-form-actions"><button type="submit" class="btn btn-ghost-ad"><i class="fa-solid fa-rotate-left"></i>Send back for revision</button></div>
@@ -142,7 +149,7 @@
         @forelse ($order->notes as $note)
           <div class="mb-3 pb-3 border-bottom">
             <div class="d-flex justify-content-between gap-2">
-              <strong>{{ $note->admin?->name ?? 'Admin' }}</strong>
+              <strong>{{ $note->admin?->name ?? ($note->admin_id === null && str_starts_with($note->body, 'Customer revision request') ? 'Customer' : 'Admin') }}</strong>
               <small class="muted">{{ $note->created_at->timezone($tz)->format('M j, g:i A') }}</small>
             </div>
             <p class="mb-0 mt-1" style="white-space: pre-line;">{{ $note->body }}</p>

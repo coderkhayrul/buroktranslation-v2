@@ -63,12 +63,14 @@
       @endcan
     </ul>
 
+    @can('customers.view')
     <p class="sb-label">Customers</p>
     <ul class="sb-menu list-unstyled">
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-users"></i><span>Customers</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-building"></i><span>Business accounts</span></a></li>
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-star"></i><span>Reviews</span></a></li>
+      <li><a href="{{ route('admin.customers.index') }}" class="sb-link @if (request()->routeIs('admin.customers.*')) active @endif" @if (request()->routeIs('admin.customers.*')) aria-current="page" @endif><i class="fa-solid fa-users"></i><span>Customers</span></a></li>
+      <li><a href="{{ route('admin.business-accounts.index') }}" class="sb-link @if (request()->routeIs('admin.business-accounts.*')) active @endif" @if (request()->routeIs('admin.business-accounts.*')) aria-current="page" @endif><i class="fa-solid fa-building"></i><span>Business accounts</span></a></li>
+      <li><a href="{{ route('admin.reviews.index') }}" class="sb-link @if (request()->routeIs('admin.reviews.*')) active @endif" @if (request()->routeIs('admin.reviews.*')) aria-current="page" @endif><i class="fa-solid fa-star"></i><span>Reviews</span>@if (($pendingReviews ?? 0) > 0)<span class="sb-badge warn" title="Reviews waiting for approval">{{ $pendingReviews }}</span>@endif</a></li>
     </ul>
+    @endcan
 
     @canany(['payments.view', 'promo_codes.manage'])
     <p class="sb-label">Finance</p>

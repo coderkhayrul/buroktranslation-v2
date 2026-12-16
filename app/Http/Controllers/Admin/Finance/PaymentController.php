@@ -38,7 +38,7 @@ class PaymentController extends Controller
     public function show(Payment $payment): View
     {
         Gate::authorize('view', $payment);
-        $payment->load(['order.user', 'order.invoice', 'verifiedBy:id,name', 'refunds' => fn ($q) => $q->latest()->with('decidedBy:id,name', 'requestedByAdmin:id,name', 'requestedByUser:id,first_name,last_name')]);
+        $payment->load(['order.user', 'order.invoice', 'invoice.businessAccount', 'invoice.orders:id,number,invoice_id,total_cents,payment_status', 'verifiedBy:id,name', 'refunds' => fn ($q) => $q->latest()->with('decidedBy:id,name', 'requestedByAdmin:id,name', 'requestedByUser:id,first_name,last_name')]);
 
         return view('admin.payments.show', [
             'payment' => $payment,
