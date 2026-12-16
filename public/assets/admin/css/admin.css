@@ -232,6 +232,13 @@ kbd { font-family: var(--font-body); font-size: .72rem; font-weight: 700; paddin
 .profile-card small { display: block; color: var(--text-3); font-size: .8rem; overflow-wrap: anywhere; }
 .role-chip { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 2px 9px; border-radius: 99px; background: var(--brand-soft); color: var(--brand-700); font-size: .74rem; font-weight: 700; }
 [data-theme="dark"] .role-chip { color: #6FD3A0; }
+/* avatars: uploaded photo or initials (topbar, profile menu, My profile) */
+.ad-avatar { width: 36px; height: 36px; flex: 0 0 auto; border-radius: 10px; display: grid; place-items: center; object-fit: cover; background: var(--brand-soft); color: var(--brand-700); font-weight: 700; font-size: .82rem; }
+.ad-avatar.lg { width: 44px; height: 44px; border-radius: 12px; font-size: .95rem; }
+.ad-avatar.xl { width: 88px; height: 88px; border-radius: 20px; font-size: 1.6rem; }
+[data-theme="dark"] .ad-avatar { color: #6FD3A0; }
+.profile-hero { display: flex; align-items: center; gap: 16px; }
+.profile-bio { margin: 16px 0 0; color: var(--text-2); font-size: .9rem; line-height: 1.55; white-space: pre-line; }
 
 /* 6. Page head, cards, alert ---------------------------------- */
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }

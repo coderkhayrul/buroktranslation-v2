@@ -49,21 +49,22 @@
         $adminName = $adminUser?->name ?? 'Admin';
         $adminEmail = $adminUser?->email ?? '';
         $adminRole = $adminUser?->role?->name ?? 'Admin';
+        $adminLabel = $adminUser?->job_title ?: $adminRole;
     @endphp
     <div class="dropdown">
       <button type="button" class="tb-profile" data-bs-toggle="dropdown" aria-expanded="false">
-        <img src="{{ asset('assets/admin/img/favicon.svg') }}" alt="{{ $adminName }}" width="36" height="36">
-        <span class="tb-profile-text d-none d-lg-block"><strong>{{ $adminName }}</strong><small>{{ $adminRole }}</small></span>
+        @include('admin.profile.partials.avatar', ['admin' => $adminUser, 'px' => 36, 'alt' => $adminName])
+        <span class="tb-profile-text d-none d-lg-block"><strong>{{ $adminName }}</strong><small>{{ $adminLabel }}</small></span>
         <i class="fa-solid fa-chevron-down d-none d-lg-inline"></i>
       </button>
       <ul class="dropdown-menu dropdown-menu-end ad-menu profile-menu">
         <li class="profile-card">
-          <img src="{{ asset('assets/admin/img/favicon.svg') }}" alt="" width="44" height="44">
+          @include('admin.profile.partials.avatar', ['admin' => $adminUser, 'size' => 'lg', 'px' => 44])
           <div><strong>{{ $adminName }}</strong><small>{{ $adminEmail }}</small><span class="role-chip"><i class="fa-solid fa-shield-halved"></i>{{ $adminRole }}</span></div>
         </li>
         <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item" href="#"><i class="fa-regular fa-user"></i>My profile</a></li>
-        <li><a class="dropdown-item" href="#"><i class="fa-solid fa-gear"></i>Account settings</a></li>
+        <li><a class="dropdown-item @if (request()->routeIs('admin.profile.show')) active @endif" href="{{ route('admin.profile.show') }}"><i class="fa-regular fa-user"></i>My profile</a></li>
+        <li><a class="dropdown-item @if (request()->routeIs('admin.account.settings')) active @endif" href="{{ route('admin.account.settings') }}"><i class="fa-solid fa-gear"></i>Account settings</a></li>
         @can('activity_logs.view')
         <li><a class="dropdown-item" href="{{ route('admin.activity-logs.index') }}"><i class="fa-solid fa-clock-rotate-left"></i>Activity log</a></li>
         @endcan

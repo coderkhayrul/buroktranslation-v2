@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\Orders;
 use App\Http\Controllers\Admin\Reviews;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\Settings;
@@ -42,8 +43,16 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::post('reset-password', [ResetPasswordController::class, 'store'])->middleware('throttle:password-reset')->name('password.store');
     });
 
-    Route::middleware(['auth:admin', 'admin.active'])->group(function (): void {
+    // auth.session: a password change (or "Sign out of other browsers") ends the admin's other sessions.
+    Route::middleware(['auth:admin', 'auth.session', 'admin.active', 'admin.timezone'])->group(function (): void {
         Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
+
+        // Topbar profile menu: My profile and Account settings (always the signed-in admin's own account).
+        Route::get('profile', [ProfileController::class, 'show'])->name('profile.show');
+        Route::get('account/settings', [ProfileController::class, 'settings'])->name('account.settings');
+        Route::put('account/settings/profile', [ProfileController::class, 'updateProfile'])->middleware('throttle:20,1')->name('account.profile.update');
+        Route::put('account/settings/password', [ProfileController::class, 'updatePassword'])->middleware('throttle:6,1')->name('account.password.update');
+        Route::post('account/settings/sessions', [ProfileController::class, 'logoutOtherSessions'])->middleware('throttle:6,1')->name('account.sessions.logout');
 
         // Topbar bell: each admin's own notifications (JSON; send the X-CSRF-TOKEN header).
         Route::get('notifications', [NotificationController::class, 'index'])->middleware('throttle:120,1')->name('notifications.index');

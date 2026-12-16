@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * A staff member of the admin panel (guard: admin).
@@ -28,6 +29,10 @@ class Admin extends Authenticatable
         'email',
         'password',
         'is_active',
+        'phone',
+        'job_title',
+        'bio',
+        'timezone',
     ];
 
     /** @var list<string> */
@@ -48,6 +53,7 @@ class Admin extends Authenticatable
             'password' => 'hashed',
             'is_active' => 'boolean',
             'last_login_at' => 'datetime',
+            'password_changed_at' => 'datetime',
         ];
     }
 
@@ -86,6 +92,18 @@ class Admin extends Authenticatable
         }
 
         return in_array($slug, $this->permissionCache, true);
+    }
+
+    /** Public URL of the uploaded avatar, or null to show the initials. */
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null;
+    }
+
+    /** The admin's own display timezone, else the site's. */
+    public function displayTimezone(): string
+    {
+        return $this->timezone ?: (string) config('app.display_timezone', 'UTC');
     }
 
     public function initials(): string
