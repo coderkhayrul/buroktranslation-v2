@@ -10,7 +10,7 @@
 <aside class="sidebar" id="sidebar" aria-label="Linguist navigation">
   <div class="sidebar-head">
     <a href="{{ route('linguist.dashboard') }}" class="sb-brand">
-      <img src="{{ asset('admin/img/favicon.svg') }}" width="36" height="36" alt="">
+      <img src="{{ asset('assets/admin/img/favicon.svg') }}" width="36" height="36" alt="">
       <span class="sb-brand-text">Burok<span>Linguist</span></span>
     </a>
     <button type="button" class="sb-close d-xl-none" data-sidebar-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>

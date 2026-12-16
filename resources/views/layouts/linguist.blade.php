@@ -10,7 +10,7 @@
   @if ($site['favicon_url'])
   <link rel="icon" href="{{ $site['favicon_url'] }}">
   @else
-  <link rel="icon" type="image/svg+xml" href="{{ asset('admin/img/favicon.svg') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('assets/admin/img/favicon.svg') }}">
   @endif
 
   <!-- apply the saved theme and sidebar state before first paint (no flash) -->
@@ -34,8 +34,8 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <!-- Same shell and tokens as the admin panel (#1C995E / #0E2A1F) -->
-  <link rel="stylesheet" href="{{ asset('admin/css/admin.css') }}">
-  <link rel="stylesheet" href="{{ asset('admin/css/crud.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/admin/css/admin.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/admin/css/crud.css') }}">
   @stack('styles')
 </head>
 <body>
@@ -77,9 +77,9 @@
   });
 </script>
 <!-- Shell script shared with the admin panel (sidebar, theme, toasts, forms) -->
-<script src="{{ asset('admin/js/admin.js') }}"></script>
-<script src="{{ asset('admin/js/crud.js') }}"></script>
-<script src="{{ asset('admin/js/linguist.js') }}"></script>
+<script src="{{ asset('assets/admin/js/admin.js') }}"></script>
+<script src="{{ asset('assets/admin/js/crud.js') }}"></script>
+<script src="{{ asset('assets/admin/js/linguist.js') }}"></script>
 @if (session('status'))
 <script>
   $(function () { window.adminToast(@json(session('status'))); });

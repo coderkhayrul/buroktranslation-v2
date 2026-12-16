@@ -53,13 +53,13 @@
     @endphp
     <div class="dropdown">
       <button type="button" class="tb-profile" data-bs-toggle="dropdown" aria-expanded="false">
-        <img src="{{ asset('admin/img/favicon.svg') }}" alt="{{ $adminName }}" width="36" height="36">
+        <img src="{{ asset('assets/admin/img/favicon.svg') }}" alt="{{ $adminName }}" width="36" height="36">
         <span class="tb-profile-text d-none d-lg-block"><strong>{{ $adminName }}</strong><small>{{ $adminRole }}</small></span>
         <i class="fa-solid fa-chevron-down d-none d-lg-inline"></i>
       </button>
       <ul class="dropdown-menu dropdown-menu-end ad-menu profile-menu">
         <li class="profile-card">
-          <img src="{{ asset('admin/img/favicon.svg') }}" alt="" width="44" height="44">
+          <img src="{{ asset('assets/admin/img/favicon.svg') }}" alt="" width="44" height="44">
           <div><strong>{{ $adminName }}</strong><small>{{ $adminEmail }}</small><span class="role-chip"><i class="fa-solid fa-shield-halved"></i>{{ $adminRole }}</span></div>
         </li>
         <li><hr class="dropdown-divider"></li>
