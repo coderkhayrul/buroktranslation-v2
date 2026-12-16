@@ -219,6 +219,7 @@
       </div>
     </div>
 
+    @feature('business_accounts') {{-- switched off: config/features.php --}}
     <!-- Business banner -->
     <div class="business-banner reveal">
       <div class="row align-items-center g-0">
@@ -241,6 +242,7 @@
         </div>
       </div>
     </div>
+    @endfeature
   </div>
 </section>
 

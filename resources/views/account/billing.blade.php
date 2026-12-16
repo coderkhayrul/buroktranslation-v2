@@ -91,7 +91,7 @@
 
 {{-- Invoices --}}
 <section class="acc-card is-flush" aria-labelledby="invoices">
-  <div class="acc-card-head"><div><h2 id="invoices">Invoices</h2><p>PDF invoices for your paid orders{{ auth('web')->user()->businessAccount ? ' and monthly company invoices' : '' }}.</p></div></div>
+  <div class="acc-card-head"><div><h2 id="invoices">Invoices</h2><p>PDF invoices for your paid orders{{ (\App\Models\BusinessAccount::enabled() && auth('web')->user()->businessAccount) ? ' and monthly company invoices' : '' }}.</p></div></div>
   @if ($invoices->isEmpty())
     <div class="acc-empty"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i><h3>No invoices yet</h3><p>An invoice is created as soon as an order is paid.</p></div>
   @else

@@ -12,6 +12,7 @@ use App\Services\Sms\SmsManager;
 use App\View\Composers\SiteSettingsComposer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
@@ -35,6 +36,9 @@ class AppServiceProvider extends ServiceProvider
         $this->configureAuthorization();
         $this->configureSettings();
         $this->configureAdminSidebar();
+
+        // @feature('business_accounts') ... @endfeature: markup for a switched-off feature (config/features.php).
+        Blade::if('feature', fn (string $feature): bool => (bool) config("features.$feature"));
 
         // Customer password rules (match the hints on the register and reset forms).
         Password::defaults(fn (): Password => Password::min(8)->mixedCase()->numbers());

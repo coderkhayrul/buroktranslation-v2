@@ -95,7 +95,7 @@ class User extends Authenticatable implements MustVerifyEmail
     /** Owner or admin of a business account: sees every team order and invoice, manages the team. */
     public function managesTeam(): bool
     {
-        return $this->business_account_id !== null && $this->team_role?->managesTeam() === true;
+        return BusinessAccount::enabled() && $this->business_account_id !== null && $this->team_role?->managesTeam() === true;
     }
 
     /** The full name, or the email when no name was given. */

@@ -140,13 +140,16 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('customers/{customer}', [Customers\CustomerController::class, 'show'])->whereNumber('customer')->name('customers.show');
         Route::patch('customers/{customer}/status', [Customers\CustomerController::class, 'status'])->whereNumber('customer')->name('customers.status');
 
-        Route::get('business-accounts', [Customers\BusinessAccountController::class, 'index'])->name('business-accounts.index');
-        Route::get('business-accounts/create', [Customers\BusinessAccountController::class, 'create'])->name('business-accounts.create');
-        Route::post('business-accounts', [Customers\BusinessAccountController::class, 'store'])->name('business-accounts.store');
-        Route::get('business-accounts/{businessAccount}', [Customers\BusinessAccountController::class, 'show'])->whereNumber('businessAccount')->name('business-accounts.show');
-        Route::get('business-accounts/{businessAccount}/edit', [Customers\BusinessAccountController::class, 'edit'])->whereNumber('businessAccount')->name('business-accounts.edit');
-        Route::put('business-accounts/{businessAccount}', [Customers\BusinessAccountController::class, 'update'])->whereNumber('businessAccount')->name('business-accounts.update');
-        Route::delete('business-accounts/{businessAccount}/members/{member}', [Customers\BusinessAccountController::class, 'removeMember'])->whereNumber(['businessAccount', 'member'])->name('business-accounts.members.destroy');
+        // Business accounts (switched off: config/features.php business_accounts).
+        Route::middleware('feature:business_accounts')->group(function (): void {
+            Route::get('business-accounts', [Customers\BusinessAccountController::class, 'index'])->name('business-accounts.index');
+            Route::get('business-accounts/create', [Customers\BusinessAccountController::class, 'create'])->name('business-accounts.create');
+            Route::post('business-accounts', [Customers\BusinessAccountController::class, 'store'])->name('business-accounts.store');
+            Route::get('business-accounts/{businessAccount}', [Customers\BusinessAccountController::class, 'show'])->whereNumber('businessAccount')->name('business-accounts.show');
+            Route::get('business-accounts/{businessAccount}/edit', [Customers\BusinessAccountController::class, 'edit'])->whereNumber('businessAccount')->name('business-accounts.edit');
+            Route::put('business-accounts/{businessAccount}', [Customers\BusinessAccountController::class, 'update'])->whereNumber('businessAccount')->name('business-accounts.update');
+            Route::delete('business-accounts/{businessAccount}/members/{member}', [Customers\BusinessAccountController::class, 'removeMember'])->whereNumber(['businessAccount', 'member'])->name('business-accounts.members.destroy');
+        });
 
         Route::get('reviews', [Reviews\ReviewController::class, 'index'])->name('reviews.index');
         Route::get('reviews/{review}', [Reviews\ReviewController::class, 'show'])->whereNumber('review')->name('reviews.show');
@@ -196,7 +199,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::post('refunds/{refund}/reject', [Finance\RefundController::class, 'reject'])->name('refunds.reject');
         Route::post('refunds/{refund}/retry', [Finance\RefundController::class, 'retry'])->name('refunds.retry');
         Route::get('invoices', [Finance\InvoiceController::class, 'index'])->name('invoices.index');
-        Route::post('invoices/generate', [Finance\InvoiceController::class, 'generate'])->middleware('throttle:10,1')->name('invoices.generate');
+        Route::post('invoices/generate', [Finance\InvoiceController::class, 'generate'])->middleware(['feature:business_accounts', 'throttle:10,1'])->name('invoices.generate');
         Route::get('invoices/{invoice}', [Finance\InvoiceController::class, 'show'])->name('invoices.show');
         Route::get('invoices/{invoice}/pdf', [Finance\InvoiceController::class, 'pdf'])->middleware('throttle:30,1')->name('invoices.pdf');
 

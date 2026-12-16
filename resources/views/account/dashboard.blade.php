@@ -10,7 +10,7 @@
     <h1>Hi {{ $customer->first_name }}</h1>
     <p>
       {{ $customer->account_type->label() }} account
-      @if ($customer->businessAccount) for {{ $customer->businessAccount->name }} @endif
+      @if (\App\Models\BusinessAccount::enabled() && $customer->businessAccount) for {{ $customer->businessAccount->name }} @endif
       · here is where your translations stand.
     </p>
   </div>

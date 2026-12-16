@@ -153,17 +153,20 @@ Route::prefix('account')->name('account.')->middleware(['auth:web', 'customer.ac
     Route::get('quotes/{quote}', [Account\QuoteController::class, 'show'])->name('quotes.show');
     Route::post('quotes/{quote}/accept', [Account\QuoteController::class, 'accept'])->middleware('throttle:10,1')->name('quotes.accept');
 
-    // Profile, security and business team
+    // Profile and security
     Route::get('profile', [Account\ProfileController::class, 'show'])->name('profile');
     Route::put('profile', [Account\ProfileController::class, 'update'])->name('profile.update');
     Route::put('profile/shipping', [Account\ProfileController::class, 'shipping'])->name('profile.shipping');
     Route::put('profile/password', [Account\ProfileController::class, 'password'])->middleware('throttle:6,1')->name('profile.password');
-    Route::put('team/company', [Account\TeamController::class, 'company'])->name('team.company');
-    Route::post('team/invitations', [Account\TeamController::class, 'invite'])->middleware('throttle:10,1')->name('team.invite');
-    Route::delete('team/invitations/{invitation}', [Account\TeamController::class, 'cancelInvitation'])->whereNumber('invitation')->name('team.invitations.destroy');
-    Route::patch('team/members/{member}', [Account\TeamController::class, 'role'])->whereNumber('member')->name('team.role');
-    Route::delete('team/members/{member}', [Account\TeamController::class, 'remove'])->whereNumber('member')->name('team.remove');
-    Route::post('team/leave', [Account\TeamController::class, 'leave'])->name('team.leave');
-    Route::get('team/join/{token}', [Account\TeamController::class, 'join'])->where('token', '[A-Za-z0-9]{40,80}')->name('team.join');
-    Route::post('team/join/{token}', [Account\TeamController::class, 'accept'])->where('token', '[A-Za-z0-9]{40,80}')->name('team.join.accept');
+    // Business team (switched off: config/features.php business_accounts).
+    Route::middleware('feature:business_accounts')->group(function (): void {
+        Route::put('team/company', [Account\TeamController::class, 'company'])->name('team.company');
+        Route::post('team/invitations', [Account\TeamController::class, 'invite'])->middleware('throttle:10,1')->name('team.invite');
+        Route::delete('team/invitations/{invitation}', [Account\TeamController::class, 'cancelInvitation'])->whereNumber('invitation')->name('team.invitations.destroy');
+        Route::patch('team/members/{member}', [Account\TeamController::class, 'role'])->whereNumber('member')->name('team.role');
+        Route::delete('team/members/{member}', [Account\TeamController::class, 'remove'])->whereNumber('member')->name('team.remove');
+        Route::post('team/leave', [Account\TeamController::class, 'leave'])->name('team.leave');
+        Route::get('team/join/{token}', [Account\TeamController::class, 'join'])->where('token', '[A-Za-z0-9]{40,80}')->name('team.join');
+        Route::post('team/join/{token}', [Account\TeamController::class, 'accept'])->where('token', '[A-Za-z0-9]{40,80}')->name('team.join.accept');
+    });
 });

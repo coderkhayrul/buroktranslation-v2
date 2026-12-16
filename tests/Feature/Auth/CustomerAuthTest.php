@@ -57,6 +57,7 @@ class CustomerAuthTest extends TestCase
 
     public function test_business_account_requires_company_name(): void
     {
+        config(['features.business_accounts' => true]); // switched off by default (config/features.php)
         $this->post('/register', $this->registration(['account_type' => 'business']))->assertSessionHasErrors('company');
 
         $this->post('/register', $this->registration(['account_type' => 'business', 'company' => 'Meridian Law']))

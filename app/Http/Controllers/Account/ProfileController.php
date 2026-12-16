@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Account\UpdatePasswordRequest;
 use App\Http\Requests\Account\UpdateProfileRequest;
 use App\Http\Requests\Account\UpdateShippingRequest;
+use App\Models\BusinessAccount;
 use App\Services\Account\ProfileService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class ProfileController extends Controller
     public function show(Request $request): View
     {
         $user = $request->user('web');
-        $account = $user->businessAccount?->load([
+        $account = ! BusinessAccount::enabled() ? null : $user->businessAccount?->load([
             'members' => fn ($q) => $q->orderByRaw("case team_role when 'owner' then 0 when 'admin' then 1 else 2 end")->orderBy('first_name'),
             'pendingInvitations',
         ]);

@@ -81,12 +81,14 @@
 </section>
 @endif
 
+@feature('business_accounts') {{-- switched off: config/features.php --}}
 <section class="section bg-mint ind-features">
   <div class="container">
     <div class="row justify-content-center"><div class="col-lg-7 text-center"><div class="section-head"><h2>Included with every business account</h2><p>Whatever your industry, these come as standard.</p></div></div></div>
     <div class="row g-3 g-lg-4"><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-user-tie"></i></div><h3>Dedicated project manager</h3><p>One person who knows your account, your deadlines and your terminology.</p></div></div><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-book"></i></div><h3>Glossaries and translation memory</h3><p>Approved terms reused on every order, and lower rates on repeated text.</p></div></div><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-code"></i></div><h3>API and integrations</h3><p>Send files from your own system or from shared folders.</p></div></div><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Volume pricing</h3><p>Certified pages from $17 as your monthly volume grows.</p></div></div><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><h3>One monthly invoice</h3><p>Net-30 terms, cost centers and purchase order numbers.</p></div></div><div class="col-sm-6 col-lg-4"><div class="value-card"><div class="value-icon"><i class="fa-solid fa-users"></i></div><h3>Team accounts</h3><p>Unlimited users, shared order history and role-based access.</p></div></div></div>
   </div>
 </section>
+@endfeature
 
 <section class="section ind-flow">
   <div class="container">

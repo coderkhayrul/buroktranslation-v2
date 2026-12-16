@@ -154,13 +154,15 @@
             <p>If you paid by bank transfer, we refund to the same account. Any bank fees charged to us for the return transfer are not deducted from your refund.</p>
           </section>
 
+          @feature('business_accounts') {{-- switched off: config/features.php --}}
           <section class="legal-sec" id="business">
             <h2><span class="sec-num">8.</span>Business accounts<a href="#business" class="anchor-link" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h2>
             <p>Business accounts that pay by monthly invoice receive refunds as a credit note on the next invoice, unless a cash refund is agreed in writing.</p>
           </section>
+          @endfeature
 
           <section class="legal-sec" id="changes">
-            <h2><span class="sec-num">9.</span>Changes to this policy<a href="#changes" class="anchor-link" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h2>
+            <h2><span class="sec-num">{{ config('features.business_accounts') ? 9 : 8 }}.</span>Changes to this policy<a href="#changes" class="anchor-link" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h2>
             <p>We may update this policy. The version that applies is the one in force on the day you placed your order. We'll show the date of the latest change at the top of this page.</p>
           </section>
 

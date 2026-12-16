@@ -33,6 +33,7 @@
 
     <nav class="tabs-line pad" aria-label="Filter customers">
       @foreach ($tabs as $key => $label)
+        @continue($key === 'business' && ! \App\Models\BusinessAccount::enabled())
         @php $active = $filters['tab'] === $key; @endphp
         <a href="{{ route('admin.customers.index', array_filter(['tab' => $key === 'all' ? null : $key, 'q' => $filters['q']])) }}" class="tab-line @if ($active) active @endif" @if ($active) aria-current="page" @endif>{{ $label }} <span>{{ $counts[$key] ?? 0 }}</span></a>
       @endforeach
@@ -58,7 +59,7 @@
           @foreach ($customers as $customer)
           <tr>
             <td><a href="{{ route('admin.customers.show', $customer) }}" class="o-cust"><span class="o-av" aria-hidden="true">{{ mb_strtoupper(mb_substr((string) $customer->first_name, 0, 1).mb_substr((string) $customer->last_name, 0, 1)) }}</span><span><strong>{{ $customer->fullName() }}</strong><small>{{ $customer->email }}</small></span></a></td>
-            <td class="cell-inline">{{ $customer->account_type->label() }}@if ($customer->businessAccount)<small class="d-block muted">{{ $customer->businessAccount->name }}@if ($customer->team_role) · {{ $customer->team_role->label() }}@endif</small>@endif</td>
+            <td class="cell-inline">{{ $customer->account_type->label() }}@if (\App\Models\BusinessAccount::enabled() && $customer->businessAccount)<small class="d-block muted">{{ $customer->businessAccount->name }}@if ($customer->team_role) · {{ $customer->team_role->label() }}@endif</small>@endif</td>
             <td class="num">{{ number_format($customer->orders_count) }}</td>
             <td class="num">{{ $money((int) $customer->paid_cents) }}</td>
             <td class="cell-inline muted">{{ $customer->last_order_at ? \Illuminate\Support\Carbon::parse($customer->last_order_at)->timezone($tz)->format('M j, Y') : '—' }}</td>

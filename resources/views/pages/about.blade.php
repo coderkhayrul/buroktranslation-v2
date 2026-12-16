@@ -90,10 +90,12 @@
             <span class="ms-year">2021</span>
             <div class="ms-body"><h3>London and Dhaka offices</h3><p>Round-the-clock support across three time zones, with a linguist team in South Asia.</p></div>
           </li>
+          @feature('business_accounts') {{-- switched off: config/features.php --}}
           <li>
             <span class="ms-year">2024</span>
             <div class="ms-body"><h3>Business accounts and API</h3><p>Law firms and universities can now send documents straight from their own systems.</p></div>
           </li>
+          @endfeature
           <li class="ms-now">
             <span class="ms-year">2026</span>
             <div class="ms-body"><h3>240,000 documents and counting</h3><p>70+ languages, 1,200 linguists and an average rating of 4.9 out of 5.</p></div>

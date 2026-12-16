@@ -16,6 +16,7 @@ use App\Models\ActivityLog;
 use App\Models\Assignment;
 use App\Models\Language;
 use App\Models\Linguist;
+use App\Models\BusinessAccount;
 use App\Models\Order;
 use App\Models\Review;
 use App\Models\Shipment;
@@ -195,13 +196,14 @@ class DashboardAnalyticsService
     /** Net revenue split: business accounts, then the two services for everyone else. @return list<array{name: string, color: string, v: float}> */
     private function serviceMix(CarbonImmutable $from, CarbonImmutable $to): array
     {
-        $business = 'CASE WHEN business_account_id IS NULL THEN 0 ELSE 1 END';
+        // Business accounts switched off (config/features.php): every order counts under its service.
+        $business = BusinessAccount::enabled() ? 'CASE WHEN business_account_id IS NULL THEN 0 ELSE 1 END' : '0';
         $rows = Order::query()->toBase()
             ->whereNotNull('paid_at')
             ->whereBetween('paid_at', [$from->utc(), $to->utc()])
             ->selectRaw("service_type, $business as is_business, SUM(paid_cents) as paid, SUM(refunded_cents) as refunded")
             ->groupBy('service_type')
-            ->groupByRaw($business)
+            ->when(BusinessAccount::enabled(), fn ($q) => $q->groupByRaw($business))
             ->get();
 
         $totals = ['certified' => 0, 'standard' => 0, 'business' => 0];
@@ -211,11 +213,16 @@ class DashboardAnalyticsService
             $totals[$key] = ($totals[$key] ?? 0) + (int) $row->paid - (int) $row->refunded;
         }
 
-        return [
+        $mix = [
             ['name' => ServiceType::Certified->label(), 'color' => 'var(--series-1)', 'v' => $totals['certified'] / 100],
             ['name' => ServiceType::Standard->label(), 'color' => 'var(--series-2)', 'v' => $totals['standard'] / 100],
-            ['name' => 'Business accounts', 'color' => 'var(--series-3)', 'v' => $totals['business'] / 100],
         ];
+
+        if (BusinessAccount::enabled()) {
+            $mix[] = ['name' => 'Business accounts', 'color' => 'var(--series-3)', 'v' => $totals['business'] / 100];
+        }
+
+        return $mix;
     }
 
     /** @return list<array{0: string, 1: int}> */

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\Auth;
 
 use App\Enums\AccountType;
+use App\Models\BusinessAccount;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
@@ -24,6 +25,11 @@ class RegisterRequest extends FormRequest
             'first_name' => trim((string) $this->input('first_name')),
             'last_name' => trim((string) $this->input('last_name')),
         ]);
+
+        // Business sign-up is switched off (config/features.php): every new account is personal.
+        if (! BusinessAccount::enabled()) {
+            $this->merge(['account_type' => AccountType::Personal->value, 'company' => null]);
+        }
     }
 
     /** @return array<string, mixed> */

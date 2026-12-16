@@ -282,6 +282,7 @@ class FinanceTest extends AdminTestCase
 
     public function test_generate_monthly_invoices_is_queued_for_a_finished_month(): void
     {
+        config(['features.business_accounts' => true]); // switched off by default (config/features.php)
         Queue::fake();
         $this->actingAs($this->admin(Role::MANAGER), 'admin');
 

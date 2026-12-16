@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Mail;
 
+use App\Models\BusinessAccount;
 use App\Enums\ActivityCategory;
 use App\Models\Admin;
 use App\Models\EmailTemplate;
@@ -24,7 +25,9 @@ class EmailTemplateService
     /** @return LengthAwarePaginator<int, EmailTemplate> */
     public function paginate(): LengthAwarePaginator
     {
-        return EmailTemplate::query()->with('editor:id,name')->orderBy('audience')->orderBy('name')->paginate(20);
+        return EmailTemplate::query()->with('editor:id,name')
+            ->when(! BusinessAccount::enabled(), fn ($q) => $q->where('key', '!=', 'business.invitation')) // switched off: config/features.php
+            ->orderBy('audience')->orderBy('name')->paginate(20);
     }
 
     /** @param array<string, mixed> $data */

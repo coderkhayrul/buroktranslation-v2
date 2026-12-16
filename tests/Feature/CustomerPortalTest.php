@@ -104,6 +104,7 @@ class CustomerPortalTest extends TestCase
 
     public function test_team_owners_and_admins_see_team_orders_but_members_only_their_own(): void
     {
+        config(['features.business_accounts' => true]); // switched off by default (config/features.php)
         $owner = User::factory()->business()->create();
         $account = $owner->businessAccount;
         $member = $this->joinTeam($account->id, TeamRole::Member);
@@ -198,6 +199,7 @@ class CustomerPortalTest extends TestCase
 
     public function test_business_rates_and_monthly_invoice_checkout(): void
     {
+        config(['features.business_accounts' => true]); // switched off by default (config/features.php)
         $owner = User::factory()->business()->create();
         $owner->businessAccount->forceFill(['page_rate_cents' => 1800, 'net_terms' => true, 'net_terms_days' => 30])->save();
         $personal = User::factory()->create();
@@ -305,6 +307,7 @@ class CustomerPortalTest extends TestCase
 
     public function test_an_owner_invites_a_teammate_who_joins_within_the_seat_limit(): void
     {
+        config(['features.business_accounts' => true]); // switched off by default (config/features.php)
         $owner = User::factory()->business()->create();
         $account = $owner->businessAccount;
         $account->forceFill(['seat_limit' => 2])->save();
@@ -352,6 +355,7 @@ class CustomerPortalTest extends TestCase
 
     public function test_the_owner_edits_the_company_details(): void
     {
+        config(['features.business_accounts' => true]); // switched off by default (config/features.php)
         $owner = User::factory()->business()->create();
 
         $this->actingAs($owner, 'web')->put(route('account.team.company'), ['name' => 'Acme Legal LLC', 'billing_email' => 'AP@acme.test', 'tax_id' => 'US-123'])->assertSessionHasNoErrors();

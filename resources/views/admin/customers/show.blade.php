@@ -102,7 +102,7 @@
           @endif
           <li><span>Newsletter</span><span class="text-end">{{ $customer->newsletter_opt_in ? 'Subscribed' : 'No' }}</span></li>
           <li><span>Last sign-in</span><span class="text-end">{{ $customer->last_login_at?->timezone($tz)->format('M j, Y g:i A') ?? 'Never' }}</span></li>
-          @if ($business)
+          @if ($business && \App\Models\BusinessAccount::enabled())
           <li><span>Business</span><span class="text-end">@can('customers.view')<a href="{{ route('admin.business-accounts.show', $business) }}">{{ $business->name }}</a>@endcan<small class="d-block muted">{{ $customer->team_role?->label() }}</small></span></li>
           @endif
         </ul>

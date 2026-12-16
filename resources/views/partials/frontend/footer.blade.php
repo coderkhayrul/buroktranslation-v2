@@ -45,7 +45,9 @@
             <li><a href="{{ url('/documents') }}">By document</a></li>
             <li><a href="{{ url('/use-cases') }}">By use case</a></li>
             <li><a href="{{ url('/industries') }}">By industry</a></li>
+            @feature('business_accounts') {{-- switched off: config/features.php --}}
             <li><a href="#">Business accounts</a></li>
+            @endfeature
             <li><a href="#">Translation API</a></li>
           </ul>
         </div>

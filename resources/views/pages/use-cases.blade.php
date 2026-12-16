@@ -84,6 +84,7 @@
   </div>
 </section>
 
+@feature('business_accounts') {{-- switched off: config/features.php --}}
 <section class="section who-section">
   <div class="container">
     <div class="row g-4 g-lg-5 align-items-center">
@@ -101,6 +102,7 @@
     </div>
   </div>
 </section>
+@endfeature
 
 <section class="cta-banner">
   <div class="container">

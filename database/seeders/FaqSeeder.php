@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Models\BusinessAccount;
 use App\Models\Faq;
 use App\Models\FaqCategory;
 use App\Services\Content\HtmlSanitizer;
@@ -21,10 +22,12 @@ class FaqSeeder extends Seeder
             $category = FaqCategory::query()->firstOrCreate(['slug' => $slug], ['name' => $name, 'sort_order' => $order + 1]);
 
             foreach ($questions as $i => [$question, $answer]) {
+                // Business accounts are switched off (config/features.php): their FAQ stays unpublished and unmentioned.
+                $business = BusinessAccount::enabled();
                 Faq::query()->firstOrCreate(['question' => $question], [
-                    'answer' => $sanitizer->clean($answer, HtmlSanitizer::BASIC),
+                    'answer' => $sanitizer->clean($business ? $answer : str_replace(' Business accounts can pay by monthly invoice.', '', $answer), HtmlSanitizer::BASIC),
                     'faq_category_id' => $category->id,
-                    'is_published' => true,
+                    'is_published' => $business || $question !== 'Do you offer business accounts?',
                     'show_on_homepage' => false,
                     'sort_order' => $i + 1,
                 ]);

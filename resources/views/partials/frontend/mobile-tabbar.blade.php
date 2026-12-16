@@ -57,11 +57,13 @@
         <span class="sheet-text"><strong>Document types</strong><small>Birth certificates, diplomas, bank statements</small></span>
         <i class="fa-solid fa-chevron-right sheet-chevron"></i>
       </a></li>
+      @feature('business_accounts') {{-- switched off: config/features.php --}}
       <li><a href="{{ url('/contact') }}" class="sheet-item">
         <span class="sheet-icon"><i class="fa-solid fa-building"></i></span>
         <span class="sheet-text"><strong>Business accounts</strong><small>Team billing and volume pricing</small></span>
         <i class="fa-solid fa-chevron-right sheet-chevron"></i>
       </a></li>
+      @endfeature
     </ul>
     <a href="{{ $home }}#quote" class="btn btn-brand w-100 sheet-cta">Get a free quote</a>
   </div>

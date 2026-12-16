@@ -72,6 +72,7 @@
         </div>
       </div>
 
+      @feature('business_accounts') {{-- switched off: config/features.php --}}
       <div class="col-md-6 col-lg-4">
         <div class="plan-card plan-dark">
           <div class="plan-icon"><i class="fa-solid fa-building"></i></div>
@@ -88,6 +89,7 @@
           </ul>
         </div>
       </div>
+      @endfeature
 
     </div>
   </div>
@@ -264,6 +266,7 @@
     </div>
   </div>
 </section>
+@feature('business_accounts') {{-- switched off: config/features.php --}}
 
 <!-- =========================================================
      VOLUME
@@ -299,6 +302,7 @@
     </div>
   </div>
 </section>
+@endfeature
 
 <!-- =========================================================
      PRICING FAQ
@@ -331,7 +335,7 @@
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pf4" aria-expanded="false">Which payment methods do you accept?</button></h3>
-            <div id="pf4" class="accordion-collapse collapse" data-bs-parent="#pricingFaq"><div class="accordion-body">Visa, Mastercard, American Express, PayPal and bank transfer. Business accounts can pay by monthly invoice.</div></div>
+            <div id="pf4" class="accordion-collapse collapse" data-bs-parent="#pricingFaq"><div class="accordion-body">Visa, Mastercard, American Express, PayPal and bank transfer.@feature('business_accounts') Business accounts can pay by monthly invoice.@endfeature</div></div>
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pf5" aria-expanded="false">What if you miss my delivery time?</button></h3>

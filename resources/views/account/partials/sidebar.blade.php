@@ -6,7 +6,7 @@
       ['route' => 'account.dashboard', 'match' => 'account.dashboard', 'icon' => 'fa-gauge-high', 'label' => 'Overview'],
       ['route' => 'account.orders.index', 'match' => 'account.orders.*', 'icon' => 'fa-box-archive', 'label' => 'My orders'],
       ['route' => 'account.billing', 'match' => ['account.billing', 'account.quotes.*'], 'icon' => 'fa-receipt', 'label' => 'Payments & invoices', 'count' => $awaitingCount],
-      ['route' => 'account.profile', 'match' => 'account.profile', 'icon' => 'fa-user-gear', 'label' => $me->businessAccount ? 'Profile & team' : 'Profile & security'],
+      ['route' => 'account.profile', 'match' => 'account.profile', 'icon' => 'fa-user-gear', 'label' => \App\Models\BusinessAccount::enabled() && $me->businessAccount ? 'Profile & team' : 'Profile & security'],
   ];
 @endphp
 <aside class="acc-side" aria-label="My account">
@@ -39,7 +39,7 @@
     </ul>
   </nav>
 
-  @if ($me->businessAccount)
+  @if (\App\Models\BusinessAccount::enabled() && $me->businessAccount)
   <div class="acc-company">
     <strong><i class="fa-solid fa-building"></i>{{ $me->businessAccount->name }}</strong>
     {{ $me->team_role?->label() }}@if ($me->businessAccount->canOrderOnAccount()) · Net-{{ $me->businessAccount->net_terms_days }} billing @endif

@@ -66,6 +66,7 @@ class CustomersTest extends AdminTestCase
 
     public function test_support_can_view_customers_but_not_change_them(): void
     {
+        config(['features.business_accounts' => true]); // switched off by default (config/features.php)
         $customer = User::factory()->create();
         $support = $this->admin(Role::SUPPORT_REVIEWER);
 
@@ -79,6 +80,7 @@ class CustomersTest extends AdminTestCase
 
     public function test_an_admin_turns_a_customer_into_a_business_owner_with_rates_and_net_terms(): void
     {
+        config(['features.business_accounts' => true]); // switched off by default (config/features.php)
         $owner = User::factory()->create(['email' => 'boss@acme.test']);
 
         $this->actingAs($this->admin(), 'admin')
@@ -105,6 +107,7 @@ class CustomersTest extends AdminTestCase
 
     public function test_seats_cannot_drop_below_the_people_already_on_the_team(): void
     {
+        config(['features.business_accounts' => true]); // switched off by default (config/features.php)
         $owner = User::factory()->business()->create();
         $account = $owner->businessAccount;
         $member = User::factory()->create();

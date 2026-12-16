@@ -1,6 +1,6 @@
 @extends('layouts.account')
 
-@section('title', (auth('web')->user()->businessAccount ? 'Profile & Team' : 'Profile & Security').' | Burok Translation')
+@section('title', ($account ? 'Profile & Team' : 'Profile & Security').' | Burok Translation')
 
 @section('account')
 @php
@@ -212,11 +212,13 @@
       @endif
     </section>
     @else
+    @feature('business_accounts') {{-- switched off: config/features.php --}}
     <section class="acc-card" aria-labelledby="bizCta">
       <div class="acc-card-head"><h2 id="bizCta">Ordering for a company?</h2></div>
       <p class="text-muted">Business accounts get one monthly invoice, volume prices and team seats so colleagues can order too.</p>
       <a href="{{ url('/contact') }}" class="btn btn-outline-ink">Ask about a business account</a>
     </section>
+    @endfeature
     @endif
   </div>
 </div>

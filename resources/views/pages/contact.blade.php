@@ -90,7 +90,9 @@
                   <select class="form-select" id="cTopic" name="topic">
                     <option value="quote">A quote for a new translation</option>
                     <option value="order">An order I've already placed</option>
+                    @feature('business_accounts') {{-- switched off: config/features.php --}}
                     <option value="business">A business account</option>
+                    @endfeature
                     <option value="translator">Working with Burok as a translator</option>
                     <option value="other">Something else</option>
                   </select>

@@ -80,9 +80,16 @@ class BusinessAccount extends Model
         return $this->hasMany(Invoice::class);
     }
 
+    /** Business accounts can be switched off as a whole (config/features.php). */
+    public static function enabled(): bool
+    {
+        return (bool) config('features.business_accounts');
+    }
+
+    /** Active, and the feature is switched on: business rates, Net-30 ordering and invitations depend on this. */
     public function isActive(): bool
     {
-        return $this->status === BusinessAccountStatus::Active;
+        return self::enabled() && $this->status === BusinessAccountStatus::Active;
     }
 
     /** May order now and pay on the monthly invoice. */

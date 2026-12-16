@@ -10,7 +10,7 @@
 @section('content')
   @include('admin.partials.page-head', [
       'title' => 'Invoices',
-      'sub' => 'Personal orders get an invoice when paid. Business accounts get one invoice a month, issued on the 1st.',
+      'sub' => 'Personal orders get an invoice when paid.'.(\App\Models\BusinessAccount::enabled() ? ' Business accounts get one invoice a month, issued on the 1st.' : ''),
       'crumbs' => ['Finance' => null, 'Invoices' => null],
       'actionsView' => 'admin.invoices.partials.actions-index',
   ])

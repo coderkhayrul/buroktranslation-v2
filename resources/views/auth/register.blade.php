@@ -40,12 +40,14 @@
 
               <form method="POST" action="{{ route('register') }}" id="registerForm" class="auth-form" novalidate>
                 @csrf
+                @feature('business_accounts') {{-- switched off: config/features.php --}}
                 <div class="account-type" role="radiogroup" aria-label="Account type">
                   <input type="radio" class="btn-check" name="account_type" id="typePersonal" value="personal" @checked(! $isBusiness)>
                   <label for="typePersonal"><i class="fa-regular fa-user"></i>Personal</label>
                   <input type="radio" class="btn-check" name="account_type" id="typeBusiness" value="business" @checked($isBusiness)>
                   <label for="typeBusiness"><i class="fa-solid fa-briefcase"></i>Business</label>
                 </div>
+                @endfeature
 
                 <div class="row g-3">
                   <div class="col-sm-6 field @error('first_name') has-error @enderror">
@@ -58,6 +60,7 @@
                     <input type="text" class="form-control @error('last_name') is-invalid @enderror" id="lastName" name="last_name" value="{{ old('last_name') }}" autocomplete="family-name" maxlength="100" required>
                     <div class="field-error">@error('last_name'){{ $message }}@else Enter your last name.@enderror</div>
                   </div>
+                  @feature('business_accounts') {{-- switched off: config/features.php --}}
                   <div class="col-12 field @error('company') has-error @enderror" id="companyField" @if (! $isBusiness) hidden @endif>
                     <label class="form-label" for="company">Company name</label>
                     <div class="input-icon">
@@ -66,6 +69,7 @@
                     </div>
                     <div class="field-error">@error('company'){{ $message }}@else Enter your company name.@enderror</div>
                   </div>
+                  @endfeature
                   <div class="col-12 field @error('email') has-error @enderror">
                     <label class="form-label" for="regEmail">Email</label>
                     <div class="input-icon">
