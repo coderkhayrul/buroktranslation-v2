@@ -22,6 +22,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Services\Admin\AdminNotificationService;
+use App\Enums\AdminNotificationType;
 
 /**
  * Applications from the "Become a translator" page: submit -> approve (creates the linguist account) or reject.
@@ -33,6 +35,7 @@ class LinguistApplicationService
     public function __construct(
         private readonly ActivityLogService $activity,
         private readonly LinguistProfileService $profiles,
+        private readonly AdminNotificationService $adminAlerts,
     ) {}
 
     /**
@@ -65,6 +68,13 @@ class LinguistApplicationService
                     'status' => LinguistApplicationStatus::Pending,
                     'ip_address' => $ip,
                 ])->save();
+
+                $this->adminAlerts->notify(
+                    AdminNotificationType::LinguistApplication,
+                    'New translator application from :strong.',
+                    (string) $application->full_name,
+                    route('admin.linguist-applications.show', $application, false),
+                );
 
                 return $application;
             });

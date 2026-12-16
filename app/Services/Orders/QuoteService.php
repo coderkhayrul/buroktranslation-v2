@@ -26,6 +26,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Services\Admin\AdminNotificationService;
+use App\Enums\AdminNotificationType;
 
 /**
  * Custom quotes: an admin prices a request and sends the customer a private link.
@@ -40,6 +42,7 @@ class QuoteService
         private readonly OrderFileService $orderFiles,
         private readonly OrderService $orders,
         private readonly ActivityLogService $activity,
+        private readonly AdminNotificationService $adminAlerts,
     ) {}
 
     /**
@@ -207,6 +210,15 @@ class QuoteService
 
             $quote->forceFill(['status' => QuoteStatus::Accepted, 'accepted_at' => now()])->save();
             $this->activity->order('quote.accepted', ($by ? "{$by->name} converted" : "{$quote->customer_name} accepted")." quote {$quote->reference}: order {$order->number}", $quote, ['order' => $order->number], $by);
+
+            if ($by === null) {
+                $this->adminAlerts->notify(
+                    AdminNotificationType::QuoteAccepted,
+                    $quote->customer_name.' accepted quote :strong. Order '.$order->number.' is waiting for payment.',
+                    (string) $quote->reference,
+                    route('admin.orders.show', $order, false),
+                );
+            }
 
             return $order;
         });

@@ -38,6 +38,9 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Services\Admin\AdminNotificationService;
+use App\Enums\AdminNotificationType;
+use App\Services\Pricing\Money;
 
 /**
  * Orders: placing one from the public form, and everything admins do with it afterwards
@@ -57,6 +60,7 @@ class OrderService
         private readonly AssignmentService $assignments,
         private readonly DocumentAnalyzerService $analyzer,
         private readonly ActivityLogService $activity,
+        private readonly AdminNotificationService $adminAlerts,
     ) {}
 
     // ------------------------------------------------------------------ lists
@@ -218,6 +222,15 @@ class OrderService
             }
 
             $this->activity->order('order.created', "{$order->customer_name} placed {$order->number}", $order, ['total_cents' => $order->total_cents, 'on_account' => $onAccount]);
+
+            if (! $onAccount && $gateway === PaymentGateway::BankTransfer) {
+                $this->adminAlerts->notify(
+                    AdminNotificationType::OrderAwaitingTransfer,
+                    'New order :strong from '.$order->customer_name.' is waiting for a bank transfer of '.Money::display((int) $order->total_cents).'.',
+                    (string) $order->number,
+                    route('admin.orders.show', $order, false),
+                );
+            }
 
             if ($onAccount) {
                 if ($order->promo_code_id !== null) {

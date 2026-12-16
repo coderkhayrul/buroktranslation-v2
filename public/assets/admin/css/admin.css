@@ -223,6 +223,8 @@ kbd { font-family: var(--font-body); font-size: .72rem; font-weight: 700; paddin
 .notif-icon.warn { background: var(--warn-bg); color: var(--warn); }
 .notif-icon.critical { background: var(--critical-bg); color: var(--critical); }
 .notif-all { display: block; text-align: center; padding: 12px; font-weight: 600; font-size: .88rem; }
+.notif-list li[data-read-url] { cursor: pointer; }
+.notif-list li[data-read-url]:hover, .notif-list li[data-read-url]:focus-visible { background: var(--brand-softer); outline: none; }
 .profile-menu { width: 280px; }
 .profile-card { display: flex; gap: 12px; padding: 8px 8px 4px; }
 .profile-card img { border-radius: 12px; object-fit: cover; }

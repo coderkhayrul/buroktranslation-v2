@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\Customers;
 use App\Http\Controllers\Admin\Orders;
 use App\Http\Controllers\Admin\Reviews;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\Settings;
@@ -43,6 +44,11 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 
     Route::middleware(['auth:admin', 'admin.active'])->group(function (): void {
         Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
+
+        // Topbar bell: each admin's own notifications (JSON; send the X-CSRF-TOKEN header).
+        Route::get('notifications', [NotificationController::class, 'index'])->middleware('throttle:120,1')->name('notifications.index');
+        Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->middleware('throttle:60,1')->name('notifications.read-all');
+        Route::post('notifications/{notification}/read', [NotificationController::class, 'read'])->whereUuid('notification')->middleware('throttle:120,1')->name('notifications.read');
 
         // Dashboard: live analytics (dashboard.view; the orders table, export and bulk assign check their own policies).
         Route::middleware('admin.permission:'.P::DashboardView->value)->group(function (): void {

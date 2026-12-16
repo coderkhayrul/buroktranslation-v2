@@ -15,6 +15,8 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Services\Admin\AdminNotificationService;
+use App\Enums\AdminNotificationType;
 
 /**
  * Reviews of delivered orders: customers write them, the team approves, hides, features and replies.
@@ -24,7 +26,10 @@ class ReviewService
 {
     public const TABS = ['pending' => 'Waiting', 'approved' => 'Published', 'featured' => 'Featured', 'hidden' => 'Hidden', 'all' => 'All'];
 
-    public function __construct(private readonly ActivityLogService $activity) {}
+    public function __construct(
+        private readonly ActivityLogService $activity,
+        private readonly AdminNotificationService $adminAlerts,
+    ) {}
 
     /** @param array{q: ?string, tab: string, rating: ?int} $filters */
     public function paginate(array $filters, int $perPage = 20): LengthAwarePaginator
@@ -90,6 +95,12 @@ class ReviewService
         });
 
         $this->activity->order('review.submitted', "{$user->email} reviewed {$order->number} ({$review->rating}/5)", $review, [], $user);
+        $this->adminAlerts->notify(
+            AdminNotificationType::ReviewPending,
+            'New '.$review->rating.'-star review from :strong is waiting for moderation.',
+            (string) $review->author_name,
+            route('admin.reviews.show', $review, false),
+        );
 
         return $review;
     }

@@ -15,19 +15,33 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Services\Admin\AdminNotificationService;
+use App\Enums\AdminNotificationType;
+use Illuminate\Support\Str;
 
 /** Contact-form inquiries: read, reply by email, archive, or turn into a support ticket. */
 class ContactMessageService
 {
     public const TABS = ['inbox' => 'Inbox', 'new' => 'New', 'replied' => 'Replied', 'archived' => 'Archived', 'all' => 'All'];
 
-    public function __construct(private readonly ActivityLogService $activity, private readonly TicketService $tickets) {}
+    public function __construct(
+        private readonly ActivityLogService $activity,
+        private readonly TicketService $tickets,
+        private readonly AdminNotificationService $adminAlerts,
+    ) {}
 
     /** @param array{name: string, email: string, phone: ?string, subject: string, message: string} $data */
     public function receive(array $data, ?string $ip): ContactMessage
     {
         $message = new ContactMessage([...$data, 'email' => mb_strtolower($data['email'])]);
         $message->forceFill(['ip_address' => $ip])->save();
+
+        $this->adminAlerts->notify(
+            AdminNotificationType::ContactMessage,
+            'New message from :strong'.(filled($message->subject) ? ': '.Str::limit((string) $message->subject, 60) : '.'),
+            (string) $message->name,
+            route('admin.messages.show', $message, false),
+        );
 
         return $message;
     }

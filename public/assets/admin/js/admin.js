@@ -82,12 +82,67 @@
     $('[data-bs-toggle="tooltip"]').each(function () { new bootstrap.Tooltip(this, { trigger: 'hover' }); });
     paintThemeBtn();
 
-    /* notifications */
-    $('#markAllRead').on('click', function () {
-      $('#notifList li').removeClass('unread');
-      $('#notifDot').remove();
-      $(this).closest('.dropdown').find('[data-bs-toggle="dropdown"]').attr('aria-label', 'Notifications');
-    });
+    /* notifications: the signed-in admin's own feed (partials/admin/topbar, NotificationController) */
+    var $notifList = $('#notifList');
+    if ($notifList.length && $notifList.data('feed-url')) {
+      var $notifToggle = $('#notifToggle'), $markAll = $('#markAllRead');
+
+      var notifCount = function (n) {
+        var $dot = $('#notifDot');
+        if (n > 0) {
+          if (!$dot.length) $dot = $('<span class="tb-dot" id="notifDot"></span>').appendTo($notifToggle);
+          $dot.text(n > 99 ? '99+' : n);
+        } else {
+          $dot.remove();
+        }
+        $markAll.prop('hidden', n === 0);
+        $notifToggle.attr('aria-label', n > 0 ? 'Notifications, ' + n + ' unread' : 'Notifications');
+      };
+
+      var notifRender = function (items) {
+        if (!items.length) {
+          $notifList.html('<li class="notif-empty"><span class="notif-icon"><i class="fa-regular fa-bell"></i></span><div><p>No new notifications</p><small>New orders, messages and reviews show up here.</small></div></li>');
+          return;
+        }
+        $notifList.html(items.map(function (n) {
+          return '<li class="' + (n.unread ? 'unread' : '') + '" data-notif-id="' + esc(n.id) + '" data-read-url="' + esc(n.read_url) + '" role="link" tabindex="0">' +
+            '<span class="notif-icon ' + esc(n.tone) + '"><i class="fa-solid ' + esc(n.icon) + '"></i></span>' +
+            '<div><p>' + esc(n.before) + (n.strong ? '<strong>' + esc(n.strong) + '</strong>' : '') + esc(n.after) + '</p><small>' + esc(n.time) + '</small></div></li>';
+        }).join(''));
+      };
+
+      var notifRefresh = function () {
+        if (document.hidden || $notifList.closest('.dropdown-menu').hasClass('show')) return;
+        $.ajax({ url: $notifList.data('feed-url'), dataType: 'json' })
+          .done(function (res) { notifRender(res.items || []); notifCount(res.unread || 0); });
+      };
+
+      /* open one: mark it read, then go to the order / message / review it is about */
+      $notifList.on('click keydown', 'li[data-read-url]', function (e) {
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        var $li = $(this);
+        $.ajax({ url: $li.data('read-url'), method: 'POST', dataType: 'json' })
+          .done(function (res) {
+            $li.removeClass('unread');
+            notifCount(res.unread || 0);
+            if (res.url) window.location.href = res.url;
+          })
+          .fail(function () { toast('Could not open this notification. Try again.', 'fa-triangle-exclamation'); });
+      });
+
+      $markAll.on('click', function () {
+        var $btn = $(this).prop('disabled', true);
+        $.ajax({ url: $notifList.data('read-all-url'), method: 'POST', dataType: 'json' })
+          .done(function () { $notifList.find('li').removeClass('unread'); notifCount(0); })
+          .fail(function () { toast('Could not mark notifications as read. Try again.', 'fa-triangle-exclamation'); })
+          .always(function () { $btn.prop('disabled', false); });
+      });
+
+      /* light polling: once a minute while the tab is visible and the menu is closed */
+      setInterval(notifRefresh, 60000);
+      $(document).on('visibilitychange', function () { if (!document.hidden) notifRefresh(); });
+    }
 
     /* command palette: every sidebar link + quick actions, Ctrl/Cmd + K */
     if (/Mac|iPhone|iPad/.test(navigator.platform)) $('.kbd-mod').text('⌘');

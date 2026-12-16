@@ -111,6 +111,14 @@ class AppServiceProvider extends ServiceProvider
     /** Admin sidebar: refund requests waiting for a decision (badge on Finance -> Refunds). */
     private function configureAdminSidebar(): void
     {
+        // Topbar bell: the signed-in admin's latest notifications and exact unread count (admin.js refreshes it).
+        View::composer('partials.admin.topbar', function (\Illuminate\View\View $view): void {
+            $admin = auth('admin')->user();
+            $feed = $admin ? app(\App\Services\Admin\AdminNotificationService::class)->feed($admin) : ['unread' => 0, 'items' => collect()];
+            $view->with('notifUnread', $feed['unread']);
+            $view->with('notifItems', \App\Http\Resources\AdminNotificationResource::collection($feed['items'])->resolve(request()));
+        });
+
         View::composer('partials.admin.sidebar', function (\Illuminate\View\View $view): void {
             $admin = auth('admin')->user();
             $view->with('pendingReviews', $admin?->can(\App\Enums\AdminPermission::CustomersView->value)

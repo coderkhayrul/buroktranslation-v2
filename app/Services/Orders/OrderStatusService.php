@@ -10,6 +10,10 @@ use App\Models\Linguist;
 use App\Models\Order;
 use App\Services\ActivityLog\ActivityLogService;
 use Illuminate\Support\Facades\DB;
+use App\Services\Admin\AdminNotificationService;
+use App\Enums\AdminNotificationType;
+use App\Enums\OrderPaymentStatus;
+use App\Services\Pricing\Money;
 
 /**
  * Moves an order along its pipeline on a locked row, only from the statuses allowed,
@@ -28,6 +32,7 @@ class OrderStatusService
     public function __construct(
         private readonly ActivityLogService $activity,
         private readonly OrderNotifier $notifier,
+        private readonly AdminNotificationService $adminAlerts,
     ) {}
 
     /**
@@ -72,6 +77,14 @@ class OrderStatusService
         $order->forceFill(['status' => OrderStatus::Received, 'placed_at' => now(), 'due_at' => now()->addHours($hours)->startOfHour()])->save();
 
         DB::afterCommit(fn () => $this->notifier->placed($order));
+        $this->adminAlerts->notify(
+            AdminNotificationType::OrderPaid,
+            $order->payment_status === OrderPaymentStatus::OnAccount
+                ? 'New order :strong from '.$order->customer_name.', billed on the monthly invoice.'
+                : 'New paid order :strong from '.$order->customer_name.', '.Money::display((int) $order->total_cents).'.',
+            (string) $order->number,
+            route('admin.orders.show', $order, false),
+        );
     }
 
     private function name(Admin|Linguist $by): string

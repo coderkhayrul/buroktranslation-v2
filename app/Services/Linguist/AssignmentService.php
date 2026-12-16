@@ -31,6 +31,8 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Services\Admin\AdminNotificationService;
+use App\Enums\AdminNotificationType;
 
 /**
  * The assignment workflow between admins and linguists. Every status change happens here,
@@ -44,6 +46,7 @@ class AssignmentService
         private readonly SettingService $settings,
         private readonly OrderStatusService $orderStatus,
         private readonly OrderNotifier $notifier,
+        private readonly AdminNotificationService $adminAlerts,
     ) {}
 
     // ------------------------------------------------------------------ lists
@@ -291,7 +294,16 @@ class AssignmentService
             throw ValidationException::withMessages(['file' => 'Files can be uploaded while the assignment is in progress or a revision is requested.']);
         }
 
-        return $this->files->store($assignment->order, $file, $kind, $linguist, $assignment);
+        $stored = $this->files->store($assignment->order, $file, $kind, $linguist, $assignment);
+
+        $this->adminAlerts->notify(
+            AdminNotificationType::LinguistUpload,
+            $linguist->fullName().' uploaded a '.mb_strtolower($kind->label()).' for :strong.',
+            (string) $assignment->order->number,
+            route('admin.assignments.show', $assignment, false),
+        );
+
+        return $stored;
     }
 
     /** The linguist removes a file they uploaded, before delivering. @throws ValidationException */
