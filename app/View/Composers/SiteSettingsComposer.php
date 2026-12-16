@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\View\Composers;
 
+use App\Services\Pricing\Money;
+use App\Services\Seo\SchemaService;
 use App\Services\Settings\SettingService;
 use Illuminate\View\View;
 
 /**
- * Gives the page layouts (and the partials they include) $site, $seo and $tracking.
+ * Gives the page layouts (and the partials they include) $site, $seo, $tracking,
+ * $prices (display prices from Settings -> Pricing) and $siteSchema (Organization + WebSite JSON-LD).
  */
 class SiteSettingsComposer
 {
@@ -42,14 +45,61 @@ class SiteSettingsComposer
 
         $tracking = $this->settings->group('tracking');
 
+        $pricing = $this->settings->group('pricing');
+        $rate = fn (string $key): string => Money::displayPrice((string) $pricing[$key]);
+
         return [
             'site' => $site,
             'seo' => $seo,
+            'prices' => [
+                'certified' => $rate('certified_page_rate'),
+                'standard' => $rate('standard_word_rate'),
+                'notarization' => $rate('notarization_fee'),
+                'rush_percent' => (int) $pricing['rush_surcharge_percent'],
+            ],
+            'siteSchema' => SchemaService::encode($this->siteSchema($site, $seo)),
             'tracking' => [
                 'gtm_id' => $tracking['gtm_enabled'] ? $tracking['gtm_id'] : null,
                 'ga4_id' => $tracking['ga4_enabled'] ? $tracking['ga4_id'] : null,
                 'meta_pixel_id' => $tracking['meta_pixel_enabled'] ? $tracking['meta_pixel_id'] : null,
                 'clarity_id' => $tracking['clarity_enabled'] ? $tracking['clarity_id'] : null,
+            ],
+        ];
+    }
+
+    /**
+     * Organization and WebSite JSON-LD for every public page.
+     *
+     * @param  array<string, mixed>  $site
+     * @param  array<string, mixed>  $seo
+     * @return array<string, mixed>
+     */
+    private function siteSchema(array $site, array $seo): array
+    {
+        $home = url('/');
+
+        return [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                array_filter([
+                    '@type' => 'Organization',
+                    '@id' => $home.'#organization',
+                    'name' => $site['site_name'],
+                    'url' => $home,
+                    'logo' => $site['logo_url'] ?? asset('frontend/img/icon-512.png'),
+                    'email' => $site['support_email'] ?: null,
+                    'telephone' => $site['support_phone'] ?: null,
+                    'address' => $site['office_address'] ? ['@type' => 'PostalAddress', 'streetAddress' => $site['office_address']] : null,
+                    'sameAs' => array_values(array_column($site['socials'], 'url')) ?: null,
+                ]),
+                [
+                    '@type' => 'WebSite',
+                    '@id' => $home.'#website',
+                    'name' => $site['site_name'],
+                    'url' => $home,
+                    'description' => $seo['meta_description'],
+                    'publisher' => ['@id' => $home.'#organization'],
+                ],
             ],
         ];
     }

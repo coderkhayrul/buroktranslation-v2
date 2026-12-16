@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             LanguageSeeder::class,
             DocumentTypeSeeder::class,
             PromoCodeSeeder::class,
+            HomepageContentSeeder::class,
         ]);
     }
 }

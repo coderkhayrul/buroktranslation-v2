@@ -79,9 +79,10 @@
           <h6>Translation tips and immigration updates, once a month</h6>
         </div>
         <div class="col-lg-6">
-          <form class="newsletter-form" id="newsletterForm" novalidate>
+          <form class="newsletter-form" id="newsletterForm" method="POST" action="{{ route('newsletter.store') }}" novalidate>
             @csrf
-            <input type="email" class="form-control" id="newsEmail" placeholder="Your email address" aria-label="Email address" required>
+            <input type="email" class="form-control" id="newsEmail" name="email" placeholder="Your email address" aria-label="Email address" maxlength="191" autocomplete="email" required>
+            <input type="text" name="website" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="btn btn-brand" type="submit">Subscribe</button>
           </form>
           <small class="news-msg" id="newsMsg" role="status"></small>

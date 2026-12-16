@@ -12,6 +12,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\DocumentAnalyzerController;
 use App\Http\Controllers\Frontend\ContactController;
+use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\NewsletterController;
 use App\Http\Controllers\Frontend\OrderController;
 use App\Http\Controllers\Frontend\QuoteViewController;
 use App\Http\Controllers\Frontend\SeoController;
@@ -22,9 +24,10 @@ use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\QuoteController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', HomeController::class)->name('home');
+
+// Footer newsletter (JSON for AJAX; send the X-CSRF-TOKEN header).
+Route::post('/newsletter', [NewsletterController::class, 'store'])->middleware('throttle:newsletter')->name('newsletter.store');
 
 // SEO: generated sitemap and admin-controlled robots.txt (Content -> SEO).
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');

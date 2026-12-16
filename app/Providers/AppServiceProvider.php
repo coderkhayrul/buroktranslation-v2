@@ -98,6 +98,9 @@ class AppServiceProvider extends ServiceProvider
             Limit::perHour(10)->by('contact-hour|'.$request->ip()),
         ]);
 
+        // Footer newsletter sign-ups.
+        RateLimiter::for('newsletter', fn (Request $request): Limit => Limit::perMinute(5)->by('newsletter|'.$request->ip()));
+
         RateLimiter::for('auth-actions', fn (Request $request): Limit => Limit::perMinute(6)->by('auth-actions|'.($request->user()?->getAuthIdentifier() ?? $request->ip())));
     }
 
@@ -135,7 +138,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Site name, contact details, SEO and tracking for the page layouts and their partials.
-        View::composer(['layouts.frontend', 'layouts.admin', 'layouts.panel-auth', 'layouts.linguist'], SiteSettingsComposer::class);
+        View::composer(['layouts.frontend', 'layouts.admin', 'layouts.panel-auth', 'layouts.linguist', 'pages.home'], SiteSettingsComposer::class);
 
         // Linguist portal sidebar: number of offers waiting for an answer.
         View::composer('partials.linguist.sidebar', function (\Illuminate\View\View $view): void {

@@ -39,8 +39,8 @@
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle @if (request()->is('certified', 'standard')) active @endif" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
           <ul class="dropdown-menu nav-dropdown">
-            <li><a class="dropdown-item" href="{{ url('/certified') }}"><i class="fa-solid fa-stamp"></i><span><strong>Certified Translation</strong><small>Signed, official, from $22 per page</small></span></a></li>
-            <li><a class="dropdown-item" href="{{ url('/standard') }}"><i class="fa-solid fa-file-pen"></i><span><strong>Standard Translation</strong><small>Editable files, from $0.08 per word</small></span></a></li>
+            <li><a class="dropdown-item" href="{{ url('/certified') }}"><i class="fa-solid fa-stamp"></i><span><strong>Certified Translation</strong><small>Signed, official, from {{ $prices['certified'] }} per page</small></span></a></li>
+            <li><a class="dropdown-item" href="{{ url('/standard') }}"><i class="fa-solid fa-file-pen"></i><span><strong>Standard Translation</strong><small>Editable files, from {{ $prices['standard'] }} per word</small></span></a></li>
             <li><a class="dropdown-item" href="#"><i class="fa-solid fa-stamp"></i><span><strong>Notarization &amp; Apostille</strong><small>Add-ons for official submissions</small></span></a></li>
             <li><a class="dropdown-item" href="#"><i class="fa-solid fa-building"></i><span><strong>Business Accounts</strong><small>Team billing and volume rates</small></span></a></li>
           </ul>

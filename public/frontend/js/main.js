@@ -165,11 +165,12 @@
     }
 
     /* ---------- 5. Language search filter ---------- */
+    // Popular languages show by default; the rest ([data-lang-extra]) appear only when they match a search.
     $('#langSearch').on('input', function () {
       var q = $.trim($(this).val()).toLowerCase();
       var shown = 0;
       $('#langGrid .lang-col').each(function () {
-        var match = $(this).text().toLowerCase().indexOf(q) > -1;
+        var match = q === '' ? !$(this).is('[data-lang-extra]') : $(this).text().toLowerCase().indexOf(q) > -1;
         $(this).toggleClass('d-none', !match);
         if (match) shown++;
       });
@@ -213,7 +214,10 @@
     }
 
     /* ---------- 7. Quote calculator ---------- */
-    var PRICE = { certified: 22, standard: 0.08 };
+    // Rates come from Settings -> Pricing via data-rates on the form; the numbers below are only a fallback.
+    var RATES = $.extend({ certified: 22, standard: 0.08, minimum: 25 }, $('#quoteForm').data('rates') || {});
+    var PRICE = { certified: RATES.certified, standard: RATES.standard };
+    var orderUrl = $('#quoteForm').data('order-url') || 'order.html';
     var $amount = $('#qAmount'), $total = $('#qTotal'), $label = $('#qAmountLabel');
 
     function currentService() { return $('input[name="qService"]:checked').val(); }
@@ -223,11 +227,12 @@
       var qty = Math.max(1, parseInt($amount.val(), 10) || 1);
       var speed = parseFloat($('#qSpeed').val()) || 1;
       var total = PRICE[service] * qty * speed;
-      if (service === 'standard') total = Math.max(total, 25); // minimum order
-      if ($('#qNotary').is(':checked')) total += parseFloat($('#qNotary').val());
-      $('#qContinue').attr('href', 'order.html?' + $.param({
+      if (service === 'standard') total = Math.max(total, RATES.minimum); // minimum order
+      $('#quoteForm .addon input:checked').each(function () { total += parseFloat($(this).val()) || 0; });
+      $('#qContinue').attr('href', orderUrl + '?' + $.param({
         service: service, from: $('#qFrom').val(), to: $('#qTo').val(), qty: qty,
-        speed: speed > 1 ? 'rush' : 'standard', notary: $('#qNotary').is(':checked') ? 1 : 0
+        speed: speed > 1 ? 'rush' : 'standard', notary: $('#qNotary').is(':checked') ? 1 : 0,
+        apostille: $('#qApostille').is(':checked') ? 1 : 0
       }));
       $total.text('$' + total.toFixed(2)).removeClass('bump');
       void $total[0].offsetWidth; // restart animation
@@ -251,7 +256,7 @@
       $amount.val(Math.max(1, v));
       calcQuote();
     });
-    if ($('#quoteForm').length) $('#qAmount, #qSpeed, #qNotary, #qFrom, #qTo').on('input change', calcQuote);
+    if ($('#quoteForm').length) { $('#qAmount, #qSpeed, #qFrom, #qTo, #quoteForm .addon input').on('input change', calcQuote); calcQuote(); }
     $('#quoteForm').on('submit', function (e) { e.preventDefault(); });
 
     /* ---------- 8. Newsletter ---------- */
@@ -259,14 +264,32 @@
       e.preventDefault();
       var $input = $('#newsEmail'), $msg = $('#newsMsg');
       var email = $.trim($input.val());
+      var $form = $(this), $btn = $form.find('[type="submit"]');
       var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       $input.toggleClass('is-invalid', !valid);
-      if (valid) {
+      if (!valid) {
+        $msg.removeClass('ok').addClass('err').text('Enter a valid email address, like name@example.com.');
+        return;
+      }
+      if (!$form.attr('action')) { // static design page: no endpoint
         $msg.removeClass('err').addClass('ok').text('Subscribed. Check your inbox to confirm.');
         $input.val('');
-      } else {
-        $msg.removeClass('ok').addClass('err').text('Enter a valid email address, like name@example.com.');
+        return;
       }
+      $btn.prop('disabled', true);
+      $.ajax({ url: $form.attr('action'), method: 'POST', data: $form.serialize(), dataType: 'json' })
+        .done(function (res) {
+          $msg.removeClass('err').addClass('ok').text(res.message || 'Subscribed.');
+          $input.val('');
+        })
+        .fail(function (xhr) {
+          var errors = xhr.responseJSON && xhr.responseJSON.errors;
+          var text = errors ? (errors.email || errors.website || [])[0] : null;
+          if (xhr.status === 429) text = 'Too many attempts. Please try again in a minute.';
+          $input.toggleClass('is-invalid', xhr.status === 422);
+          $msg.removeClass('ok').addClass('err').text(text || 'Something went wrong. Please try again.');
+        })
+        .always(function () { $btn.prop('disabled', false); });
     });
 
     /* ---------- 9. Footer year ---------- */

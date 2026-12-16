@@ -23,3 +23,9 @@
   <meta name="twitter:title" content="{{ $seoTitle }}">
   <meta name="twitter:description" content="{{ $seoDescription }}">
   <meta name="twitter:image" content="{{ $seoImage }}">
+
+  {{-- Structured data: Organization + WebSite on every page; pages push their own JSON-LD to the "schema" stack. --}}
+  @isset($siteSchema)
+  <script type="application/ld+json">{!! $siteSchema !!}</script>
+  @endisset
+  @stack('schema')

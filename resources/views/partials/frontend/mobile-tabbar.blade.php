@@ -35,22 +35,22 @@
       <li><a href="{{ url('/certified') }}" class="sheet-item">
         <span class="sheet-icon sheet-icon-brand"><i class="fa-solid fa-stamp"></i></span>
         <span class="sheet-text"><strong>Certified translation</strong><small>Official, signed, accepted by USCIS</small></span>
-        <span class="sheet-price">$22<small>/page</small></span>
+        <span class="sheet-price">{{ $prices['certified'] }}<small>/page</small></span>
       </a></li>
       <li><a href="{{ url('/standard') }}" class="sheet-item">
         <span class="sheet-icon"><i class="fa-solid fa-file-pen"></i></span>
         <span class="sheet-text"><strong>Standard translation</strong><small>Editable Word file, any purpose</small></span>
-        <span class="sheet-price">$0.08<small>/word</small></span>
+        <span class="sheet-price">{{ $prices['standard'] }}<small>/word</small></span>
       </a></li>
       <li><a href="{{ $home }}#quote" class="sheet-item">
         <span class="sheet-icon"><i class="fa-solid fa-certificate"></i></span>
         <span class="sheet-text"><strong>Notarization &amp; apostille</strong><small>Add-ons for courts and embassies</small></span>
-        <span class="sheet-price">+$19.95</span>
+        <span class="sheet-price">+{{ $prices['notarization'] }}</span>
       </a></li>
       <li><a href="{{ $home }}#quote" class="sheet-item">
         <span class="sheet-icon"><i class="fa-solid fa-bolt"></i></span>
         <span class="sheet-text"><strong>Rush delivery</strong><small>Ready in 12 hours</small></span>
-        <span class="sheet-price">+50%</span>
+        <span class="sheet-price">+{{ $prices['rush_percent'] }}%</span>
       </a></li>
       <li><a href="{{ $home }}#documents" class="sheet-item">
         <span class="sheet-icon"><i class="fa-solid fa-folder-open"></i></span>

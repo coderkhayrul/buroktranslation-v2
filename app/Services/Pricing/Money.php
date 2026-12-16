@@ -78,4 +78,16 @@ final class Money
     {
         return rtrim(rtrim(number_format($micros / 10_000, 4, '.', ''), '0'), '.');
     }
+
+    /** A price from settings for display: "22.00" -> "$22", "0.10" -> "$0.10", "0.045" -> "$0.045", "19.95" -> "$19.95". */
+    public static function displayPrice(string|int $amount): string
+    {
+        $value = self::formatRate(self::toMicros($amount));
+
+        if (str_contains($value, '.') && strlen(substr($value, strpos($value, '.') + 1)) < 2) {
+            $value .= '0';
+        }
+
+        return '$'.number_format((float) $value, str_contains($value, '.') ? strlen(substr($value, strpos($value, '.') + 1)) : 0);
+    }
 }
