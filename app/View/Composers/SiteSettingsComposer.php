@@ -55,7 +55,22 @@ class SiteSettingsComposer
                 'certified' => $rate('certified_page_rate'),
                 'standard' => $rate('standard_word_rate'),
                 'notarization' => $rate('notarization_fee'),
+                'apostille' => $rate('apostille_fee'),
+                'minimum' => $rate('standard_minimum'),
+                'printed_copy' => $rate('printed_copy_shipping_fee'),
+                'overnight' => $rate('shipping_overnight_fee'),
+                'international' => $rate('shipping_international_fee'),
                 'rush_percent' => (int) $pricing['rush_surcharge_percent'],
+            ],
+            // Numbers for page scripts (pricing.js, service.js) as window.burokPricing.
+            'pricingConfig' => [
+                'page' => (float) $pricing['certified_page_rate'],
+                'word' => (float) $pricing['standard_word_rate'],
+                'minStandard' => (float) $pricing['standard_minimum'],
+                'rush' => (int) $pricing['rush_surcharge_percent'] / 100,
+                'notary' => (float) $pricing['notarization_fee'],
+                'apostille' => (float) $pricing['apostille_fee'],
+                'orderUrl' => url('/order'),
             ],
             'siteSchema' => SchemaService::encode($this->siteSchema($site, $seo)),
             'tracking' => [

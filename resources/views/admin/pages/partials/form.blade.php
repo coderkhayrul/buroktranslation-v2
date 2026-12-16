@@ -19,6 +19,7 @@
       </div>
       @include('admin.settings.partials.field', ['name' => 'title', 'label' => 'Title', 'col' => 'col-md-8', 'value' => $page->title, 'attrs' => ['maxlength' => 160, 'required' => 'required']])
       @include('admin.settings.partials.field', ['name' => 'slug', 'label' => 'URL slug', 'col' => 'col-md-6', 'value' => $page->slug, 'optional' => true, 'hint' => 'Lowercase letters, numbers and dashes. Left empty, it is made from the title.', 'attrs' => ['maxlength' => 160, 'spellcheck' => 'false', 'autocomplete' => 'off']])
+      @include('admin.settings.partials.field', ['name' => 'category', 'label' => 'Topic', 'col' => 'col-md-6', 'value' => $page->category, 'optional' => true, 'hint' => 'Use cases: groups them under a filter on the Use cases page, e.g. Immigration.', 'attrs' => ['maxlength' => 40]])
       @include('admin.partials.content.image-select', ['name' => 'featured_media_id', 'label' => 'Featured image', 'images' => $images, 'selected' => $page->featured_media_id])
       <div class="col-12">
         <label class="form-label" for="f_excerpt">Summary<span class="opt">optional</span></label>

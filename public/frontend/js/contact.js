@@ -1,7 +1,7 @@
 /* =============================================================
-   Burok Translation — Contact page (contact.html)
-   Note for the backend: replace the setTimeout in the submit
-   handler with a request to your server or mail service.
+   Burok Translation — Contact page
+   The form posts to its action (POST /contact, JSON) when it has one;
+   the static design page (no action) keeps the old preview behaviour.
 ============================================================= */
 (function ($) {
   'use strict';
@@ -79,15 +79,38 @@
       $btn.prop('disabled', true).data('label', $btn.html())
           .html('<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Sending');
 
-      setTimeout(function () {
+      function done() {
         $('#doneName').text($.trim($('#cName').val()).split(' ')[0]);
         $('#doneEmail').text($.trim($('#cEmail').val()));
         $('#contactFormPanel').prop('hidden', true);
         $('#contactDone').prop('hidden', false);
-        $btn.prop('disabled', false).html($btn.data('label'));
         var top = $('#contactForm').offset().top - ($('#mainNav').outerHeight() || 70) - 16;
         window.scrollTo({ top: top, behavior: 'smooth' });
-      }, 1000);
+      }
+      function reset() { $btn.prop('disabled', false).html($btn.data('label')); }
+
+      $('#msgErrorRow').removeClass('has-error');
+      if (!$form.attr('action')) { setTimeout(function () { done(); reset(); }, 1000); return; }
+
+      $.ajax({ url: $form.attr('action'), method: 'POST', data: $form.serialize(), dataType: 'json' })
+        .done(function () { done(); })
+        .fail(function (xhr) {
+          var errors = (xhr.responseJSON && xhr.responseJSON.errors) || {};
+          var fields = { name: '#cName', email: '#cEmail', phone: '#cPhone', order_number: '#cOrder', message: '#cMessage', company: '#cCompany' };
+          var shown = false;
+          $.each(errors, function (key, list) {
+            if (!fields[key]) return;
+            var $el = $(fields[key]);
+            setError($el, true);
+            $el.closest('.field').find('.field-error').first().text(list[0]);
+            shown = true;
+          });
+          var text = xhr.status === 429 ? 'You have sent several messages in a short time. Please wait a few minutes and try again.'
+            : (errors.website || errors.topic || [])[0] || (shown ? '' : 'Your message could not be sent. Please try again, or email us.');
+          if (text) $('#msgError').text(text).closest('.field').addClass('has-error');
+          $form.find('.is-invalid').first().trigger('focus');
+        })
+        .always(reset);
     });
 
     $('#sendAnother').on('click', function () {

@@ -231,10 +231,11 @@ class ContentTest extends AdminTestCase
         $xml = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')->getContent();
         $this->assertStringStartsWith('<?xml version="1.0" encoding="UTF-8"?>', $xml);
         $this->assertNotFalse(simplexml_load_string($xml));
-        foreach (['/about', '/industries/legal', '/blog/a-post', '/order'] as $path) {
+        foreach (['/about', '/industries', '/blog/a-post', '/order'] as $path) {
             $this->assertStringContainsString('<loc>'.url($path).'</loc>', $xml);
         }
-        foreach (['draft-page', 'hidden-page', '/dupe', '/later'] as $path) {
+        // Use cases and industries are sections of their listing pages; CMS pages only tune the fixed pages.
+        foreach (['draft-page', 'hidden-page', '/dupe', '/later', '/industries/legal'] as $path) {
             $this->assertStringNotContainsString($path, $xml);
         }
 

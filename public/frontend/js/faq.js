@@ -95,7 +95,7 @@
     $('.faq-helpful').on('click', 'button', function () {
       var yes = $(this).data('vote') === 'yes';
       $(this).closest('.faq-helpful').html(yes ? '<i class="fa-solid fa-circle-check"></i>Thanks for your feedback'
-        : '<i class="fa-solid fa-circle-check"></i>Thanks. <a href="contact.html">Tell us what was missing</a>');
+        : '<i class="fa-solid fa-circle-check"></i>Thanks. <a href="/contact">Tell us what was missing</a>');
     });
 
     /* copy link to a question */

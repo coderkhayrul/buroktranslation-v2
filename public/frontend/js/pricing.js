@@ -1,6 +1,6 @@
 /* =============================================================
    Burok Translation — Pricing page estimator (pricing.html)
-   Prices match the order page (order.js). Change both together.
+   Prices come from Settings -> Pricing (window.burokPricing); the numbers below are only a fallback.
 ============================================================= */
 (function ($) {
   'use strict';
@@ -9,7 +9,8 @@
     var $range = $('#estRange');
     if (!$range.length) return;
 
-    var PRICE = { page: 22, word: 0.08, minStandard: 25, rush: 0.5, notary: 19.95, apostille: 89 };
+    var PRICE = $.extend({ page: 22, word: 0.08, minStandard: 25, rush: 0.5, notary: 19.95, apostille: 89, orderUrl: 'order.html' }, window.burokPricing || {});
+    function rate(n) { return '$' + (n % 1 === 0 ? String(n) : String(+n.toFixed(4)).replace(/^(\d+\.\d)$/, '$10')); }
     var RANGE = {
       certified: { min: 1, max: 30, step: 1, value: 3, label: 'Number of pages' },
       standard: { min: 100, max: 10000, step: 100, value: 1000, label: 'Number of words' }
@@ -30,11 +31,11 @@
 
       if (svc === 'certified') {
         base = qty * PRICE.page;
-        breakdown = qty + (qty === 1 ? ' page' : ' pages') + ' × $22';
+        breakdown = qty + (qty === 1 ? ' page' : ' pages') + ' × ' + rate(PRICE.page);
         $('#estValue').text(qty + (qty === 1 ? ' page' : ' pages'));
       } else {
         base = Math.max(PRICE.minStandard, qty * PRICE.word);
-        breakdown = qty.toLocaleString() + ' words × $0.08' + (qty * PRICE.word < PRICE.minStandard ? ' ($25 minimum)' : '');
+        breakdown = qty.toLocaleString() + ' words × ' + rate(PRICE.word) + (qty * PRICE.word < PRICE.minStandard ? ' (' + rate(PRICE.minStandard) + ' minimum)' : '');
         $('#estValue').text(qty.toLocaleString() + ' words');
       }
 
@@ -50,7 +51,7 @@
 
       $('#estTotal, #estMini').text(money(total));
       $('#estBreakdown').text(breakdown);
-      $('#estOrder').attr('href', 'order.html?' + $.param({
+      $('#estOrder').attr('href', PRICE.orderUrl + '?' + $.param({
         service: svc, qty: qty, speed: rush ? 'rush' : 'standard',
         notary: $('#estNotary').is(':checked') ? 1 : 0,
         apostille: $('#estApostille').is(':checked') ? 1 : 0

@@ -65,11 +65,29 @@
 
       $('#blogNewsForm').on('submit', function (e) {
         e.preventDefault();
-        var v = $.trim($('#blogNewsEmail').val()), ok = EMAIL_RE.test(v);
-        $('#blogNewsEmail').toggleClass('is-invalid', !ok);
-        $('#blogNewsMsg').toggleClass('ok', ok).toggleClass('err', !ok)
-          .text(ok ? 'Subscribed. Check your inbox to confirm.' : 'Enter a valid email, like name@example.com.');
-        if (ok) $('#blogNewsEmail').val('');
+        var $form = $(this), $input = $('#blogNewsEmail'), $msg = $('#blogNewsMsg'), $btn = $form.find('[type="submit"]');
+        var v = $.trim($input.val()), ok = EMAIL_RE.test(v);
+        $input.toggleClass('is-invalid', !ok);
+        if (!ok || !$form.attr('action')) { // invalid, or the static design page (no endpoint)
+          $msg.toggleClass('ok', ok).toggleClass('err', !ok)
+            .text(ok ? 'Subscribed. Check your inbox to confirm.' : 'Enter a valid email, like name@example.com.');
+          if (ok) $input.val('');
+          return;
+        }
+        $btn.prop('disabled', true);
+        $.ajax({ url: $form.attr('action'), method: 'POST', data: $form.serialize(), dataType: 'json' })
+          .done(function (res) {
+            $msg.removeClass('err').addClass('ok').text(res.message || 'Subscribed.');
+            $input.val('');
+          })
+          .fail(function (xhr) {
+            var errors = xhr.responseJSON && xhr.responseJSON.errors;
+            var text = errors ? (errors.email || errors.website || [])[0] : null;
+            if (xhr.status === 429) text = 'Too many attempts. Please try again in a minute.';
+            $input.toggleClass('is-invalid', xhr.status === 422);
+            $msg.removeClass('ok').addClass('err').text(text || 'Something went wrong. Please try again.');
+          })
+          .always(function () { $btn.prop('disabled', false); });
       });
     }
 
@@ -147,7 +165,7 @@
     $('#helpfulBox').on('click', '[data-helpful]', function () {
       var yes = $(this).data('helpful') === 'yes';
       $('#helpfulBox').html('<span class="helpful-thanks"><i class="fa-solid fa-circle-check"></i>' +
-        (yes ? 'Thanks for letting us know.' : 'Thanks. <a href="contact.html">Tell us what was missing</a> and we\'ll improve this guide.') + '</span>');
+        (yes ? 'Thanks for letting us know.' : 'Thanks. <a href="/contact">Tell us what was missing</a> and we\'ll improve this guide.') + '</span>');
     });
 
     /* comments (shown straight away here; send to your server for moderation) */

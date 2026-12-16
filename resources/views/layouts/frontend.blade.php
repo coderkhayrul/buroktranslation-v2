@@ -83,6 +83,7 @@
     $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
   });
 </script>
+<script>window.burokPricing = @json($pricingConfig);</script>
 <script src="{{ asset('frontend/js/main.js') }}"></script>
 @stack('scripts')
 </body>

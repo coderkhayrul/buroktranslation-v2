@@ -24,6 +24,7 @@ class SubscribeNewsletterRequest extends FormRequest
         return [
             'email' => ['required', 'string', 'email:rfc', 'max:191'],
             'website' => ['prohibited'],
+            'source' => ['nullable', 'string', 'in:footer,blog'],
         ];
     }
 

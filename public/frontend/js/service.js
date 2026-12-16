@@ -25,7 +25,8 @@
     var $text = $('#wcText');
     if (!$text.length) return;
 
-    var PER_WORD = 0.08, MIN = 25;
+    var CFG = $.extend({ word: 0.08, minStandard: 25, orderUrl: 'order.html' }, window.burokPricing || {});
+    var PER_WORD = CFG.word, MIN = CFG.minStandard;
     function countWords(t) {
       t = $.trim(t);
       if (!t) return 0;
@@ -49,8 +50,8 @@
       $('#wcChars').text($text.val().length.toLocaleString() + ' characters');
       $('#wcEta').text(words ? eta(words) : 'Paste text first');
       $('#wcPrice').text('$' + price.toFixed(2));
-      $('#wcMin').text(words && raw < MIN ? 'Includes the $25 minimum' : '');
-      $('#wcOrder').attr('href', 'order.html?' + $.param({ service: 'standard', qty: Math.max(1, words) }));
+      $('#wcMin').text(words && raw < MIN ? 'Includes the $' + (MIN % 1 === 0 ? MIN : MIN.toFixed(2)) + ' minimum' : '');
+      $('#wcOrder').attr('href', CFG.orderUrl + '?' + $.param({ service: 'standard', qty: Math.max(1, words) }));
     }
     var t;
     $text.on('input', function () { clearTimeout(t); t = setTimeout(update, 120); });

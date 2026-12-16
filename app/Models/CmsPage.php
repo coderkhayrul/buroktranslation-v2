@@ -20,6 +20,7 @@ class CmsPage extends Model
         'type',
         'title',
         'slug',
+        'category',
         'excerpt',
         'body',
         'featured_media_id',

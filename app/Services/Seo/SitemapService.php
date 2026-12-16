@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Seo;
 
+use App\Enums\CmsPageType;
 use App\Models\BlogPost;
 use App\Models\CmsPage;
 use App\Services\Settings\SettingService;
@@ -11,19 +12,34 @@ use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Support\Carbon;
 
 /**
- * sitemap.xml and robots.txt. The sitemap lists the fixed public routes plus every published,
- * indexable page, use case, industry and blog post; it is cached and rebuilt when content changes.
+ * sitemap.xml and robots.txt. The sitemap lists the fixed public routes (minus any the team set to noindex
+ * in Content -> Pages) plus every published, indexable blog post; it is cached and rebuilt when content changes.
  */
 class SitemapService
 {
-    private const CACHE_KEY = 'seo.sitemap.v1';
+    private const CACHE_KEY = 'seo.sitemap.v2';
 
     /** Fixed public routes (route name => [changefreq, priority]). */
     private const ROUTES = [
         'home' => ['daily', '1.0'],
         'order' => ['weekly', '0.9'],
+        'pages.certified' => ['weekly', '0.9'],
+        'pages.standard' => ['weekly', '0.9'],
+        'pages.pricing' => ['weekly', '0.9'],
+        'pages.languages' => ['monthly', '0.8'],
+        'pages.documents' => ['monthly', '0.8'],
+        'pages.use-cases' => ['monthly', '0.8'],
+        'pages.industries' => ['monthly', '0.8'],
+        'pages.reviews' => ['daily', '0.7'],
+        'blog.index' => ['daily', '0.7'],
+        'pages.faq' => ['weekly', '0.7'],
+        'pages.about' => ['monthly', '0.6'],
+        'pages.contact' => ['monthly', '0.6'],
         'translator' => ['monthly', '0.6'],
         'track' => ['monthly', '0.4'],
+        'pages.sitemap' => ['monthly', '0.3'],
+        'pages.privacy' => ['yearly', '0.3'],
+        'pages.refund' => ['yearly', '0.3'],
     ];
 
     public function __construct(private readonly Cache $cache, private readonly SettingService $settings) {}
@@ -64,12 +80,20 @@ class SitemapService
             $entries[] = ['loc' => route($name), 'lastmod' => null, 'changefreq' => $freq, 'priority' => $priority];
         }
 
-        CmsPage::query()->published()->where('noindex', false)->orderBy('type')->orderBy('sort_order')->orderBy('id')
-            ->each(function (CmsPage $page) use (&$entries): void {
-                if ($page->isIndexable()) {
-                    $entries[] = ['loc' => $page->url(), 'lastmod' => $this->date($page->updated_at), 'changefreq' => 'monthly', 'priority' => '0.7'];
+        // Content -> Pages entries only change SEO / text of the fixed pages above (use cases and industries are
+        // sections of /use-cases and /industries), so they add a lastmod, or drop a page the team marked noindex.
+        $fixed = collect($entries)->keyBy('loc');
+
+        CmsPage::query()->published()->where('type', CmsPageType::Page->value)->get(['id', 'type', 'slug', 'noindex', 'canonical_url', 'status', 'published_at', 'updated_at'])
+            ->each(function (CmsPage $page) use ($fixed): void {
+                $loc = $page->url();
+
+                if ($fixed->has($loc)) {
+                    $fixed->put($loc, $page->isIndexable() ? [...$fixed->get($loc), 'lastmod' => $this->date($page->updated_at)] : null);
                 }
             });
+
+        $entries = $fixed->filter()->values()->all();
 
         BlogPost::query()->published()->where('noindex', false)->latest('published_at')
             ->each(function (BlogPost $post) use (&$entries): void {

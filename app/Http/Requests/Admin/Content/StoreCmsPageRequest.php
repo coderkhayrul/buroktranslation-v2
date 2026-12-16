@@ -39,6 +39,7 @@ class StoreCmsPageRequest extends FormRequest
             'type' => ['required', Rule::enum(CmsPageType::class)],
             'title' => ['required', 'string', 'max:160'],
             'slug' => ['required', 'string', 'max:160', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', Rule::unique('cms_pages', 'slug')->where('type', $this->input('type'))->ignore($ignore)],
+            'category' => ['nullable', 'string', 'max:40'],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['nullable', 'string', 'max:200000'],
             'featured_media_id' => ['nullable', 'integer', Rule::exists('media', 'id')->where(fn ($q) => $q->where('mime_type', 'like', 'image/%'))],
@@ -64,6 +65,7 @@ class StoreCmsPageRequest extends FormRequest
     {
         return [
             ...$this->safe()->only(['type', 'title', 'slug', 'body', 'status']),
+            'category' => filled($this->validated('category')) ? trim((string) $this->validated('category')) : null,
             'excerpt' => filled($this->validated('excerpt')) ? trim((string) $this->validated('excerpt')) : null,
             'featured_media_id' => filled($this->validated('featured_media_id')) ? (int) $this->validated('featured_media_id') : null,
             'published_at' => filled($this->validated('published_at')) ? $this->date('published_at', null, config('app.display_timezone', 'UTC'))?->utc() : null,

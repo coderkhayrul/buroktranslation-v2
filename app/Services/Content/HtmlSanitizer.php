@@ -12,6 +12,7 @@ use DOMNode;
  * Allow-list HTML sanitizer for CMS rich text (pages, blog posts, FAQ answers).
  * Unknown tags are unwrapped (their text kept); script-like tags are dropped with their content;
  * only listed attributes survive, and links / images accept http(s), mailto, tel, relative and #anchors only.
+ * "class" survives only with the site's article styles (callout, table-wrap…) and Font Awesome icon names.
  */
 class HtmlSanitizer
 {
@@ -25,6 +26,12 @@ class HtmlSanitizer
         'figure' => [], 'figcaption' => [],
         'table' => [], 'thead' => [], 'tbody' => [], 'tr' => [], 'th' => ['scope', 'colspan', 'rowspan'], 'td' => ['colspan', 'rowspan'],
         'span' => [], 'div' => [], 'sup' => [], 'sub' => [], 'small' => [], 'mark' => [],
+    ];
+
+    /** Classes from style.css that article content may use (anything else is dropped). */
+    private const CLASSES = [
+        'lead-para', 'callout', 'callout-info', 'callout-warn', 'table-wrap', 'article-note', 'article-checks', 'article-steps',
+        'article-table', 'article-quote', 'article-figure', 'key-takeaways', 'fa-solid', 'fa-regular', 'fa-brands',
     ];
 
     /** Tags removed together with everything inside them. */
@@ -109,6 +116,14 @@ class HtmlSanitizer
         foreach (iterator_to_array($el->attributes) as $attr) {
             $name = strtolower($attr->name);
             $value = trim($attr->value);
+
+            if ($name === 'class') {
+                $tokens = preg_split('/\s+/', $value, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+                $safe = array_filter($tokens, fn (string $t): bool => in_array($t, self::CLASSES, true) || preg_match('/^fa-[a-z0-9-]{1,40}$/', $t) === 1);
+                $safe === [] ? $el->removeAttribute($attr->name) : $el->setAttribute('class', implode(' ', $safe));
+
+                continue;
+            }
 
             $ok = in_array($name, $keep, true) && match ($name) {
                 'href' => $this->safeUrl($value, true),

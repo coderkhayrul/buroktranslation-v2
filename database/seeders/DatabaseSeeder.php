@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
             DocumentTypeSeeder::class,
             PromoCodeSeeder::class,
             HomepageContentSeeder::class,
+            FaqSeeder::class,
+            SolutionsContentSeeder::class,
         ]);
     }
 }

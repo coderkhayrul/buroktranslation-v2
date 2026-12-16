@@ -138,7 +138,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Site name, contact details, SEO and tracking for the page layouts and their partials.
-        View::composer(['layouts.frontend', 'layouts.admin', 'layouts.panel-auth', 'layouts.linguist', 'pages.home'], SiteSettingsComposer::class);
+        View::composer(['layouts.frontend', 'layouts.admin', 'layouts.panel-auth', 'layouts.linguist', 'pages.*'], SiteSettingsComposer::class);
 
         // Linguist portal sidebar: number of offers waiting for an answer.
         View::composer('partials.linguist.sidebar', function (\Illuminate\View\View $view): void {

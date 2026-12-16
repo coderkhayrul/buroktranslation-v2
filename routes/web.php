@@ -11,12 +11,16 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\DocumentAnalyzerController;
+use App\Http\Controllers\Frontend\BlogController;
 use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\NewsletterController;
 use App\Http\Controllers\Frontend\OrderController;
+use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\QuoteViewController;
+use App\Http\Controllers\Frontend\ReviewController;
 use App\Http\Controllers\Frontend\SeoController;
+use App\Http\Controllers\Frontend\SolutionsController;
 use App\Http\Controllers\Frontend\TrackController;
 use App\Http\Controllers\Frontend\TranslatorController;
 use App\Http\Controllers\PaymentReturnController;
@@ -25,6 +29,30 @@ use App\Http\Controllers\QuoteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+
+// Inner pages
+Route::controller(PageController::class)->group(function (): void {
+    Route::get('/certified', 'certified')->name('pages.certified');
+    Route::get('/standard', 'standard')->name('pages.standard');
+    Route::get('/pricing', 'pricing')->name('pages.pricing');
+    Route::get('/about', 'about')->name('pages.about');
+    Route::get('/faq', 'faq')->name('pages.faq');
+    Route::get('/contact', 'contact')->name('pages.contact');
+    Route::get('/privacy-policy', 'privacy')->name('pages.privacy');
+    Route::get('/refund-policy', 'refund')->name('pages.refund');
+    Route::get('/sitemap', 'sitemap')->name('pages.sitemap');
+});
+Route::controller(SolutionsController::class)->group(function (): void {
+    Route::get('/languages', 'languages')->name('pages.languages');
+    Route::get('/documents', 'documents')->name('pages.documents');
+    Route::get('/use-cases', 'useCases')->name('pages.use-cases');
+    Route::get('/use-cases/{slug}', 'useCase')->where('slug', '[a-z0-9-]+')->name('pages.use-case');
+    Route::get('/industries', 'industries')->name('pages.industries');
+    Route::get('/industries/{slug}', 'industry')->where('slug', '[a-z0-9-]+')->name('pages.industry');
+});
+Route::get('/reviews', ReviewController::class)->name('pages.reviews');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('blog.show');
 
 // Footer newsletter (JSON for AJAX; send the X-CSRF-TOKEN header).
 Route::post('/newsletter', [NewsletterController::class, 'store'])->middleware('throttle:newsletter')->name('newsletter.store');
