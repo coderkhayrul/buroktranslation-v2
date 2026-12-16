@@ -153,6 +153,7 @@
         <ul @class(['sb-sub', 'collapse', 'show' => $setOpen, 'list-unstyled']) id="sbSettings">
           @foreach ([
               [$setGeneral, 'admin.settings.general.edit', 'General'],
+              [['admin.settings.homepage.*'], 'admin.settings.homepage.edit', 'Homepage'],
               [['admin.settings.pricing.*'], 'admin.settings.pricing.edit', 'Pricing'],
               [['admin.settings.payments.*'], 'admin.settings.payments.edit', 'Payment gateways'],
               [['admin.settings.email-templates.*'], 'admin.settings.email-templates.index', 'Email templates'],

@@ -35,6 +35,38 @@ return [
             'footer_copyright' => 'Burok Translation. All rights reserved.',
         ],
 
+        // Homepage hero (Settings -> Homepage). A blank text falls back to the value here.
+        // :price is the certified page rate and :languages the active language count ("80").
+        'homepage' => [
+            'hero_badge' => null,
+            'hero_title' => "Certified translations, accepted wherever you're headed.",
+            'hero_highlight' => null,
+            'hero_lead' => 'Official translations of birth certificates, diplomas, bank statements and legal papers in :languages+ languages. Accepted by USCIS, universities and courts, and delivered in as little as 24 hours.',
+            'cta_primary_label' => 'Start your order',
+            'cta_primary_url' => '/order',
+            'cta_secondary_label' => 'Get a free quote',
+            'cta_secondary_url' => '#quote',
+            'rating_enabled' => true,              // average of approved reviews; hidden while there are none
+            'rating_label' => 'verified reviews',
+            'point_1' => 'From :price per page',
+            'point_2' => '100% USCIS acceptance',
+            'point_3' => 'Free revisions',
+            'trust_1_icon' => 'fa-award',
+            'trust_1_title' => 'ATA member',
+            'trust_1_text' => 'Since 2014',
+            'trust_2_icon' => 'fa-shield-halved',
+            'trust_2_title' => 'Acceptance',
+            'trust_2_text' => 'guarantee',
+            'trust_3_icon' => 'fa-lock',
+            'trust_3_title' => 'Encrypted',
+            'trust_3_text' => '& confidential',
+            'trust_4_icon' => 'fa-headset',
+            'trust_4_title' => 'Human support',
+            'trust_4_text' => '24 hours a day',
+            'hero_image' => null,                  // replaces the animated document visual when set
+            'hero_image_alt' => null,
+        ],
+
         'pricing' => [
             'certified_page_rate' => '22.00',
             'standard_word_rate' => '0.08',
@@ -158,6 +190,7 @@ return [
     // Uploaded images (stored on the public disk under settings/).
     'images' => [
         'general' => ['logo', 'logo_light', 'favicon'],
+        'homepage' => ['hero_image'],
         'seo' => ['og_image'],
     ],
 ];

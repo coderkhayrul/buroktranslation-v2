@@ -232,6 +232,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 
                 foreach ([
                     'general' => Settings\GeneralSettingsController::class,
+                    'homepage' => Settings\HomepageSettingsController::class,
                     'pricing' => Settings\PricingSettingsController::class,
                     'mail' => Settings\MailSettingsController::class,
                     'sms' => Settings\SmsSettingsController::class,

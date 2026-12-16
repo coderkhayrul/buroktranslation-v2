@@ -1,6 +1,7 @@
 @php
     $sections = [
         'general' => ['General', 'admin.settings.general.*'],
+        'homepage' => ['Homepage', 'admin.settings.homepage.*'],
         'pricing' => ['Pricing', 'admin.settings.pricing.*'],
         'mail' => ['Email (SMTP)', 'admin.settings.mail.*'],
         'sms' => ['SMS', 'admin.settings.sms.*'],

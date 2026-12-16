@@ -11,6 +11,8 @@
 
         return $html;
     };
+    // Hero links from Settings -> Homepage: site paths become full URLs; #anchors and https:// links stay as they are.
+    $heroUrl = fn (string $link): string => str_starts_with($link, '/') ? url($link) : $link;
     $defaultFrom = $languages->firstWhere('name_en', 'Spanish')?->name_en;
     $defaultTo = $languages->firstWhere('name_en', 'English')?->name_en;
 @endphp
@@ -33,7 +35,10 @@
 
       <div class="col-lg-6">
         <div class="hero-copy">
-          @if ($rating['count'] > 0)
+          @if ($hero['badge'])
+          <span class="hero-badge" data-hero="1"><i class="fa-solid fa-circle-check"></i>{{ $hero['badge'] }}</span>
+          @endif
+          @if ($hero['rating_enabled'] && $rating['count'] > 0)
           <div class="hero-rating" data-hero="1">
             <div class="avatar-stack">
               <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="Customer portrait 1">
@@ -42,24 +47,28 @@
             </div>
             <div>
               <div class="stars" aria-hidden="true">{!! $stars($rating['average']) !!}</div>
-              <small><strong>{{ number_format($rating['average'], 1) }}</strong> from {{ number_format($rating['count']) }} verified {{ Str::plural('review', $rating['count']) }}</small>
+              <small><strong>{{ number_format($rating['average'], 1) }}</strong> from {{ number_format($rating['count']) }} {{ $rating['count'] === 1 ? Str::singular($hero['rating_label']) : $hero['rating_label'] }}</small>
             </div>
           </div>
           @endif
 
-          <h1 class="hero-title" data-hero="2">Certified translations, accepted wherever you're headed.</h1>
-          <p class="hero-lead" data-hero="3">Official translations of birth certificates, diplomas, bank statements and legal papers in {{ $langLabel }}+ languages. Accepted by USCIS, universities and courts, and delivered in as little as 24 hours.</p>
+          <h1 class="hero-title" data-hero="2">{{ $hero['title_before'] }}@if ($hero['highlight'])<span class="hero-hl">{{ $hero['highlight'] }}</span>{{ $hero['title_after'] }}@endif</h1>
+          <p class="hero-lead" data-hero="3">{{ $hero['lead'] }}</p>
 
           <div class="hero-cta" data-hero="4">
-            <a href="{{ route('order') }}" class="btn btn-brand btn-lg">Start your order</a>
-            <a href="#quote" class="btn btn-outline-ink btn-lg"><i class="fa-solid fa-calculator"></i>Get a free quote</a>
+            <a href="{{ $heroUrl($hero['primary']['url']) }}" class="btn btn-brand btn-lg">{{ $hero['primary']['label'] }}</a>
+            @if ($hero['secondary'])
+            <a href="{{ $heroUrl($hero['secondary']['url']) }}" class="btn btn-outline-ink btn-lg"><i class="fa-solid fa-calculator"></i>{{ $hero['secondary']['label'] }}</a>
+            @endif
           </div>
 
+          @if ($hero['points'] !== [])
           <ul class="hero-points list-unstyled" data-hero="5">
-            <li><i class="fa-solid fa-circle-check"></i>From {{ $pricing['certified'] }} per page</li>
-            <li><i class="fa-solid fa-circle-check"></i>100% USCIS acceptance</li>
-            <li><i class="fa-solid fa-circle-check"></i>Free revisions</li>
+            @foreach ($hero['points'] as $point)
+            <li><i class="fa-solid fa-circle-check"></i>{{ $point }}</li>
+            @endforeach
           </ul>
+          @endif
 
           <!-- Quick actions (app-style, mobile only) -->
           <div class="quick-actions d-md-none" data-hero="5">
@@ -72,6 +81,12 @@
       </div>
 
       <div class="col-lg-6">
+        @if ($hero['image'])
+        <!-- Hero image (Settings -> Homepage) -->
+        <figure class="hero-media" data-hero="3">
+          <img src="{{ $hero['image'] }}" alt="{{ $hero['image_alt'] }}" width="540" height="405" fetchpriority="high">
+        </figure>
+        @else
         <!-- Animated translation visual -->
         <div class="doc-stage" aria-hidden="true">
           <div class="doc doc-source">
@@ -117,16 +132,16 @@
           <div class="float-chip chip-pair"><i class="fa-solid fa-language"></i><span id="pairText">Spanish to English</span></div>
           <div class="float-chip chip-time"><i class="fa-regular fa-clock"></i><span>Delivered in <strong>24h</strong></span></div>
         </div>
+        @endif
       </div>
 
     </div>
 
     <!-- Trust badges -->
     <div class="row trust-row trust-scroll g-3">
-      <div class="col-6 col-md-3"><div class="trust-item"><i class="fa-solid fa-award"></i><span><strong>ATA member</strong>Since 2014</span></div></div>
-      <div class="col-6 col-md-3"><div class="trust-item"><i class="fa-solid fa-shield-halved"></i><span><strong>Acceptance</strong>guarantee</span></div></div>
-      <div class="col-6 col-md-3"><div class="trust-item"><i class="fa-solid fa-lock"></i><span><strong>Encrypted</strong>&amp; confidential</span></div></div>
-      <div class="col-6 col-md-3"><div class="trust-item"><i class="fa-solid fa-headset"></i><span><strong>Human support</strong>24 hours a day</span></div></div>
+      @foreach ($hero['trust'] as $badge)
+      <div class="col-6 col-md-3"><div class="trust-item"><i class="fa-solid {{ $badge['icon'] }}"></i><span><strong>{{ $badge['title'] }}</strong>{{ $badge['text'] }}</span></div></div>
+      @endforeach
     </div>
   </div>
 </section>

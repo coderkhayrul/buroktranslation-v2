@@ -836,6 +836,43 @@ img {
     color: var(--brand);
 }
 
+/* hero parts managed in Admin -> Settings -> Homepage */
+.hero-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    max-width: 100%;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--brand-100);
+    background: var(--brand-50);
+    color: var(--brand-700);
+    font-weight: 700;
+    font-size: .85rem;
+}
+
+.hero-hl {
+    color: var(--brand);
+}
+
+.hero-media {
+    max-width: 540px;
+    margin: 0 0 0 auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lift);
+}
+
+.hero-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
 /* hero load sequence */
 [data-hero] {
     opacity: 0;

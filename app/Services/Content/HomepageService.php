@@ -19,6 +19,7 @@ use App\Services\Pricing\Money;
 use App\Services\Settings\SettingService;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /**
  * Everything the homepage shows that comes from the database or settings:
@@ -54,11 +55,13 @@ class HomepageService
     public function data(): array
     {
         $languages = Language::query()->active()->ordered()->get(['id', 'name_en', 'name_native', 'code', 'is_popular']);
+        $pricing = $this->prices();
 
         return [
+            'hero' => $this->hero($pricing['certified'], $languages->count()),
             'rating' => $this->rating(),
             'stats' => $this->stats($languages->count()),
-            'pricing' => $this->prices(),
+            'pricing' => $pricing,
             'popularLanguages' => $languages->where('is_popular', true)->take(16)->values(),
             'languages' => $languages,
             'languageCount' => $languages->count(),
@@ -86,6 +89,56 @@ class HomepageService
 
             return ['average' => round((float) $row->average, 1), 'count' => (int) $row->total];
         });
+    }
+
+    /**
+     * The hero (Settings -> Homepage), with every blank field filled from its default so the homepage
+     * always renders. :price and :languages are replaced here; the view escapes everything.
+     *
+     * @return array{badge: ?string, title_before: string, highlight: ?string, title_after: string, lead: string,
+     *     primary: array{label: string, url: string}, secondary: ?array{label: string, url: string},
+     *     rating_enabled: bool, rating_label: string, points: list<string>,
+     *     trust: list<array{icon: string, title: string, text: string}>, image: ?string, image_alt: string}
+     */
+    public function hero(string $price, int $languageCount): array
+    {
+        $saved = $this->settings->group('homepage');
+        $defaults = $this->settings->defaults('homepage');
+        $text = fn (string $key): string => trim((string) (filled($saved[$key] ?? null) ? $saved[$key] : ($defaults[$key] ?? '')));
+        $optional = fn (string $key): ?string => filled($saved[$key] ?? null) ? trim((string) $saved[$key]) : null;
+        // "80+ languages": the active language count, rounded down to tens.
+        $fill = fn (string $value): string => strtr($value, [
+            ':price' => $price,
+            ':languages' => (string) ($languageCount >= 10 ? intdiv($languageCount, 10) * 10 : $languageCount),
+        ]);
+
+        $title = $fill($text('hero_title'));
+        $highlight = $optional('hero_highlight');
+        $highlight = $highlight !== null && str_contains($title, $highlight) ? $highlight : null;
+
+        // group() already holds the default until a value is saved; clearing the second button in settings hides it.
+        $secondaryLabel = $optional('cta_secondary_label');
+        $secondaryUrl = $optional('cta_secondary_url');
+
+        return [
+            'badge' => ($badge = $optional('hero_badge')) !== null ? $fill($badge) : null,
+            'title_before' => $highlight === null ? $title : Str::before($title, $highlight),
+            'highlight' => $highlight,
+            'title_after' => $highlight === null ? '' : Str::after($title, $highlight),
+            'lead' => $fill($text('hero_lead')),
+            'primary' => ['label' => $text('cta_primary_label'), 'url' => $text('cta_primary_url')],
+            'secondary' => filled($secondaryLabel) && filled($secondaryUrl) ? ['label' => $secondaryLabel, 'url' => $secondaryUrl] : null,
+            'rating_enabled' => (bool) ($saved['rating_enabled'] ?? true),
+            'rating_label' => $text('rating_label'),
+            'points' => array_values(array_filter(array_map(fn (int $i): string => $fill($text("point_$i")), [1, 2, 3]))),
+            'trust' => array_map(fn (int $i): array => [
+                'icon' => $text("trust_{$i}_icon"),
+                'title' => $fill($text("trust_{$i}_title")),
+                'text' => $fill($text("trust_{$i}_text")),
+            ], [1, 2, 3, 4]),
+            'image' => $this->settings->imageUrl('homepage.hero_image'),
+            'image_alt' => $optional('hero_image_alt') ?? '',
+        ];
     }
 
     /** @return list<array{value: int, suffix: string, label: string}> */
