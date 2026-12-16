@@ -150,6 +150,7 @@ kbd { font-family: var(--font-body); font-size: .72rem; font-weight: 700; paddin
 .sb-sub::before { content: ""; position: absolute; left: 21px; top: 4px; bottom: 4px; width: 1px; background: rgba(255,255,255,.1); }
 .sb-sub a { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: 9px; color: var(--sb-text); font-size: .87rem; font-weight: 500; }
 .sb-sub a:hover { background: var(--sb-hover); color: #fff; }
+.sb-sub a.active { background: var(--sb-active); color: #fff; font-weight: 600; }
 .sb-pill { font-size: .7rem; font-weight: 700; padding: 0 7px; border-radius: 99px; background: rgba(255,255,255,.1); color: #fff; }
 .sb-pill.warn { background: #E8A33A; color: #1D1300; }
 

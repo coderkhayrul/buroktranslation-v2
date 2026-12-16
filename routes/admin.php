@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\Linguists;
 use App\Http\Controllers\Admin\Customers;
 use App\Http\Controllers\Admin\Orders;
 use App\Http\Controllers\Admin\Reviews;
+use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\ProfileController;
@@ -67,6 +68,10 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             Route::get('dashboard/orders', [DashboardController::class, 'orders'])->name('dashboard.orders');
             Route::get('dashboard/export', [DashboardController::class, 'export'])->middleware('throttle:20,1')->name('dashboard.export');
             Route::post('dashboard/bulk-assign', [DashboardController::class, 'bulkAssign'])->middleware('throttle:30,1')->name('dashboard.bulk-assign');
+
+            // Analytics: date-range KPIs, trend, service split and language pairs, with CSV export.
+            Route::get('analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
+            Route::get('analytics/export', [AnalyticsController::class, 'export'])->middleware('throttle:20,1')->name('analytics.export');
         });
 
         // Reports (each report checks the permission of the data it shows).

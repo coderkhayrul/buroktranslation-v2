@@ -121,6 +121,7 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('partials.admin.sidebar', function (\Illuminate\View\View $view): void {
             $admin = auth('admin')->user();
+            $view->with('nav', new \App\Support\AdminNav(request())); // active links and open dropdowns
             $view->with('pendingReviews', $admin?->can(\App\Enums\AdminPermission::CustomersView->value)
                 ? \App\Models\Review::query()->where('status', \App\Enums\ReviewStatus::Pending->value)->count()
                 : 0);

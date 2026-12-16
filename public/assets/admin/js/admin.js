@@ -52,6 +52,11 @@
     $('[data-sidebar-close]').on('click', closeDrawer);
     $(document).on('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('sidebar-open')) { closeDrawer(); $('#sidebarToggle').trigger('focus'); } });
     $('#sidebar').on('click', 'a[href]:not([data-bs-toggle])', function () { if (!isDesktop()) closeDrawer(); });
+    /* dropdowns opened or closed by hand: keep the parent item's "open" class in step (the server sets it for the current page) */
+    $('#sidebar').on('show.bs.collapse hide.bs.collapse', '.sb-sub', function (e) {
+      if (e.target !== this) return;
+      $(this).closest('li').toggleClass('open', e.type === 'show');
+    });
     $(window).on('resize', function () { if (isDesktop()) closeDrawer(); });
 
     /* theme */
