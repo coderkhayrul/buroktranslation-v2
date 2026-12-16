@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\Customers;
 use App\Http\Controllers\Admin\Orders;
 use App\Http\Controllers\Admin\Reviews;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\Settings;
 use App\Http\Controllers\Admin\Support;
@@ -43,7 +44,20 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware(['auth:admin', 'admin.active'])->group(function (): void {
         Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
 
-        Route::get('/', DashboardController::class)->middleware('admin.permission:'.P::DashboardView->value)->name('dashboard');
+        // Dashboard: live analytics (dashboard.view; the orders table, export and bulk assign check their own policies).
+        Route::middleware('admin.permission:'.P::DashboardView->value)->group(function (): void {
+            Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+            Route::redirect('dashboard', '/admin');
+            Route::get('dashboard/data', [DashboardController::class, 'data'])->name('dashboard.data');
+            Route::get('dashboard/orders', [DashboardController::class, 'orders'])->name('dashboard.orders');
+            Route::get('dashboard/export', [DashboardController::class, 'export'])->middleware('throttle:20,1')->name('dashboard.export');
+            Route::post('dashboard/bulk-assign', [DashboardController::class, 'bulkAssign'])->middleware('throttle:30,1')->name('dashboard.bulk-assign');
+        });
+
+        // Reports (each report checks the permission of the data it shows).
+        Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('reports/{report}', [ReportController::class, 'show'])->name('reports.show');
+        Route::get('reports/{report}/export/{format}', [ReportController::class, 'export'])->whereIn('format', ['csv', 'pdf'])->middleware('throttle:20,1')->name('reports.export');
 
         Route::resource('admins', AdminController::class)
             ->except('show')

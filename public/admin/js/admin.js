@@ -6,8 +6,9 @@
    command palette, toasts.
    PART B runs only where its elements exist (the dashboard):
    KPIs, charts, lists and the orders table.
-   DEMO DATA: makeData() invents numbers so the dashboard can be
-   seen working. Replace it with data from your Laravel API.
+   DATA: the range widgets come from DashboardAnalyticsService
+   (#dashData on first paint, then GET data-data-url?range=...);
+   the orders table pages through GET data-orders-url.
 ============================================================= */
 (function ($) {
   'use strict';
@@ -147,49 +148,22 @@
     $('#greeting').text(h < 12 ? 'Good morning' : (h < 18 ? 'Good afternoon' : 'Good evening'));
     $('.ad-alert-close').on('click', function () { $(this).closest('.ad-alert').slideUp(180); });
 
-    /* ---------- demo data (replace with your API) ---------- */
-    function rng(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
-    var RANGES = {
-      today: { n: 24, label: function (i) { return (i < 10 ? '0' : '') + i + ':00'; }, unit: 'hour', note: 'Today', sub: 'Hourly', base: 95, ord: 4, factor: 1 / 30, prevGrowth: 0.06 },
-      '7d': { n: 7, label: function (i) { var d = new Date(); d.setDate(d.getDate() - (6 - i)); return d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }); }, unit: 'day', note: 'Last 7 days', sub: 'Daily', base: 2300, ord: 62, factor: 7 / 30, prevGrowth: 0.09 },
-      '30d': { n: 30, label: function (i) { var d = new Date(); d.setDate(d.getDate() - (29 - i)); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }, unit: 'day', note: 'Last 30 days', sub: 'Daily', base: 2250, ord: 60, factor: 1, prevGrowth: 0.12 },
-      '12m': { n: 12, label: function (i) { var d = new Date(); d.setMonth(d.getMonth() - (11 - i)); return d.toLocaleDateString('en-US', { month: 'short' }); }, unit: 'month', note: 'Last 12 months', sub: 'Monthly', base: 52000, ord: 1400, factor: 12, prevGrowth: 0.31 }
-    };
-    function makeData(key) {
-      var R = RANGES[key], r = rng(key.length * 7919 + 17), rev = [], ord = [];
-      for (var i = 0; i < R.n; i++) {
-        var trend = 0.82 + 0.36 * (i / Math.max(R.n - 1, 1));
-        var wave = key === 'today' ? Math.max(0.15, Math.sin((i - 6) / 24 * Math.PI * 2) * 0.6 + 0.7) : (key === '12m' ? 1 : (new Date(Date.now() - (R.n - 1 - i) * 864e5).getDay() % 6 === 0 ? 0.72 : 1));
-        var o = Math.max(1, Math.round(R.ord * trend * wave * (0.85 + r() * 0.3)));
-        ord.push(o);
-        rev.push(Math.round(o * (34 + r() * 10)));
-      }
-      var sum = function (a) { return a.reduce(function (s, v) { return s + v; }, 0); };
-      var revenue = sum(rev), orders = sum(ord);
-      var prevRev = revenue / (1 + R.prevGrowth), prevOrd = orders / (1 + R.prevGrowth * 0.8);
-      return {
-        R: R, labels: Array.from({ length: R.n }, function (_, i) { return R.label(i); }), rev: rev, ord: ord,
-        kpi: {
-          revenue: { v: money(revenue), d: (revenue / prevRev - 1) * 100, spark: rev },
-          orders: { v: num(orders), d: (orders / prevOrd - 1) * 100, spark: ord },
-          pages: { v: num(Math.round(orders * 2.2)), d: (orders / prevOrd - 1) * 100 + 1.4, spark: ord.map(function (x) { return x * 2.2; }) },
-          ontime: { v: (key === 'today' ? 98.9 : 97.6) + '%', d: key === 'today' ? 0.4 : 1.1, spark: ord.map(function (_, i) { return 95 + Math.sin(i) * 1.2 + i / R.n * 2; }), pts: true }
-        },
-        mini: { turnaround: (key === 'today' ? 16.2 : 18.4) + ' h', linguists: num(key === 'today' ? 148 : 212), rating: '4.9', tickets: '6', customers: num(Math.round(orders * 0.42)) },
-        mix: [
-          { name: 'Certified translation', color: 'var(--series-1)', v: revenue * 0.68 },
-          { name: 'Standard translation', color: 'var(--series-2)', v: revenue * 0.24 },
-          { name: 'Business accounts', color: 'var(--series-3)', v: revenue * 0.08 }
-        ],
-        addons: [['Rush delivery', Math.round(orders * 0.21)], ['Notarization', Math.round(orders * 0.14)], ['Printed copies', Math.round(orders * 0.09)], ['Apostille', Math.round(orders * 0.03)]],
-        pairs: [['Spanish to English', 0.24], ['Arabic to English', 0.14], ['Chinese to English', 0.11], ['Bengali to English', 0.10], ['Portuguese to English', 0.07], ['Ukrainian to English', 0.06]].map(function (p) { return [p[0], Math.max(1, Math.round(orders * p[1]))]; })
-      };
+    /* ---------- live data (DashboardAnalyticsService) ---------- */
+    var $cfg = $('#kpis'), cache = {};
+    function prepare(d) { d.R = d.range; return d; }
+    function fetchRange(key, done) {
+      if (cache[key]) { done(cache[key]); return; }
+      $.getJSON($cfg.data('data-url'), { range: key })
+        .done(function (res) { cache[key] = prepare(res.data); done(cache[key]); })
+        .fail(function () { toast('Could not load the dashboard figures. Try again.', 'fa-triangle-exclamation'); });
     }
+    try { var first = prepare(JSON.parse($('#dashData').text())); cache[first.range.key] = first; } catch (e) {}
 
     var state = { range: '30d', measure: 'revenue', data: null };
 
     /* ---------- KPI cards ---------- */
     function deltaHtml(d, suffix) {
+      if (d === null || d === undefined) return '—<small>vs previous</small>';
       var up = d >= 0;
       return '<i class="fa-solid fa-arrow-' + (up ? 'up' : 'down') + '"></i>' + (up ? '+' : '−') + Math.abs(d).toFixed(1) + (suffix || '%') + '<small>vs previous</small>';
     }
@@ -206,7 +180,7 @@
       $('.kpi').each(function () {
         var k = D.kpi[$(this).data('kpi')];
         $(this).find('[data-value]').text(k.v);
-        $(this).find('[data-delta]').attr('class', 'delta ' + (k.d >= 0 ? 'up' : 'down')).html(deltaHtml(k.d, k.pts ? ' pts' : '%'));
+        $(this).find('[data-delta]').attr('class', 'delta' + (k.d === null ? '' : (k.d >= 0 ? ' up' : ' down'))).html(deltaHtml(k.d, k.pts ? ' pts' : '%'));
         sparkline($(this).find('[data-spark]')[0], k.spark);
       });
       $.each(D.mini, function (k, v) { $('[data-mini="' + k + '"]').text(v); });
@@ -225,7 +199,7 @@
       var W = el.clientWidth, H = el.clientHeight;
       var pad = { l: 48, r: 12, t: 12, b: 28 };
       var iw = W - pad.l - pad.r, ih = H - pad.t - pad.b, n = vals.length;
-      var max = niceMax(Math.max.apply(null, vals) * 1.1);
+      var max = niceMax(Math.max.apply(null, vals) * 1.1 || 1);
       var y = function (v) { return pad.t + ih - v / max * ih; };
       var useBars = !isRev;
       var step = useBars ? iw / n : iw / (n - 1);
@@ -284,7 +258,7 @@
       $('#trendSub').text(D.R.sub + ' ' + (isRev ? 'revenue' : 'orders') + ', ' + D.R.note.toLowerCase());
       $('#trendTotal').text(isRev ? money(total) : num(total) + ' orders');
       var k = D.kpi[isRev ? 'revenue' : 'orders'];
-      $('#trendDelta').attr('class', 'delta ' + (k.d >= 0 ? 'up' : 'down')).html(deltaHtml(k.d));
+      $('#trendDelta').attr('class', 'delta' + (k.d === null ? '' : (k.d >= 0 ? ' up' : ' down'))).html(deltaHtml(k.d));
       el.setAttribute('aria-label', (isRev ? 'Revenue' : 'Orders') + ' ' + D.R.note.toLowerCase() + ', total ' + (isRev ? money(total) : num(total)));
       $('#trendTable').html('<thead><tr><th scope="col">' + (D.R.unit === 'hour' ? 'Hour' : D.R.unit === 'month' ? 'Month' : 'Day') + '</th><th scope="col" class="text-end">' + (isRev ? 'Revenue' : 'Orders') + '</th></tr></thead><tbody>' +
         vals.map(function (v, i) { return '<tr><td>' + esc(labels[i]) + '</td><td class="text-end">' + (isRev ? money(v) : num(v)) + '</td></tr>'; }).join('') + '</tbody>');
@@ -292,22 +266,21 @@
 
     /* ---------- service mix, add-ons, pairs ---------- */
     function renderMix() {
-      var D = state.data, total = D.mix.reduce(function (s, m) { return s + m.v; }, 0);
+      var D = state.data, sumMix = D.mix.reduce(function (s, m) { return s + m.v; }, 0), total = sumMix || 1;
       $('#mixBar').html(D.mix.map(function (m) { var p = m.v / total * 100; return '<span style="width:' + p + '%;background:' + m.color + '" title="' + esc(m.name) + ': ' + money(m.v) + ' (' + p.toFixed(0) + '%)"></span>'; }).join(''));
       $('#mixLegend').html(D.mix.map(function (m) { return '<li><span class="sw" style="background:' + m.color + '"></span><span class="nm">' + esc(m.name) + '</span><span class="vl">' + money(m.v) + '</span><span class="pc">' + (m.v / total * 100).toFixed(0) + '%</span></li>'; }).join(''));
-      $('#addonList').html(D.addons.map(function (a) { return '<li><span>' + a[0] + '</span><strong>' + num(a[1]) + '</strong></li>'; }).join(''));
+      if (!sumMix) $('#mixBar').html('');
+      $('#addonList').html(D.addons.map(function (a) { return '<li><span>' + esc(a[0]) + '</span><strong>' + num(a[1]) + '</strong></li>'; }).join(''));
       $('#mixSub').text(D.R.note);
       $('#pairsSub').text('By orders, ' + D.R.note.toLowerCase());
-      var maxP = D.pairs[0][1];
-      $('#pairs').html(D.pairs.map(function (p) { return '<li><span class="hb-name">' + p[0] + '</span><span class="hb-val">' + num(p[1]) + '</span><div class="hb-track"><span data-w="' + (p[1] / maxP * 100) + '"></span></div></li>'; }).join(''));
+      var maxP = D.pairs.length ? D.pairs[0][1] : 1;
+      $('#pairs').html(D.pairs.length ? '' : '<li class="muted">No orders in this period.</li>');
+      $('#pairs').append(D.pairs.map(function (p) { return '<li><span class="hb-name">' + esc(p[0]) + '</span><span class="hb-val">' + num(p[1]) + '</span><div class="hb-track"><span data-w="' + (p[1] / maxP * 100) + '"></span></div></li>'; }).join(''));
       growBars('#pairs');
     }
     function growBars(sel) { requestAnimationFrame(function () { $(sel).find('.hb-track span').each(function () { this.style.width = $(this).data('w') + '%'; }); }); }
 
-    /* ---------- pipeline (live, not tied to the date range) ---------- */
-    var PIPE = [['Unassigned', 'fa-user-slash', 9], ['Files checked', 'fa-list-check', 14], ['Translating', 'fa-language', 38], ['In review', 'fa-user-check', 21], ['Delivered today', 'fa-file-circle-check', 47], ['Shipping', 'fa-truck-fast', 6]];
-    var pmax = Math.max.apply(null, PIPE.map(function (p) { return p[2]; }));
-    $('#pipeline').html(PIPE.map(function (p) { return '<li><span class="hb-name"><i class="fa-solid ' + p[1] + '"></i>' + p[0] + '</span><span class="hb-val">' + p[2] + '</span><div class="hb-track"><span data-w="' + (p[2] / pmax * 100) + '"></span></div></li>'; }).join(''));
+    /* ---------- pipeline (live, rendered by the server) ---------- */
     growBars('#pipeline');
 
     /* ---------- deadline countdowns ---------- */
@@ -321,68 +294,50 @@
     }
     tick(); setInterval(tick, 30000);
 
-    /* ---------- linguists ---------- */
-    var LING = [
-      ['Elena Márquez', 'Spanish, Portuguese', 'photo-1534528741775-53994a69daeb', 34, 40, true],
-      ['Imran Khan', 'Bengali, Hindi, Urdu', 'photo-1500648767791-00dcc994a43e', 40, 40, true],
-      ['Leila Ahmadi', 'Arabic, Farsi', 'photo-1544005313-94ddf0286df2', 22, 35, true],
-      ['Wei Chen', 'Chinese, Japanese', 'photo-1507003211169-0a1dd7228f2d', 18, 40, false],
-      ['Olena Petrenko', 'Ukrainian, Russian', 'photo-1438761681033-6461ffad8d80', 28, 30, true]
-    ];
-    $('#lingList').html(LING.map(function (l) {
-      var full = l[3] >= l[4], p = Math.min(100, l[3] / l[4] * 100);
-      return '<li class="ling"><span class="ling-av"><img src="https://images.unsplash.com/' + l[2] + '?w=80&h=80&fit=crop" alt="' + esc(l[0]) + '" width="40" height="40"><span class="presence' + (l[5] ? ' on' : '') + '" title="' + (l[5] ? 'Online' : 'Offline') + '"></span></span>' +
-        '<span class="ling-name">' + esc(l[0]) + '<small>' + esc(l[1]) + '</small></span>' +
-        '<span class="ling-load' + (full ? ' full' : '') + '">' + l[3] + ' / ' + l[4] + (full ? ' <i class="fa-solid fa-circle-exclamation" title="At capacity"></i>' : '') + '</span>' +
-        '<span class="ling-track"><span class="' + (full ? 'full' : '') + '" style="width:' + p + '%"></span></span></li>';
-    }).join(''));
+    /* ---------- linguists: rendered by the server ---------- */
 
-    /* ---------- orders table ---------- */
-    var STATUS = {
-      new: ['s-new', 'fa-user-slash', 'Unassigned'], progress: ['s-progress', 'fa-language', 'Translating'],
-      review: ['s-review', 'fa-user-check', 'In review'], delivered: ['s-done', 'fa-circle-check', 'Delivered'], late: ['s-late', 'fa-triangle-exclamation', 'Overdue']
-    };
-    var ORDERS = [
-      ['BT-482921', 'Maria Torres', 'maria@example.com', 'Spanish', 'English', 'Certified', 66, 'new', '23h 40m'],
-      ['BT-482913', 'Amira Nasser', 'amira@example.com', 'Arabic', 'English', 'Certified', 22, 'review', '1h 35m'],
-      ['BT-482877', 'Daniel Kruger', 'dk@meridianlaw.com', 'Spanish', 'English', 'Certified', 99, 'progress', '2h 10m'],
-      ['BT-482860', 'Arif Hossain', 'arif@example.com', 'Bengali', 'English', 'Certified', 44, 'review', '2h 50m'],
-      ['BT-482841', 'Reza Karimi', 'reza@example.com', 'Farsi', 'English', 'Certified', 22, 'new', '4h 10m'],
-      ['BT-482833', 'Sofia Rossi', 'sofia@example.com', 'English', 'Italian', 'Standard', 38.4, 'progress', '9h 05m'],
-      ['BT-482819', 'Olha Bondar', 'olha@example.com', 'Ukrainian', 'English', 'Certified', 44, 'progress', '5h 30m'],
-      ['BT-482790', 'Sofia Ramírez', 'sofia.r@example.com', 'Spanish', 'English', 'Certified', 22, 'delivered', 'Delivered'],
-      ['BT-482771', 'Kenji Tanaka', 'kenji@example.com', 'Japanese', 'English', 'Certified', 85.95, 'delivered', 'Delivered'],
-      ['BT-482702', 'Lucas Martins', 'lucas@example.com', 'Portuguese', 'English', 'Standard', 25, 'late', '1h late'],
-      ['BT-482688', 'Wei Zhang', 'wei@example.com', 'Chinese (Simplified)', 'English', 'Certified', 66, 'delivered', 'Delivered'],
-      ['BT-482650', 'Grace Okafor', 'grace@example.com', 'French', 'English', 'Certified', 132, 'delivered', 'Delivered']
-    ];
-    var tbl = { filter: 'all', q: '' };
-    var inFilter = function (o) { return tbl.filter === 'all' || (tbl.filter === 'progress' ? (o[7] === 'progress' || o[7] === 'review' || o[7] === 'late') : o[7] === tbl.filter); };
-    function renderOrders() {
-      var q = tbl.q.toLowerCase();
-      var rows = ORDERS.filter(function (o) { return inFilter(o) && (!q || o.join(' ').toLowerCase().indexOf(q) > -1); });
+    /* ---------- orders table (server-side filter, search and pages) ---------- */
+    var tbl = { filter: 'all', q: '', page: 1, rows: [], xhr: null };
+    var ordersUrl = $cfg.data('orders-url');
+    function loadOrders() {
+      if (!ordersUrl) return;
+      if (tbl.xhr) tbl.xhr.abort();
+      tbl.xhr = $.getJSON(ordersUrl, { filter: tbl.filter, q: tbl.q, page: tbl.page })
+        .done(function (res) { renderOrders(res); })
+        .fail(function (x) { if (x.statusText !== 'abort') toast('Could not load orders. Try again.', 'fa-triangle-exclamation'); });
+    }
+    function renderOrders(res) {
+      var rows = tbl.rows = res.data, meta = res.meta;
       $('#ordersTable tbody').html(rows.map(function (o) {
-        var st = STATUS[o[7]], init = o[1].split(' ').map(function (w) { return w[0]; }).join('');
-        return '<tr data-id="' + o[0] + '">' +
-          '<td class="col-check"><input type="checkbox" class="form-check-input row-check" aria-label="Select ' + o[0] + '"></td>' +
-          '<td data-label="Order"><span class="o-id">' + o[0] + '<small>' + o[5] + ' translation</small></span></td>' +
-          '<td data-label="Customer"><span class="o-cust"><span class="o-av" aria-hidden="true">' + esc(init) + '</span><span><strong>' + esc(o[1]) + '</strong><small>' + esc(o[2]) + '</small></span></span></td>' +
-          '<td data-label="Languages"><span class="o-lang">' + esc(o[3]) + '<i class="fa-solid fa-arrow-right" aria-label="to"></i>' + esc(o[4]) + '</span></td>' +
-          '<td class="num" data-label="Amount">' + money(o[6], 2) + '</td>' +
-          '<td data-label="Status"><span class="status ' + st[0] + '"><i class="fa-solid ' + st[1] + '"></i>' + st[2] + '</span></td>' +
-          '<td data-label="Due"><span class="o-due' + (o[7] === 'late' ? ' late' : '') + '"><i class="fa-regular fa-clock"></i>' + o[8] + '</span></td>' +
-          '<td class="col-act"><div class="dropdown"><button type="button" class="row-menu" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for ' + o[0] + '"><i class="fa-solid fa-ellipsis"></i></button>' +
-          '<ul class="dropdown-menu dropdown-menu-end ad-menu"><li><a class="dropdown-item" href="#"><i class="fa-regular fa-eye"></i>View order</a></li><li><button type="button" class="dropdown-item" data-act="assign"><i class="fa-solid fa-user-plus"></i>Assign linguist</button></li><li><a class="dropdown-item" href="mailto:' + esc(o[2]) + '"><i class="fa-regular fa-envelope"></i>Email customer</a></li><li><hr class="dropdown-divider"></li><li><button type="button" class="dropdown-item text-danger-soft" data-act="refund"><i class="fa-solid fa-rotate-left"></i>Issue refund</button></li></ul></div></td></tr>';
+        var st = o.status;
+        return '<tr data-id="' + esc(o.number) + '">' +
+          '<td class="col-check"><input type="checkbox" class="form-check-input row-check" aria-label="Select ' + esc(o.number) + '"></td>' +
+          '<td data-label="Order"><a class="o-id" href="' + esc(o.url) + '">' + esc(o.number) + '<small>' + esc(o.service) + '</small></a></td>' +
+          '<td data-label="Customer"><span class="o-cust"><span class="o-av" aria-hidden="true">' + esc(o.initials) + '</span><span><strong>' + esc(o.customer_name) + '</strong><small>' + esc(o.customer_email) + '</small></span></span></td>' +
+          '<td data-label="Languages"><span class="o-lang">' + esc(o.source) + '<i class="fa-solid fa-arrow-right" aria-label="to"></i>' + esc(o.target) + '</span></td>' +
+          '<td class="num" data-label="Amount">' + money(o.amount, 2) + '</td>' +
+          '<td data-label="Status"><span class="status ' + esc(st.badge) + '"><i class="fa-solid ' + esc(st.icon) + '"></i>' + esc(st.label) + '</span></td>' +
+          '<td data-label="Due"><span class="o-due' + (o.late ? ' late' : '') + '"><i class="fa-regular fa-clock"></i>' + esc(o.due) + '</span></td>' +
+          '<td class="col-act"><div class="dropdown"><button type="button" class="row-menu" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for ' + esc(o.number) + '"><i class="fa-solid fa-ellipsis"></i></button>' +
+          '<ul class="dropdown-menu dropdown-menu-end ad-menu"><li><a class="dropdown-item" href="' + esc(o.url) + '"><i class="fa-regular fa-eye"></i>View order</a></li>' +
+          (o.assignable ? '<li><a class="dropdown-item" href="' + esc(o.url) + '#assign"><i class="fa-solid fa-user-plus"></i>Assign linguist</a></li>' : '') +
+          '<li><a class="dropdown-item" href="mailto:' + esc(o.customer_email) + '"><i class="fa-regular fa-envelope"></i>Email customer</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger-soft" href="' + esc(o.url) + '#payments"><i class="fa-solid fa-rotate-left"></i>Issue refund</a></li></ul></div></td></tr>';
       }).join(''));
       $('#ordersEmpty').prop('hidden', rows.length > 0);
-      $('#ordersCount').text('Showing ' + rows.length + ' of 128 orders');
+      $('#ordersCount').text(meta.total ? 'Showing ' + meta.from + '–' + meta.to + ' of ' + num(meta.total) + ' orders' : 'No orders');
       $('#ordersSub').text(rows.length + ' shown, newest first');
-      $('.tab-line').each(function () {
-        var f = $(this).data('filter'), keep = tbl.filter; tbl.filter = f;
-        $(this).find('span').text(ORDERS.filter(inFilter).length); tbl.filter = keep;
-      });
+      $('.tab-line').each(function () { $(this).find('span').text(num(res.counts[$(this).data('filter')] || 0)); });
+      renderPager(meta);
       $('#checkAll').prop('checked', false).prop('indeterminate', false);
       syncBulk();
+    }
+    function renderPager(meta) {
+      var cur = meta.current_page, last = meta.last_page, html = '', from = Math.max(1, cur - 2), to = Math.min(last, from + 4);
+      from = Math.max(1, Math.min(from, to - 4));
+      html += '<li class="page-item' + (cur <= 1 ? ' disabled' : '') + '">' + (cur <= 1 ? '<span class="page-link"><i class="fa-solid fa-chevron-left"></i></span>' : '<a class="page-link" href="#" data-page="' + (cur - 1) + '" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></a>') + '</li>';
+      for (var p = from; p <= to; p++) html += p === cur ? '<li class="page-item active"><span class="page-link">' + p + '</span></li>' : '<li class="page-item"><a class="page-link" href="#" data-page="' + p + '">' + p + '</a></li>';
+      html += '<li class="page-item' + (cur >= last ? ' disabled' : '') + '">' + (cur >= last ? '<span class="page-link"><i class="fa-solid fa-chevron-right"></i></span>' : '<a class="page-link" href="#" data-page="' + (cur + 1) + '" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></a>') + '</li>';
+      $('#ordersPager').html(last > 1 ? html : '');
     }
     function syncBulk() {
       var $c = $('#ordersTable .row-check'), n = $c.filter(':checked').length;
@@ -390,34 +345,67 @@
       $('#checkAll').prop('checked', n > 0 && n === $c.length).prop('indeterminate', n > 0 && n < $c.length);
       $c.each(function () { $(this).closest('tr').toggleClass('is-selected', this.checked); });
     }
-    $('.tab-line').on('click', function () { $('.tab-line').removeClass('active').attr('aria-selected', 'false'); $(this).addClass('active').attr('aria-selected', 'true'); tbl.filter = $(this).data('filter'); renderOrders(); });
+    $('.tab-line').on('click', function () { $('.tab-line').removeClass('active').attr('aria-selected', 'false'); $(this).addClass('active').attr('aria-selected', 'true'); tbl.filter = $(this).data('filter'); tbl.page = 1; loadOrders(); });
     var st;
-    $('#orderSearch').on('input', function () { var v = this.value; clearTimeout(st); st = setTimeout(function () { tbl.q = $.trim(v); renderOrders(); }, 150); });
+    $('#orderSearch').on('input', function () { var v = this.value; clearTimeout(st); st = setTimeout(function () { tbl.q = $.trim(v); tbl.page = 1; loadOrders(); }, 250); });
+    $('#ordersPager').on('click', 'a[data-page]', function (e) { e.preventDefault(); tbl.page = $(this).data('page'); loadOrders(); });
     $('#checkAll').on('change', function () { $('#ordersTable .row-check').prop('checked', this.checked); syncBulk(); });
-    $('#ordersTable').on('change', '.row-check', syncBulk)
-      .on('click', '[data-act="assign"]', function () { toast($(this).closest('tr').data('id') + ': choose a linguist on the order page.', 'fa-user-plus'); })
-      .on('click', '[data-act="refund"]', function () { toast('Refund started for ' + $(this).closest('tr').data('id') + '.', 'fa-rotate-left'); });
+    $('#ordersTable').on('change', '.row-check', syncBulk);
 
     function csv(rows) {
       var head = ['Order', 'Customer', 'Email', 'From', 'To', 'Service', 'Amount', 'Status', 'Due'];
-      var body = rows.map(function (o) { return [o[0], o[1], o[2], o[3], o[4], o[5], o[6].toFixed(2), STATUS[o[7]][2], o[8]].map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); });
-      var blob = new Blob([head.join(',') + '\n' + body.join('\n')], { type: 'text/csv;charset=utf-8' });
+      var cell = function (c) { c = String(c); if (/^[=+\-@\t\r]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; };
+      var body = rows.map(function (o) { return [o.number, o.customer_name, o.customer_email, o.source, o.target, o.service, Number(o.amount).toFixed(2), o.status.label, o.due].map(cell).join(','); });
+      var blob = new Blob(['﻿' + head.join(',') + '\n' + body.join('\n')], { type: 'text/csv;charset=utf-8' });
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'burok-orders-' + new Date().toISOString().slice(0, 10) + '.csv';
       document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     }
+    var selectedIds = function () { return $('#ordersTable .row-check:checked').closest('tr').map(function () { return String($(this).data('id')); }).get(); };
     $('[data-bulk]').on('click', function () {
-      var ids = $('#ordersTable .row-check:checked').closest('tr').map(function () { return $(this).data('id'); }).get();
-      var act = $(this).data('bulk');
+      var ids = selectedIds(), act = $(this).data('bulk');
       if (act === 'clear') { $('#ordersTable .row-check').prop('checked', false); syncBulk(); return; }
-      if (act === 'export') { csv(ORDERS.filter(function (o) { return ids.indexOf(o[0]) > -1; })); toast(ids.length + (ids.length === 1 ? ' order' : ' orders') + ' exported.', 'fa-download'); return; }
-      toast(ids.length + (ids.length === 1 ? ' order is' : ' orders are') + ' ready to assign.', 'fa-user-plus');
+      if (act === 'export') { csv(tbl.rows.filter(function (o) { return ids.indexOf(o.number) > -1; })); toast(ids.length + (ids.length === 1 ? ' order' : ' orders') + ' exported.', 'fa-download'); return; }
+      var modal = document.getElementById('bulkAssignModal');
+      if (!modal) return;
+      $(modal).find('[data-bulk-count]').text(ids.length);
+      $('#bulkLinguist').removeClass('is-invalid').val('');
+      bootstrap.Modal.getOrCreateInstance(modal).show();
     });
-    $('#exportCsv').on('click', function () { csv(ORDERS); toast('Orders exported as CSV.', 'fa-download'); });
+    $('#bulkAssignForm').on('submit', function (e) {
+      e.preventDefault();
+      var $f = $(this), $btn = $f.find('[type="submit"]'), ids = selectedIds(), linguist = $('#bulkLinguist').val();
+      if (!linguist) { $('#bulkLinguist').addClass('is-invalid'); $f.find('[data-bulk-error]').text('Choose a linguist.'); return; }
+      $btn.prop('disabled', true);
+      $.ajax({ url: $cfg.data('assign-url'), method: 'POST', dataType: 'json', data: { orders: ids, linguist_id: linguist } })
+        .done(function (res) {
+          bootstrap.Modal.getOrCreateInstance(document.getElementById('bulkAssignModal')).hide();
+          var failed = Object.keys(res.failed || {});
+          toast(res.message + (failed.length ? ' ' + failed.length + ' skipped: ' + failed.map(function (n) { return n + ' (' + res.failed[n] + ')'; }).join('; ') : ''), 'fa-user-plus');
+          loadOrders();
+        })
+        .fail(function (x) {
+          var r = x.responseJSON || {}, msg = r.message || 'Could not assign the orders.';
+          if (r.errors) msg = Object.keys(r.errors).map(function (k) { return r.errors[k][0]; })[0];
+          if (r.failed) msg += ' ' + Object.keys(r.failed).map(function (n) { return n + ': ' + r.failed[n]; }).join('; ');
+          $('#bulkLinguist').addClass('is-invalid'); $f.find('[data-bulk-error]').text(msg);
+        })
+        .always(function () { $btn.prop('disabled', false); });
+    });
+    $('#exportCsv').on('click', function () {
+      var url = $cfg.data('export-url');
+      if (!url) return;
+      window.location.href = url + '?range=' + encodeURIComponent(state.range);
+      toast('Orders for ' + (state.data ? state.data.R.note.toLowerCase() : 'this period') + ' are downloading as CSV.', 'fa-download');
+    });
 
     /* ---------- range + measure ---------- */
     function load(range) {
-      state.range = range; state.data = makeData(range);
-      renderKpis(); renderMix(); drawTrend();
+      state.range = range;
+      fetchRange(range, function (data) {
+        if (state.range !== range) return;
+        state.data = data;
+        renderKpis(); renderMix(); drawTrend();
+      });
     }
     var drawCharts = function () { if (state.data) drawTrend(); };
     window.drawAdminCharts = drawCharts;
@@ -433,7 +421,7 @@
     });
     var rt; $(window).on('resize', function () { clearTimeout(rt); rt = setTimeout(drawCharts, 120); });
 
-    load('30d');
-    renderOrders();
+    load($('[data-range].active').data('range') || '30d');
+    loadOrders();
   });
 })(jQuery);

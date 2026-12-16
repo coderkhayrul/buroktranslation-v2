@@ -107,7 +107,9 @@
 
     <p class="sb-label">System</p>
     <ul class="sb-menu list-unstyled">
-      <li><a href="#" class="sb-link"><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a></li>
+      @if (auth('admin')->user()?->canAny(['payments.view', 'orders.view', 'linguists.view']))
+      <li><a href="{{ route('admin.reports.index') }}" class="sb-link @if (request()->routeIs('admin.reports.*')) active @endif" @if (request()->routeIs('admin.reports.*')) aria-current="page" @endif><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a></li>
+      @endif
       @can('admins.view')
       <li><a href="{{ route('admin.admins.index') }}" class="sb-link @if (request()->routeIs('admin.admins.*', 'admin.roles.*')) active @endif" @if (request()->routeIs('admin.admins.*', 'admin.roles.*')) aria-current="page" @endif><i class="fa-solid fa-user-shield"></i><span>Admins and roles</span></a></li>
       @endcan
