@@ -24,7 +24,10 @@ class AdminProfileService
 
     private const AVATAR_DIRECTORY = 'admin-avatars';
 
-    public function __construct(private readonly ActivityLogService $activity) {}
+    public function __construct(
+        private readonly ActivityLogService $activity,
+        private readonly StorageUsageService $storageUsage,
+    ) {}
 
     /** @return array{actions_30d: int, actions_total: int, recent: Collection<int, ActivityLog>} */
     public function overview(Admin $admin, int $recent = 8): array
@@ -73,6 +76,10 @@ class AdminProfileService
 
         if ($oldAvatar !== null && $oldAvatar !== $admin->avatar_path) {
             Storage::disk(self::AVATAR_DISK)->delete($oldAvatar);
+        }
+
+        if ($oldAvatar !== $admin->avatar_path) {
+            $this->storageUsage->flush();
         }
 
         return $admin;

@@ -9,6 +9,7 @@ use App\Models\BlogPost;
 use App\Models\CmsPage;
 use App\Models\Media;
 use App\Services\ActivityLog\ActivityLogService;
+use App\Services\Admin\StorageUsageService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -26,7 +27,10 @@ class MediaService
 
     public const TYPES = ['images' => 'Images', 'documents' => 'Documents'];
 
-    public function __construct(private readonly ActivityLogService $activity) {}
+    public function __construct(
+        private readonly ActivityLogService $activity,
+        private readonly StorageUsageService $storageUsage,
+    ) {}
 
     /** @param array{q: ?string, type: ?string} $filters */
     public function paginate(array $filters, int $perPage = 24): LengthAwarePaginator
@@ -85,6 +89,7 @@ class MediaService
                 }
 
                 $this->activity->admin('media.uploaded', sprintf('Uploaded %d file(s) to the media library', count($media)), $media[0] ?? null, ['ids' => array_map(fn (Media $m): int => $m->id, $media)], $by);
+                $this->storageUsage->flush();
 
                 return $media;
             });
@@ -129,6 +134,7 @@ class MediaService
 
         $media->delete();
         Storage::disk($disk)->delete($path);
+        $this->storageUsage->flush();
 
         $this->activity->admin('media.deleted', "Removed the media file {$name}", null, ['path' => $path], $by);
     }

@@ -27,6 +27,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use App\Services\Admin\AdminNotificationService;
+use App\Services\Admin\StorageUsageService;
 use App\Enums\AdminNotificationType;
 
 /**
@@ -43,6 +44,7 @@ class QuoteService
         private readonly OrderService $orders,
         private readonly ActivityLogService $activity,
         private readonly AdminNotificationService $adminAlerts,
+        private readonly StorageUsageService $storageUsage,
     ) {}
 
     /**
@@ -243,6 +245,7 @@ class QuoteService
         $this->ensureEditable($file->quote);
         Storage::disk(self::DISK)->delete($file->path);
         $file->delete();
+        $this->storageUsage->flush();
     }
 
     /** @throws ValidationException */
@@ -277,6 +280,10 @@ class QuoteService
                 'mime' => (string) $file->getMimeType(),
                 'size' => (int) $file->getSize(),
             ])->save();
+        }
+
+        if ($files !== []) {
+            $this->storageUsage->flush();
         }
     }
 

@@ -8,6 +8,7 @@ use App\Enums\ActivityCategory;
 use App\Models\Admin;
 use App\Models\Setting;
 use App\Services\ActivityLog\ActivityLogService;
+use App\Services\Admin\StorageUsageService;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\QueryException;
@@ -36,6 +37,7 @@ class SettingService
     public function __construct(
         private readonly Cache $cache,
         private readonly ActivityLogService $activity,
+        private readonly StorageUsageService $storageUsage,
     ) {}
 
     /** @return list<string> */
@@ -162,6 +164,10 @@ class SettingService
 
         $this->flush();
         Storage::disk(self::IMAGE_DISK)->delete($oldFiles);
+
+        if ($newFiles !== [] || $oldFiles !== []) {
+            $this->storageUsage->flush();
+        }
 
         // Queue workers keep config in memory: ask them to restart after their current job.
         Artisan::call('queue:restart');

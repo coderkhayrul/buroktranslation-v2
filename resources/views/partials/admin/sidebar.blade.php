@@ -175,9 +175,13 @@
 
   <div class="sidebar-foot">
     <div class="sb-storage">
-      <div class="sb-storage-head"><span><i class="fa-solid fa-database"></i>File storage</span><strong>68%</strong></div>
-      <div class="sb-meter" role="progressbar" aria-label="File storage used" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><span style="width:68%"></span></div>
-      <small>340 GB of 500 GB used</small>
+      <div class="sb-storage-head"><span><i class="fa-solid fa-database"></i>File storage</span><strong>{{ isset($storage['percent']) ? $storage['percent'].'%' : ($storage['used'] ?? '') }}</strong></div>
+      @isset($storage['percent'])
+      <div class="sb-meter" role="progressbar" aria-label="File storage used" aria-valuenow="{{ $storage['percent'] }}" aria-valuemin="0" aria-valuemax="100"><span @class(['bg-warning' => $storage['status'] === 'warning', 'bg-danger' => $storage['status'] === 'critical']) style="width:{{ $storage['percent'] }}%"></span></div>
+      <small>{{ $storage['used'] }} of {{ $storage['quota'] }} used</small>
+      @else
+      <small>{{ isset($storage['used']) ? 'No storage limit set' : 'Usage unavailable' }}</small>
+      @endisset
     </div>
     <a href="{{ url('/') }}" class="sb-site" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>View website</span></a>
   </div>

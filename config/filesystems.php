@@ -64,6 +64,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Admin Storage Widget
+    |--------------------------------------------------------------------------
+    |
+    | "File storage" in the admin sidebar. The quota is only displayed, uploads
+    | are not blocked by it; empty or 0 means no limit. Local disks are measured
+    | for at most this many seconds, then the sizes recorded in the database are
+    | used instead (0 = always use those). Remote disks always use the database.
+    |
+    */
+
+    'admin_storage_quota_bytes' => env('ADMIN_STORAGE_QUOTA_BYTES'),
+
+    'admin_storage_scan_seconds' => env('ADMIN_STORAGE_SCAN_SECONDS', 2),
+
+    /*
+    |--------------------------------------------------------------------------
     | Symbolic Links
     |--------------------------------------------------------------------------
     |

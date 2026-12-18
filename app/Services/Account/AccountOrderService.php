@@ -18,6 +18,7 @@ use App\Models\Payment;
 use App\Models\Refund;
 use App\Models\User;
 use App\Services\ActivityLog\ActivityLogService;
+use App\Services\Admin\StorageUsageService;
 use App\Services\Invoices\InvoiceService;
 use App\Services\Orders\OrderNotifier;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -42,6 +43,7 @@ class AccountOrderService
         private readonly ActivityLogService $activity,
         private readonly OrderNotifier $notifier,
         private readonly InvoiceService $invoices,
+        private readonly StorageUsageService $storageUsage,
     ) {}
 
     public function paginate(User $user, string $tab, int $perPage = 10): LengthAwarePaginator
@@ -202,6 +204,8 @@ class AccountOrderService
 
             return $files->count();
         });
+
+        $this->storageUsage->flush();
 
         $this->activity->security('order.files_deleted', "{$user->email} deleted the files of {$order->number} ({$count})", $order, ['count' => $count], $user);
 
