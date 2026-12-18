@@ -40,6 +40,7 @@ Route::controller(PageController::class)->group(function (): void {
     Route::get('/contact', 'contact')->name('pages.contact');
     Route::get('/privacy-policy', 'privacy')->name('pages.privacy');
     Route::get('/refund-policy', 'refund')->name('pages.refund');
+    Route::get('/terms', 'terms')->name('pages.terms');
     Route::get('/sitemap', 'sitemap')->name('pages.sitemap');
 });
 Route::controller(SolutionsController::class)->group(function (): void {

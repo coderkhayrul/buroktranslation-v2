@@ -26,6 +26,7 @@ return [
         'contact' => ['title' => 'Contact Us', 'description' => 'Contact Burok Translation by phone, email or WhatsApp. Support is available 24 hours a day.'],
         'privacy-policy' => ['title' => 'Privacy Policy', 'description' => 'What personal information Burok Translation collects, how we use and protect it, and your rights.'],
         'refund-policy' => ['title' => 'Refund Policy', 'description' => 'When you can cancel, when Burok Translation refunds you, and how to request a refund.'],
+        'terms' => ['title' => 'Terms of Service', 'description' => 'The terms that apply when you use the Burok Translation website or order a translation.'],
         'sitemap' => ['title' => 'Sitemap', 'description' => 'A list of every page on the Burok Translation website, grouped by section.'],
     ],
 

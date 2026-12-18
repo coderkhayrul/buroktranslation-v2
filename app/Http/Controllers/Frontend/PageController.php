@@ -103,6 +103,11 @@ class PageController extends Controller
         return $this->legal('refund-policy', 'Refund policy');
     }
 
+    public function terms(): View
+    {
+        return $this->legal('terms', 'Terms of service');
+    }
+
     public function sitemap(): View
     {
         return view('pages.sitemap', [

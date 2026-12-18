@@ -31,7 +31,7 @@ class FrontendPagesTest extends TestCase
 
     private const PAGES = [
         '/certified', '/standard', '/languages', '/documents', '/use-cases', '/industries', '/pricing', '/about',
-        '/reviews', '/blog', '/faq', '/contact', '/privacy-policy', '/refund-policy', '/sitemap', '/translator',
+        '/reviews', '/blog', '/faq', '/contact', '/privacy-policy', '/refund-policy', '/terms', '/sitemap', '/translator',
     ];
 
     protected function setUp(): void
@@ -112,6 +112,19 @@ class FrontendPagesTest extends TestCase
 
         $page->delete();
         $this->get('/privacy-policy')->assertSee('Who we are');
+    }
+
+    public function test_terms_page_has_built_in_text_and_is_linked(): void
+    {
+        $this->get('/terms')->assertOk()
+            ->assertSee('<title>Terms of Service | Burok Translation</title>', false)
+            ->assertSee('Placing an order');
+
+        foreach (['/', '/order', '/refund-policy', '/privacy-policy', '/sitemap'] as $path) {
+            $this->get($path)->assertSee('href="'.url('/terms').'"', false);
+        }
+
+        $this->assertStringContainsString('<loc>'.url('/terms').'</loc>', $this->get('/sitemap.xml')->getContent());
     }
 
     public function test_prices_come_from_settings(): void

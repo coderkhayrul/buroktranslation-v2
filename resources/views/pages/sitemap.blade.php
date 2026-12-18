@@ -229,7 +229,7 @@
         </ul>
       </section>
       <section class="sm-group" id="sm-legal">
-        <h2><span class="sm-group-icon"><i class="fa-solid fa-scale-balanced"></i></span>Legal<span class="sm-count">2</span></h2>
+        <h2><span class="sm-group-icon"><i class="fa-solid fa-scale-balanced"></i></span>Legal<span class="sm-count">3</span></h2>
         <ul class="sm-list list-unstyled">
           <li class="sm-page" data-search="refund policy cancellations, refunds and our guarantee">
             <a href="{{ url('/refund-policy') }}" class="sm-link">
@@ -243,6 +243,14 @@
             <a href="{{ url('/privacy-policy') }}" class="sm-link">
               <span class="sm-icon"><i class="fa-solid fa-user-shield"></i></span>
               <span class="sm-text"><strong>Privacy policy</strong><small>How we collect and protect your information</small></span>
+              <i class="fa-solid fa-chevron-right sm-go" aria-hidden="true"></i>
+            </a>
+            
+          </li>
+          <li class="sm-page" data-search="terms of service the rules for using our website and ordering">
+            <a href="{{ url('/terms') }}" class="sm-link">
+              <span class="sm-icon"><i class="fa-solid fa-file-contract"></i></span>
+              <span class="sm-text"><strong>Terms of service</strong><small>The rules for using our website and ordering</small></span>
               <i class="fa-solid fa-chevron-right sm-go" aria-hidden="true"></i>
             </a>
             

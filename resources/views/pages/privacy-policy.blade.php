@@ -36,6 +36,7 @@
     <nav class="legal-tabs" aria-label="Policies">
           <a href="{{ url('/refund-policy') }}" class="legal-tab"><i class="fa-solid fa-rotate-left"></i>Refund policy</a>
           <a href="{{ url('/privacy-policy') }}" class="legal-tab active" aria-current="page"><i class="fa-solid fa-user-shield"></i>Privacy policy</a>
+          <a href="{{ url('/terms') }}" class="legal-tab"><i class="fa-solid fa-file-contract"></i>Terms of service</a>
     </nav>
   </div>
 </section>
@@ -61,6 +62,7 @@
             <ul class="list-unstyled">
               <li><a href="{{ url('/refund-policy') }}"><i class="fa-solid fa-rotate-left"></i>Refund policy</a></li>
               <li><a href="{{ url('/privacy-policy') }}" class="active" aria-current="page"><i class="fa-solid fa-user-shield"></i>Privacy policy</a></li>
+              <li><a href="{{ url('/terms') }}"><i class="fa-solid fa-file-contract"></i>Terms of service</a></li>
             </ul>
           </div>
         </aside>
