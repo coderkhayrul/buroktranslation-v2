@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\Settings;
 use App\Http\Controllers\Admin\Support;
 use App\Models\Role;
+use App\Services\Content\ErrorPageService;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -256,6 +257,15 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
                     ->scoped(['email_template' => 'key']);
                 Route::post('email-templates/{email_template:key}/restore', [Settings\EmailTemplateController::class, 'restore'])
                     ->name('email-templates.restore');
+
+                // What visitors see on a 401, 403, 404, 500 or 503.
+                Route::get('error-pages', [Settings\ErrorPageController::class, 'index'])->name('error-pages.index');
+                Route::controller(Settings\ErrorPageController::class)
+                    ->whereIn('code', ErrorPageService::codes())
+                    ->group(function (): void {
+                        Route::get('error-pages/{code}', 'edit')->name('error-pages.edit');
+                        Route::put('error-pages/{code}', 'update')->name('error-pages.update');
+                    });
             });
     });
 });

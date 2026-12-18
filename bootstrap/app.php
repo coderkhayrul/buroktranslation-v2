@@ -6,6 +6,7 @@ use App\Http\Middleware\EnsureAdminHasPermission;
 use App\Http\Middleware\EnsureAdminHasRole;
 use App\Http\Middleware\EnsureAdminIsActive;
 use App\Http\Middleware\EnsureLinguistIsApproved;
+use App\Support\IncidentReference;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -55,6 +56,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // The reference shown on the 500 page, next to the exception in the log.
+        $exceptions->context(fn (): array => app()->runningInConsole() && ! app()->runningUnitTests()
+            ? []
+            : ['incident_reference' => IncidentReference::for(request())]);
 
         // Rate-limited auth forms: show the message on the form instead of a bare 429 page.
         $exceptions->render(function (ThrottleRequestsException $e, Request $request) {
