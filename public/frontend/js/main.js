@@ -164,6 +164,43 @@
       $('.counter').each(function () { animateCounter($(this)); });
     }
 
+    /* ---------- 4b. How it works: step switcher ---------- */
+    var $hiw = $('#steps.hiw');
+    if ($hiw.length) {
+      var $hiwTabs = $hiw.find('.hiw-step');
+      var $hiwPanes = $hiw.find('.hiw-pane');
+      var $hiwDots = $hiw.find('.hiw-dots span');
+      var hiwLast = $hiwTabs.length - 1;
+      var hiwCurrent = 0;
+
+      var showStep = function (i, focus) {
+        if (i < 0 || i > hiwLast) return;
+        hiwCurrent = i;
+        $hiwTabs.each(function (n) {
+          $(this).toggleClass('is-active', n === i).toggleClass('is-done', n < i)
+            .attr({ 'aria-selected': n === i ? 'true' : 'false', tabindex: n === i ? '0' : '-1' });
+        });
+        $hiwPanes.removeClass('is-active').attr('hidden', true).eq(i).removeAttr('hidden').addClass('is-active');
+        $hiwDots.removeClass('is-active').eq(i).addClass('is-active');
+        $hiw.find('.hiw-arrow[data-dir="-1"]').prop('disabled', i === 0);
+        $hiw.find('.hiw-arrow[data-dir="1"]').prop('disabled', i === hiwLast);
+        // The connector fills up to the active step (centre of first to centre of last column).
+        $hiw[0].style.setProperty('--hiw-progress', (hiwLast ? (i / hiwLast) * 100 : 100) + '%');
+        if (focus) $hiwTabs.eq(i).trigger('focus');
+      };
+
+      $hiwTabs.on('click', function () { showStep($hiwTabs.index(this), false); });
+      $hiwTabs.on('keydown', function (e) {
+        var keys = { ArrowRight: hiwCurrent + 1, ArrowDown: hiwCurrent + 1, ArrowLeft: hiwCurrent - 1, ArrowUp: hiwCurrent - 1, Home: 0, End: hiwLast };
+        if (!(e.key in keys)) return;
+        e.preventDefault();
+        showStep(Math.max(0, Math.min(hiwLast, keys[e.key])), true);
+      });
+      $hiw.find('.hiw-arrow').on('click', function () { showStep(hiwCurrent + parseInt($(this).data('dir'), 10), false); });
+
+      showStep(0, false);
+    }
+
     /* ---------- 5. Language search filter ---------- */
     // Popular languages show by default; the rest ([data-lang-extra]) appear only when they match a search.
     $('#langSearch').on('input', function () {

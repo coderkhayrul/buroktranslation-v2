@@ -264,42 +264,124 @@
 <!-- =========================================================
      HOW IT WORKS
 ========================================================== -->
+@php
+    // Step copy lives here; prices and the rush surcharge come from Settings -> Pricing, and blank values simply drop out.
+    $hiwPrice = filled($pricing['certified'] ?? null) ? $pricing['certified'] : null;
+    $hiwRush = (int) ($pricing['rush_percent'] ?? 0);
+    $hiwSteps = [
+        [
+            'icon' => 'fa-cloud-arrow-up', 'tag' => 'About 2 minutes',
+            'title' => 'Upload & get your price',
+            'text' => 'Send a scan or a clear phone photo, pick the languages and see the price before you pay.',
+            'points' => array_values(array_filter([
+                'PDF, Word, JPG or PNG, even a phone photo',
+                $hiwPrice ? 'Certified translation from '.$hiwPrice.' per page' : null,
+                'Pay securely by card, PayPal or bank transfer',
+            ])),
+        ],
+        [
+            'icon' => 'fa-user-pen', 'tag' => 'Native linguist',
+            'title' => 'Human translation',
+            'text' => 'A native-speaking professional, tested in legal and official terminology, translates every word.',
+            'points' => [
+                'Certified or standard translation, your choice',
+                'No machine translation in your final copy',
+                'NDAs signed by every linguist',
+            ],
+        ],
+        [
+            'icon' => 'fa-list-check', 'tag' => '2-step check',
+            'title' => 'Quality check & formatting',
+            'text' => 'A second linguist checks every name, date and number, and the layout is matched to your original.',
+            'points' => [
+                'Independent review by a second linguist',
+                'Stamps, seals and signatures labelled',
+                'Formatted to mirror the source document',
+            ],
+        ],
+        [
+            'icon' => 'fa-file-arrow-down', 'tag' => $hiwRush > 0 ? '24h, or 12h rush' : 'Within 24 hours',
+            'title' => 'Fast delivery & download',
+            'text' => 'Your signed PDF arrives by email, ready to upload. Printed and notarized copies ship the same day.',
+            'points' => array_values(array_filter([
+                'Signed certificate of accuracy included',
+                $hiwRush > 0 ? 'Rush delivery in 12 hours (+'.$hiwRush.'%)' : null,
+                'Free revisions if anything needs changing',
+            ])),
+        ],
+    ];
+@endphp
 <section class="section how bg-mint" id="how-it-works">
   <div class="container">
     <div class="row justify-content-center">
-      <div class="col-lg-7 text-center">
+      <div class="col-lg-8 text-center">
         <div class="section-head">
-          <h2>From upload to certified copy in three steps</h2>
+          <span class="hiw-eyebrow"><i class="fa-solid fa-route"></i>How it works</span>
+          <h2>From upload to certified copy in four simple steps</h2>
           <p>No account forms, no phone calls. Most orders take under two minutes to place.</p>
         </div>
       </div>
     </div>
 
-    <div class="steps" id="steps">
-      <div class="steps-line" aria-hidden="true"><span></span></div>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="step">
-            <div class="step-num">1</div>
-            <div class="step-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-            <h4>Upload your document</h4>
-            <p>Send a scan or a clear phone photo. Choose the languages and delivery speed, then pay securely.</p>
+    <div class="hiw" id="steps">
+      <div class="hiw-track" role="tablist" aria-label="How it works steps">
+        <div class="hiw-line" aria-hidden="true"><span></span></div>
+        @foreach ($hiwSteps as $i => $step)
+        <button type="button" class="hiw-step{{ $i === 0 ? ' is-active' : '' }}" role="tab" id="hiwTab{{ $i }}" aria-controls="hiwPanel{{ $i }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" tabindex="{{ $i === 0 ? '0' : '-1' }}" data-step="{{ $i }}">
+          <span class="hiw-num"><span>{{ $i + 1 }}</span><i class="fa-solid {{ $step['icon'] }}" aria-hidden="true"></i></span>
+          <span class="hiw-body">
+            <span class="hiw-tag">{{ $step['tag'] }}</span>
+            <span class="hiw-title">{{ $step['title'] }}</span>
+            <span class="hiw-text">{{ $step['text'] }}</span>
+          </span>
+        </button>
+        @endforeach
+      </div>
+
+      <div class="hiw-panel">
+        <div class="row g-0">
+          <div class="col-lg-7">
+            <div class="hiw-detail">
+              @foreach ($hiwSteps as $i => $step)
+              <div class="hiw-pane{{ $i === 0 ? ' is-active' : '' }}" role="tabpanel" id="hiwPanel{{ $i }}" aria-labelledby="hiwTab{{ $i }}" @if ($i !== 0) hidden @endif>
+                <span class="hiw-pane-step">Step {{ $i + 1 }} of {{ count($hiwSteps) }}</span>
+                <h3><i class="fa-solid {{ $step['icon'] }}" aria-hidden="true"></i>{{ $step['title'] }}</h3>
+                <p>{{ $step['text'] }}</p>
+                @if ($step['points'] !== [])
+                <ul class="hiw-points">
+                  @foreach ($step['points'] as $point)
+                  <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>{{ $point }}</li>
+                  @endforeach
+                </ul>
+                @endif
+              </div>
+              @endforeach
+              <div class="hiw-nav">
+                <button type="button" class="hiw-arrow" data-dir="-1" aria-label="Previous step" disabled><i class="fa-solid fa-arrow-left"></i></button>
+                <div class="hiw-dots" aria-hidden="true">
+                  @foreach ($hiwSteps as $i => $step)<span class="{{ $i === 0 ? 'is-active' : '' }}"></span>@endforeach
+                </div>
+                <button type="button" class="hiw-arrow" data-dir="1" aria-label="Next step"><i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="col-md-4">
-          <div class="step">
-            <div class="step-num">2</div>
-            <div class="step-icon"><i class="fa-solid fa-user-pen"></i></div>
-            <h4>A certified linguist translates</h4>
-            <p>A native-speaking professional translates it, then a second linguist checks every name, date and number.</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="step">
-            <div class="step-num">3</div>
-            <div class="step-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
-            <h4>Download and submit</h4>
-            <p>Your signed PDF arrives by email, ready to upload. Printed and notarized copies ship the same day.</p>
+          <div class="col-lg-5">
+            <aside class="hiw-summary" aria-label="Order summary">
+              <h4>Your order at a glance</h4>
+              <ul class="hiw-milestones">
+                <li><span class="hiw-ms-dot"></span><div><strong>Order placed</strong><small>About 2 minutes online</small></div></li>
+                <li><span class="hiw-ms-dot"></span><div><strong>Translated & checked</strong><small>Native linguist, then a second review</small></div></li>
+                <li><span class="hiw-ms-dot"></span><div><strong>Delivered by email</strong><small>Within 24 hours{{ $hiwRush > 0 ? ', or 12 hours with rush' : '' }}</small></div></li>
+              </ul>
+              <div class="hiw-secure">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <div><strong>Secure &amp; confidential</strong><small>256-bit encryption, NDAs on every linguist, deletion on request.</small></div>
+              </div>
+              <div class="hiw-cta">
+                <a href="{{ route('order') }}" class="btn btn-brand btn-lg">Start your order<i class="fa-solid fa-arrow-right ms-2"></i></a>
+                <a href="#quote" class="hiw-quote-link">or get an instant quote{{ $hiwPrice ? ' · from '.$hiwPrice.'/page' : '' }}</a>
+              </div>
+            </aside>
           </div>
         </div>
       </div>
