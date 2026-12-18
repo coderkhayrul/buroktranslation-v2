@@ -6,9 +6,12 @@ namespace App\Providers;
 
 use App\Enums\AdminPermission;
 use App\Models\Admin;
+use App\Models\Setting;
+use App\Services\Content\ErrorPageService;
 use App\Services\Settings\RuntimeConfigLoader;
 use App\Services\Settings\SettingService;
 use App\Services\Sms\SmsManager;
+use App\View\Composers\ErrorPageComposer;
 use App\View\Composers\SiteSettingsComposer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -154,6 +157,14 @@ class AppServiceProvider extends ServiceProvider
 
         // Site name, contact details, SEO and tracking for the page layouts and their partials.
         View::composer(['layouts.frontend', 'layouts.admin', 'layouts.panel-auth', 'layouts.linguist', 'pages.*'], SiteSettingsComposer::class);
+
+        // 401, 403, 404, 500 and 503 pages. They keep their own copy of the support contacts, so refresh it with them.
+        View::composer(ErrorPageComposer::views(), ErrorPageComposer::class);
+        Setting::saved(function (Setting $setting): void {
+            if ($setting->group === 'general') {
+                $this->app->make(ErrorPageService::class)->flush();
+            }
+        });
 
         // Linguist portal sidebar: number of offers waiting for an answer.
         View::composer('partials.linguist.sidebar', function (\Illuminate\View\View $view): void {

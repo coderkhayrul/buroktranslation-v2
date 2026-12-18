@@ -75,6 +75,7 @@
       </div>
     </div>
 
+    @unless (isset($errorPage)) {{-- an error page can be rendered without a session, so this form would have no CSRF token --}}
     <div class="footer-newsletter">
       <div class="row align-items-center g-3">
         <div class="col-lg-6">
@@ -91,6 +92,8 @@
         </div>
       </div>
     </div>
+
+    @endunless
 
     <div class="footer-bottom">
       <div class="row align-items-center g-3">

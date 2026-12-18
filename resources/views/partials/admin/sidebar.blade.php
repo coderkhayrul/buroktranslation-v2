@@ -157,6 +157,7 @@
               [['admin.settings.pricing.*'], 'admin.settings.pricing.edit', 'Pricing'],
               [['admin.settings.payments.*'], 'admin.settings.payments.edit', 'Payment gateways'],
               [['admin.settings.email-templates.*'], 'admin.settings.email-templates.index', 'Email templates'],
+              [['admin.settings.error-pages.*'], 'admin.settings.error-pages.index', 'Error pages'],
               [['admin.settings.notifications.*'], 'admin.settings.notifications.edit', 'Notifications'],
           ] as [$patterns, $routeName, $label])
             @php $on = $nav->active(...$patterns); @endphp
