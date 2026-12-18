@@ -99,7 +99,7 @@
         </div>
         <div class="col-md-6">
           <div class="footer-bottom-right">
-            <a href="#">Terms</a><a href="{{ url('/privacy-policy') }}">Privacy</a><a href="#">Security</a><a href="{{ url('/sitemap') }}">Sitemap</a>
+            <a href="{{ url('/terms') }}">Terms</a><a href="{{ url('/privacy-policy') }}">Privacy</a><a href="#">Security</a><a href="{{ url('/sitemap') }}">Sitemap</a>
             <div class="footer-social">
               @foreach ($site['socials'] as $label => $social)
               <a href="{{ $social['url'] }}" aria-label="{{ $label }}" target="_blank" rel="noopener"><i class="fa-brands {{ $social['icon'] }}"></i></a>

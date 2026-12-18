@@ -17,7 +17,7 @@ use Illuminate\Support\Carbon;
  */
 class SitemapService
 {
-    private const CACHE_KEY = 'seo.sitemap.v2';
+    private const CACHE_KEY = 'seo.sitemap.v3';
 
     /** Fixed public routes (route name => [changefreq, priority]). */
     private const ROUTES = [
@@ -40,6 +40,7 @@ class SitemapService
         'pages.sitemap' => ['monthly', '0.3'],
         'pages.privacy' => ['yearly', '0.3'],
         'pages.refund' => ['yearly', '0.3'],
+        'pages.terms' => ['yearly', '0.3'],
     ];
 
     public function __construct(private readonly Cache $cache, private readonly SettingService $settings) {}
