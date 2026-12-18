@@ -10,6 +10,7 @@ use App\Models\Assignment;
 use App\Models\Linguist;
 use App\Models\Order;
 use App\Models\OrderFile;
+use App\Services\Admin\StorageUsageService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -21,6 +22,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class OrderFileService
 {
     private const DISK = 'local';
+
+    public function __construct(private readonly StorageUsageService $storageUsage) {}
 
     /**
      * @param  Admin|Linguist|null  $uploader  null when the customer uploaded it
@@ -53,6 +56,8 @@ class OrderFileService
 
             throw $e;
         }
+
+        $this->storageUsage->flush();
 
         return $record;
     }
@@ -90,6 +95,7 @@ class OrderFileService
             'order_id' => $order->id, 'kind' => OrderFileKind::Source, 'path' => $newPath,
             'name' => $name, 'mime' => $mime, 'size' => $size,
         ])->save();
+        $this->storageUsage->flush();
 
         return $record;
     }
@@ -98,6 +104,7 @@ class OrderFileService
     {
         Storage::disk(self::DISK)->delete($file->path);
         $file->delete();
+        $this->storageUsage->flush();
     }
 
     /** Display name only: letters, digits, spaces, dot, dash and underscore, with the validated extension. */

@@ -23,6 +23,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use App\Services\Admin\AdminNotificationService;
+use App\Services\Admin\StorageUsageService;
 use App\Enums\AdminNotificationType;
 
 /**
@@ -36,6 +37,7 @@ class LinguistApplicationService
         private readonly ActivityLogService $activity,
         private readonly LinguistProfileService $profiles,
         private readonly AdminNotificationService $adminAlerts,
+        private readonly StorageUsageService $storageUsage,
     ) {}
 
     /**
@@ -75,6 +77,8 @@ class LinguistApplicationService
                     (string) $application->full_name,
                     route('admin.linguist-applications.show', $application, false),
                 );
+
+                $this->storageUsage->flush();
 
                 return $application;
             });
