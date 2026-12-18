@@ -21,5 +21,10 @@ class DatabaseSeeder extends Seeder
             FaqSeeder::class,
             SolutionsContentSeeder::class,
         ]);
+
+        // Demo blog posts and CMS pages, on developer machines only.
+        if (app()->environment('local')) {
+            $this->call([LocalDemoBlogsSeeder::class, LocalDemoPagesSeeder::class]);
+        }
     }
 }
